@@ -1,0 +1,27 @@
+{
+ "seed": 20261207,
+ "build": [
+  "Los Angeles Times",
+  "Mississippi Today",
+  "San Francisco Chronicle",
+  "The Globe and Mail",
+  "The Texas Tribune",
+  "USA Today"
+ ],
+ "test": [
+  "Boston Globe",
+  "CBC",
+  "Entertainment Weekly",
+  "Missouri Independent",
+  "Mother Jones",
+  "National Geographic",
+  "Philadelphia Tribune",
+  "Propublica",
+  "Seattle Times",
+  "TIME",
+  "TechCrunch",
+  "The Dispatch",
+  "The Examination",
+  "The Wall Street Journal"
+ ]
+}

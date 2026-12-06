@@ -52,4 +52,4 @@ Then one card per claim:
 Then a short limits paragraph, in numbers: zero real users, the interval, the data's years, and the next real test, with the metric and threshold that would change the conclusion.
 
 ## Changes after the first run
-<None yet. Each change: the date, what changed, and why.>
+- 2026-12-07 (before any checker run, no results read): recorded the SHA-256 of GenAISearch_Data.tar.gz.gpg as downloaded, 5492529c769c597bf08ffd27cb2a65726a9d6251f963248565441e714c67badc, and the publisher split from seed 20261207 in eval/split.json (building slice: Los Angeles Times, Mississippi Today, San Francisco Chronicle, The Globe and Mail, The Texas Tribune, USA Today; the other 14 are the test slice). Not a change to the plan: the plan said both would be written on first download.
