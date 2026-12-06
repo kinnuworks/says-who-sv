@@ -1,0 +1,59 @@
+# Says Who
+
+Says Who opens every news link an AI search answer cites and tells you whether each one is what the answer says it is: the right outlet, the original article rather than a copy, a page that loads, and quoted words that are really on it.
+
+AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
+
+Live app: (link added at deploy)
+
+## Try it in 30 seconds
+
+1. Open the live app. The first screen already shows a real AI search answer with every citation checked.
+2. Press "Check the sources" to run it again live, or paste your own answer with its links or numbered sources.
+3. Hover or read each card: what the answer claimed, what the page shows, and why the citation holds or doesn't.
+
+Chrome extension: load the `extension/` folder unpacked (chrome://extensions, Developer mode, Load unpacked), open an AI search answer, and click the Says Who button. Each cited link gets a badge in place.
+
+## How it works
+
+For each citation, Says Who:
+
+1. finds the sentence the link belongs to and reads what it claims about its source (outlet, headline, date, quoted words);
+2. opens the page (the live page, or the Internet Archive's copy when the live page is gone or refuses us, and says which);
+3. reads the page's own publisher, headline, dates, canonical link and article text;
+4. compares them: outlet against the page's site and publisher, quoted words exact or reworded or absent (with the closest words on the page), syndicated and republished copies, error pages, homepages;
+5. asks an AI model whether the page backs the sentence, and accepts the answer only if the passage it quotes is really on the page.
+
+Outlet, quote, date and copy checks are plain code. The AI model reads the sentence and judges support; it never decides whether a link is right.
+
+Code: `web/src/lib/check/` (checker), `web/src/app/api/check/route.ts` (API), `extension/` (Chrome extension).
+
+## Evidence
+
+Evidence, stated plainly: no real users yet; it was built for this hackathon. Instead: a back-test on the Tow Center's AI search citation data against the AI tools' own confidence and an AI model that doesn't open the page, and a forward test on today's AI search answers where the right article is known. Each one reruns from the repo with one command.
+
+> Claim: Says Who agrees with the Tow Center's human graders on whether an AI answer's citation link is right in 794 of 829 answers it could check.
+> Evidence type: Back-test on public data (Tow Center AI search citation study, 2025), not real users.
+> Data: Tow Center for Digital Journalism, github.com/TowCenter/genSearch-Part2, no licence stated (used for research, excerpts never republished), answers collected in early 2025, 850 answers with a link from the 14 publishers held out while building. Baseline: the AI tools' own confidence scores 323 of 829 on the same answers; an AI model judging without opening the page scores 601 of 829.
+> Result: accuracy 0.958 (95% interval 0.942 to 0.969); it flagged 558 of the 569 wrong citations.
+> Rerun: the commands in `evidence/RESULTS.md`, checker frozen at commit 2a284a7. Limits: historical answers, archive copies of the pages, tuned on the other 6 publishers' 332 answers.
+
+> Claim: on 44 fresh news excerpts, today's AI search model cited the original article in 22, and Says Who agreed with the known right answer in 38 of the 40 it could check.
+> Evidence type: Back-test on public data (fresh articles from public news feeds, 7 Dec 2026), not real users.
+> Data: 45 articles from 9 public RSS feeds, 7 Dec 2026, the Tow Center's question asked of an AI model with web search. Baseline: the article's own canonical link.
+> Result: engine 22 of 44 (0.50, 95% interval 0.36 to 0.64); Says Who 38 of 40 (0.95, 95% interval 0.83 to 0.99).
+> Rerun: `cd web && npx tsx --env-file=.env.local scripts/live-sample.mts 6 && python3 ../eval/score_live.py` at commit 3555c79. Limits: one engine, one day, 44 answers.
+
+Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward test is 44 answers from one engine on one day. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
+
+## Check it yourself
+
+- Unit and browser tests: `./check.sh`
+- Back-test results and rerun commands: `evidence/RESULTS.md`
+
+## What doesn't work yet
+
+- Sites that refuse automated visits and have no archived copy come back as "couldn't verify", never as wrong.
+- The extension's engine-specific answer finders (Perplexity, ChatGPT search, Copilot, Google AI Overviews) are written but not yet tested on saved real pages; the generic finder and text selection work everywhere.
+- Finding the original of a copy uses the copy's own canonical link or credit line, then a web search on the claimed outlet's site; in a small try during building, the search found a verified original for 1 of 8 wrong citations.
+- The rate limit lives in each server instance's memory; spend caps on the API keys are the real ceiling.
