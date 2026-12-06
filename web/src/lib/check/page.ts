@@ -72,7 +72,11 @@ export function pageFacts(html: string, url: string, status = 200): PageFacts {
   const canonical = root.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
   const isAmp = root.querySelector("html")?.hasAttribute("amp") || root.querySelector("html")?.hasAttribute("⚡") || /\/amp(\/|$)|[?&]amp/.test(url);
 
-  for (const sel of ["script", "style", "noscript", "nav", "footer", "header", "aside", "form", "svg"]) root.querySelectorAll(sel).forEach((e) => e.remove());
+  for (const sel of ["script", "style", "noscript", "nav", "footer", "header", "aside", "form", "svg", "template", "[hidden]", "[aria-hidden=true]"]) root.querySelectorAll(sel).forEach((e) => e.remove());
+  // Text a reader can't see isn't part of the article (and is where a page would hide instructions).
+  root.querySelectorAll("[style]").forEach((e) => {
+    if (/display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0|opacity\s*:\s*0(?![.\d])/i.test(e.getAttribute("style") ?? "")) e.remove();
+  });
   const body = root.querySelector("article") ?? root.querySelector("main") ?? root.querySelector("body") ?? root;
   const text = body.structuredText.replace(/\n{2,}/g, "\n").trim();
 

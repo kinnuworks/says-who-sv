@@ -24,3 +24,7 @@ Rerun (needs the decrypted CSV from github.com/TowCenter/genSearch-Part2; passwo
     TOW_CSV=/path/GenAISearch_Data.csv npx tsx --env-file=.env.local scripts/tow-nofetch.ts test   # needs an Anthropic key
     cd .. && python3 eval/score.py test
     python3 evidence/interval.py diff .kit/eval/tow-test-scored.csv says_who_right nofetch_right
+
+## Rerun after the security hardening (2026-12-07)
+
+After the test slice was scored, a security review led to changes in the checker (bounded quote matching, hidden page text removed before reading, pinned addresses; commit after 3555c79). Rerun on the same cached pages: coverage 829 of 850, accuracy 793 of 829 (0.957, 95% 0.940 to 0.968), recall of wrong citations 558 of 569, precision 558 of 583. One answer changed verdict. The frozen run above stays the reported result; this is the version that is live.

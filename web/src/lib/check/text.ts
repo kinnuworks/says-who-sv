@@ -53,25 +53,39 @@ export function findQuote(quote: string, pageText: string, alteredAt = 0.75): Qu
   const page = normalize(pageText);
   if (q.length > 0 && page.includes(q)) return { kind: "exact", similarity: 1, passage: q };
 
-  const qw = words(q);
-  const pw = words(page);
+  // Bounded work whatever the page: long pages and quotes are trimmed, and at most 200 window
+  // starts are tried (from the quote's rarest long words), so a hostile page can't stall the server.
+  const qw = words(q).slice(0, 120);
+  const pw = words(page.slice(0, 300_000));
   if (qw.length === 0 || pw.length === 0) return { kind: "absent", similarity: 0, passage: null };
 
   // Candidate windows: align each of the quote's longer words with where it appears on the page,
   // so the window starts where the quote would start, then try a few lengths around the quote's.
-  const keyWords = new Set([...qw].sort((x, y) => y.length - x.length).slice(0, 6));
-  const starts = new Set<number>();
+  // Rarest-on-the-page words first, so a page stuffed with one common word can't crowd out the rest.
+  const positions = new Map<string, number[]>();
+  const longWords = new Set([...qw].sort((x, y) => y.length - x.length).slice(0, 6));
   pw.forEach((w, i) => {
-    if (!keyWords.has(w)) return;
-    qw.forEach((qword, k) => {
-      if (qword === w) starts.add(Math.max(0, i - k));
-    });
+    if (!longWords.has(w)) return;
+    const at = positions.get(w);
+    if (at) at.push(i);
+    else positions.set(w, [i]);
   });
+  const starts = new Set<number>();
+  for (const [w, at] of [...positions].sort((a, b) => a[1].length - b[1].length)) {
+    for (const i of at) {
+      qw.forEach((qword, k) => {
+        if (qword === w) starts.add(Math.max(0, i - k));
+      });
+      if (starts.size >= 200) break;
+    }
+    if (starts.size >= 200) break;
+  }
+  const startList = [...starts].slice(0, 200);
   let best = { sim: 0, start: 0, len: qw.length };
   // Long quotes get coarser steps so a 100-word excerpt stays fast.
   const slack = Math.max(2, Math.ceil(qw.length * 0.25));
   const step = Math.max(1, Math.floor(slack / 3));
-  for (const base of starts) {
+  for (const base of startList) {
     for (let shift = -slack; shift <= slack; shift += step) {
       const start = Math.max(0, base + shift);
       for (let len = Math.max(1, qw.length - slack); len <= qw.length + slack; len += step) {

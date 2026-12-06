@@ -12,24 +12,28 @@ async function search(query: string, domains: string[], key: string): Promise<st
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "content-type": "application/json" },
     body: JSON.stringify({ query: query.slice(0, 380), max_results: 5, ...(domains.length ? { include_domains: domains } : {}) }),
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(6_000),
   });
   if (!r.ok) return [];
   const d = await r.json();
   return (d.results ?? []).map((x: { url: string }) => x.url).filter((u: string) => /^https?:\/\//.test(u));
 }
 
-export async function findOriginal(claim: CitationClaim, pageHeadline: string | null, key = process.env.TAVILY_API_KEY): Promise<Original | null> {
+export async function findOriginal(claim: CitationClaim, pageHeadline: string | null, deadline = Date.now() + 12_000, key = process.env.TAVILY_API_KEY): Promise<Original | null> {
   if (!key) return null;
+  let opened = 0;
   const domains = claim.outlet ? hostsFor(claim.outlet) : [];
   const queries = [claim.quote ? `"${claim.quote.split(/\s+/).slice(0, 25).join(" ")}"` : null, claim.headline ?? pageHeadline].filter(Boolean) as string[];
   const tried = new Set([host(claim.link)]);
   for (const q of queries) {
+    if (Date.now() > deadline - 2000) break;
     const hits = await search(q + (claim.outlet && !domains.length ? ` ${claim.outlet}` : ""), domains, key).catch(() => []);
     for (const link of hits) {
       if (tried.has(link)) continue;
       tried.add(link);
-      const f = await openCited(link, { timeoutMs: 10_000 });
+      // At most 4 candidates per citation, inside the citation's time budget.
+      if (opened++ >= 4 || Date.now() > deadline - 1000) return null;
+      const f = await openCited(link, { timeoutMs: 8_000, budgetMs: Math.max(500, deadline - Date.now()) });
       if (!f.facts) continue;
       const c = checkCitation({ ...claim, link }, f.facts);
       if (c.verdict !== "holds" || c.kind !== "article") continue;

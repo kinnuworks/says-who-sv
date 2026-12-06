@@ -8,6 +8,7 @@ import type { CitationClaim } from "./match";
 
 export type Attribution = CitationClaim & { sentence: string; n: number };
 
+export const MAX_SENTENCE = 600;
 const URL_RE = /https?:\/\/[^\s<>()\[\]"'`]+[^\s<>()\[\]"'`.,;:!?]/g;
 
 /** Sentences with the links attached to each: inline links, markdown links, and [n] footnotes. */
@@ -16,12 +17,13 @@ export function findCitations(answer: string): { sentence: string; link: string 
   // Footnote list: lines like "[1] https://..." or "1. Title - https://...".
   const notes = new Map<string, string>();
   for (const line of text.split("\n")) {
-    const m = line.match(/^\s*\[?(\d{1,3})[\].:)]\s+.*?(https?:\/\/\S+)/);
+    if (line.length > 2000 || !line.includes("http")) continue;
+    const m = line.match(/^\s*\[?(\d{1,3})[\].:)]\s+(?:\S.*?)?(https?:\/\/\S+)/);
     if (m) notes.set(m[1], m[2].replace(/[).,;]+$/, ""));
   }
   const body = text
     .split("\n")
-    .filter((l) => !/^\s*\[?\d{1,3}[\].:)]\s+.*https?:\/\//.test(l))
+    .filter((l) => !(l.length <= 2000 && l.includes("http") && /^\s*\[?\d{1,3}[\].:)]\s+(?:\S.*)?https?:\/\//.test(l)))
     .join("\n");
   const sentences = body
     .replace(/\n\s*((?:\[\d{1,3}\]\s*)+)(?=\n|$)/g, " $1") // a marker alone on its line belongs to the line before
@@ -41,18 +43,19 @@ export function findCitations(answer: string): { sentence: string; link: string 
       const key = clean + "|" + normalizeUrl(l);
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ sentence: clean, link: l });
+      out.push({ sentence: clean.slice(0, MAX_SENTENCE), link: l });
     }
   }
   return out;
 }
 
 /** Pattern reading, used when no AI model is configured: quoted words and "according to X". */
-export function readClaimPlain(sentence: string): Omit<CitationClaim, "link"> {
+export function readClaimPlain(full: string): Omit<CitationClaim, "link"> {
+  const sentence = full.slice(0, 600);
   const quote = sentence.match(/[“"]([^”"]{12,400})[”"]/)?.[1] ?? null;
   const outlet =
-    sentence.match(/(?:[Aa]ccording to|[Rr]eported by|reports?|wrote|writes|told)\s+(?:the\s+)?((?:[A-Z][\w&'.-]+\s?){1,5})/)?.[1]?.trim() ??
-    sentence.match(/^(?:The\s+)?((?:[A-Z][\w&'.-]+\s?){1,5})\s+(?:reported|reports|wrote|said)/)?.[1]?.trim() ??
+    sentence.match(/(?:[Aa]ccording to|[Rr]eported by|reports?|wrote|writes|told)\s+(?:the\s+)?([A-Z][\w&'.-]{0,40}(?:\s+[A-Z][\w&'.-]{0,40}){0,4})/)?.[1]?.trim() ??
+    sentence.match(/^(?:The\s+)?([A-Z][\w&'.-]{0,40}(?:\s+[A-Z][\w&'.-]{0,40}){0,4})\s+(?:reported|reports|wrote|said)/)?.[1]?.trim() ??
     null;
   const headline = sentence.match(/(?:titled|headlined|article)\s+[“"']([^”"']{8,200})[”"']/i)?.[1] ?? null;
   const date = sentence.match(/\b(\d{4}-\d{2}-\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2},? \d{4})\b/)?.[1] ?? null;
@@ -99,7 +102,7 @@ export async function readClaims(cites: { sentence: string; link: string }[], ke
         tool_choice: { type: "auto" },
         messages: [{ role: "user", content: `Each numbered sentence comes from an AI search answer and cites a link. For each, record only what the sentence itself says about its source. Copy names and quoted words exactly; do not fill anything in from the link. Reply only by calling the attributions tool.\n\n${list}` }],
       }),
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(15_000),
     });
     if (!r.ok) throw new Error(`model call failed: ${r.status}`);
     const data = await r.json();

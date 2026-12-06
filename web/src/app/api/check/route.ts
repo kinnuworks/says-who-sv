@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import { checkAnswer, checkCitations } from "@/lib/check/run";
+import { allow } from "@/lib/limit";
 
 export const maxDuration = 60;
 
 const MAX_CHARS = 40_000;
 
 export async function POST(req: Request) {
+  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  const gate = allow(ip);
+  if (!gate.ok) return NextResponse.json({ error: gate.why }, { status: 429, headers: { "retry-after": String(gate.retryAfterS) } });
   let body: { answer?: unknown; citations?: unknown };
   try {
     body = await req.json();
@@ -15,7 +19,7 @@ export async function POST(req: Request) {
   if (Array.isArray(body.citations)) {
     const cites = body.citations
       .filter((c): c is { sentence: string; link: string } => typeof c?.sentence === "string" && typeof c?.link === "string" && /^https?:\/\//.test(c.link))
-      .map((c) => ({ sentence: c.sentence.slice(0, 2000), link: c.link.slice(0, 2000) }));
+      .map((c) => ({ sentence: c.sentence.slice(0, 600), link: c.link.slice(0, 2000) }));
     if (cites.length === 0) return NextResponse.json({ error: "No source links found on this page." }, { status: 422 });
     return NextResponse.json(await checkCitations(cites));
   }

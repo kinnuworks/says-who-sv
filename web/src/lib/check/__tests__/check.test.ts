@@ -192,3 +192,33 @@ describe("focus", () => {
     expect(kept.length).toBeLessThanOrEqual(500);
   });
 });
+
+describe("hostile input stays fast", () => {
+  it("reads a long run of capitals without stalling", () => {
+    const t = Date.now();
+    readClaimPlain("A".repeat(2000) + " x");
+    expect(Date.now() - t).toBeLessThan(200);
+  });
+  it("matches a quote against a huge page stuffed with its words quickly", () => {
+    const quote = "council members approved the extended harbour night service yesterday afternoon after lengthy deliberation " .repeat(3);
+    const page = "council harbour deliberation afternoon extended ".repeat(60_000);
+    const t = Date.now();
+    findQuote(quote, page);
+    expect(Date.now() - t).toBeLessThan(3000);
+  });
+  it("never unwraps a redirect to a non-web link", () => {
+    expect(normalizeUrl("https://www.google.com/url?q=javascript:alert(1)").startsWith("https://google.com/url")).toBe(true);
+  });
+});
+
+import { allow } from "../../limit";
+
+describe("rate limit", () => {
+  it("lets 8 checks through per address per 10 minutes, then refuses", () => {
+    const t = 1_900_000_000_000;
+    for (let i = 0; i < 8; i++) expect(allow("203.0.113.9", t + i).ok).toBe(true);
+    expect(allow("203.0.113.9", t + 9).ok).toBe(false);
+    expect(allow("203.0.113.10", t + 9).ok).toBe(true);
+    expect(allow("203.0.113.9", t + 11 * 60_000).ok).toBe(true);
+  });
+});

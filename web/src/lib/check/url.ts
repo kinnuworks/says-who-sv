@@ -15,7 +15,7 @@ export function normalizeUrl(raw: string): string {
   // Google redirect links
   if (u.hostname.endsWith("google.com") && u.pathname === "/url") {
     const target = u.searchParams.get("q") || u.searchParams.get("url");
-    if (target) return normalizeUrl(target);
+    if (target && /^https?:\/\//i.test(target)) return normalizeUrl(target);
   }
   let s = u.toString();
   if (s.endsWith("/") && u.pathname !== "/") s = s.slice(0, -1);

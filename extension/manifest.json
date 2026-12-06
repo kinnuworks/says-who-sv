@@ -3,9 +3,24 @@
   "name": "Says Who",
   "version": "0.1.0",
   "description": "Checks every news link an AI search answer cites: the outlet, the quoted words, the headline and the date.",
-  "action": { "default_title": "Check this answer's sources" },
-  "background": { "service_worker": "worker.js", "type": "module" },
-  "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["https://*.vercel.app/*", "http://localhost/*"],
-  "options_page": "options.html"
+  "action": {
+    "default_title": "Check this answer's sources"
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://says-who.vercel.app/*",
+    "http://localhost/*"
+  ],
+  "options_page": "options.html",
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
 }
