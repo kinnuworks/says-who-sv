@@ -26,7 +26,9 @@ test("paste an answer and check it live", async ({ page }) => {
 
 test("an answer with no links says so", async ({ page }) => {
   await page.goto("/?state=empty");
-  await page.getByLabel("AI answer with source links").fill("No sources here at all.");
+  const box = page.getByLabel("AI answer with source links");
+  await expect(box).toHaveValue(""); // the empty state has been applied after hydration
+  await box.fill("No sources here at all.");
   await page.getByRole("button", { name: "Check the sources" }).click();
   await expect(page.getByText("No source links found")).toBeVisible({ timeout: 30_000 });
 });
