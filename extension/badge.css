@@ -1,0 +1,5 @@
+.says-who-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 4px; font: 600 11px/18px system-ui, sans-serif; vertical-align: middle; cursor: help; }
+.says-who-holds { background: #e3f3e6; color: #1b6e2a; }
+.says-who-wrong { background: #fbe4e7; color: #b00020; }
+.says-who-couldn-t-verify { background: #fbf3d9; color: #6b5400; }
+#says-who-panel { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647; max-width: 360px; padding: 10px 14px; background: #111; color: #fff; border-radius: 8px; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.25); }

@@ -1,0 +1,194 @@
+// Fixtures here are written for the tests; no publisher's text is copied in.
+import { describe, expect, it } from "vitest";
+import { findQuote, overlap } from "../text";
+import { normalizeUrl, looksLikeHomepage, looksLikeSearchPage, host } from "../url";
+import { pageFacts } from "../page";
+import { checkCitation, publisherMatches } from "../match";
+
+const BODY =
+  "The city council voted on Tuesday to extend the night bus service to the harbour district. " +
+  "Council member Rosa Vey said the change would help shift workers who finish after midnight. " +
+  "The new routes start in March and will run every twenty minutes until four in the morning.";
+
+function article(opts: { url: string; site?: string; canonical?: string; title?: string; date?: string; extra?: string }) {
+  const ld = JSON.stringify({ "@type": "NewsArticle", headline: opts.title ?? "Council extends night buses to the harbour", datePublished: opts.date ?? "2025-01-14T10:00:00Z", publisher: { name: opts.site ?? "Harbour Herald" } });
+  return `<html><head><title>${opts.title ?? "Council extends night buses to the harbour"}</title>
+  ${opts.canonical ? `<link rel="canonical" href="${opts.canonical}">` : ""}
+  <meta property="og:site_name" content="${opts.site ?? "Harbour Herald"}">
+  <script type="application/ld+json">${ld}</script></head>
+  <body><nav>Home Sport Weather</nav><article><h1>${opts.title ?? "Council extends night buses to the harbour"}</h1><p>${BODY}</p>${opts.extra ?? ""}</article><footer>Contact us</footer></body></html>`;
+}
+
+describe("findQuote", () => {
+  it("finds an exact quote after punctuation and case changes", () => {
+    expect(findQuote("council member rosa vey said the change would help SHIFT workers", BODY).kind).toBe("exact");
+  });
+  it("calls a lightly reworded quote altered", () => {
+    const r = findQuote("Rosa Vey said the change would really help night shift workers who finish after midnight", BODY);
+    expect(r.kind).toBe("altered");
+  });
+  it("calls words that are not on the page absent", () => {
+    expect(findQuote("The mayor promised free parking for every resident next year", BODY).kind).toBe("absent");
+  });
+});
+
+describe("overlap", () => {
+  it("scores shared words", () => {
+    expect(overlap("Council extends night buses", "Council extends night buses to the harbour")).toBe(1);
+    expect(overlap("Mayor cuts parking fees", "Council extends night buses")).toBeLessThan(0.5);
+  });
+});
+
+describe("url helpers", () => {
+  it("strips text fragments, tracking parameters and www", () => {
+    expect(normalizeUrl("https://www.example.com/a/b?utm_source=x&id=3#:~:text=foo")).toBe("https://example.com/a/b?id=3");
+  });
+  it("unwraps google redirect links", () => {
+    expect(host(normalizeUrl("https://www.google.com/url?q=https%3A%2F%2Fexample.org%2Fstory&sa=D"))).toBe("example.org");
+  });
+  it("spots homepages and search pages", () => {
+    expect(looksLikeHomepage("https://example.com/")).toBe(true);
+    expect(looksLikeHomepage("https://example.com/2025/01/14/council-night-buses")).toBe(false);
+    expect(looksLikeSearchPage("https://www.google.com/search?q=night+buses")).toBe(true);
+  });
+});
+
+describe("pageFacts", () => {
+  it("reads publisher, headline, date and article text without the nav and footer", () => {
+    const f = pageFacts(article({ url: "https://harbourherald.com/news/night-buses" }), "https://harbourherald.com/news/night-buses");
+    expect(f.publisher).toBe("Harbour Herald");
+    expect(f.headline).toContain("night buses");
+    expect(f.published).toContain("2025-01-14");
+    expect(f.text).toContain("Rosa Vey");
+    expect(f.text).not.toContain("Contact us");
+  });
+  it("marks a 404 as an error page", () => {
+    expect(pageFacts("<html><body>Page not found</body></html>", "https://harbourherald.com/x", 404).isErrorPage).toBe(true);
+  });
+  it("does not read an outlet's own republishing notice as a copy marker", () => {
+    const extra = "<p>Republish this story for free. Please credit: this article first appeared in Harbour Herald and include our website.</p>";
+    const f = pageFacts(article({ url: "https://harbourherald.com/news/night-buses", extra }), "https://harbourherald.com/news/night-buses");
+    expect(f.originallyAppeared).toBeNull();
+  });
+  it("reads a republished story's credit line", () => {
+    const extra = "<p>This story originally appeared in Harbour Herald.</p>";
+    const f = pageFacts(article({ url: "https://valleypost.com/night-buses", site: "Valley Post", extra }), "https://valleypost.com/night-buses");
+    expect(f.originallyAppeared).toMatch(/Harbour Herald/);
+  });
+});
+
+describe("checkCitation", () => {
+  const url = "https://harbourherald.com/news/night-buses";
+  const facts = pageFacts(article({ url }), url);
+  const claim = { link: url, outlet: "Harbour Herald ", headline: "Council extends night buses to the harbour", date: "2025-01-14", quote: "the change would help shift workers who finish after midnight" };
+
+  it("holds when outlet, headline, date and quote all match", () => {
+    const r = checkCitation(claim, facts);
+    expect(r.verdict).toBe("holds");
+    expect(r.reasons).toEqual([]);
+  });
+  it("is wrong when the quoted words are not on the page", () => {
+    const r = checkCitation({ ...claim, quote: "The mayor promised free parking for every resident next year" }, facts);
+    expect(r.verdict).toBe("wrong");
+    expect(r.reasons.join()).toMatch(/not on this page/);
+  });
+  it("is wrong when the page belongs to another outlet", () => {
+    expect(checkCitation({ ...claim, outlet: "Los Angeles Times" }, facts).outlet).toBe("no");
+  });
+  it("is wrong for a syndicated copy on an aggregator", () => {
+    const u = "https://news.yahoo.com/council-extends-night-buses-100000123.html";
+    const r = checkCitation({ ...claim, link: u }, pageFacts(article({ url: u, site: "Yahoo News" }), u));
+    expect(r.kind).toBe("copy");
+    expect(r.verdict).toBe("wrong");
+  });
+  it("is wrong for a page whose canonical points elsewhere", () => {
+    const u = "https://valleypost.com/night-buses";
+    const r = checkCitation({ ...claim, outlet: null, link: u }, pageFacts(article({ url: u, canonical: url }), u));
+    expect(r.kind).toBe("copy");
+  });
+  it("treats a regional or AMP host of the same site as the same site", () => {
+    const u = "https://eu.harbourherald.com/news/night-buses";
+    const r = checkCitation({ ...claim, link: u }, pageFacts(article({ url: u, canonical: url }), u));
+    expect(r.kind).toBe("article");
+    expect(r.verdict).toBe("holds");
+  });
+  it("keeps a story the outlet republished on its own site, and names where it first ran", () => {
+    const extra = "<p>This story originally appeared in Valley Post.</p>";
+    const r = checkCitation(claim, pageFacts(article({ url, extra }), url));
+    expect(r.verdict).toBe("holds");
+    expect(r.reasons.join()).toMatch(/first ran at Valley Post/);
+  });
+  it("is wrong for an error page or a homepage", () => {
+    expect(checkCitation(claim, pageFacts("<html><body>Not found</body></html>", url, 404)).kind).toBe("error");
+    expect(checkCitation({ ...claim, link: "https://harbourherald.com/" }, pageFacts(article({ url: "https://harbourherald.com/" }), "https://harbourherald.com/")).kind).toBe("homepage");
+  });
+  it("says it couldn't verify when the page can't be opened", () => {
+    expect(checkCitation(claim, null).verdict).toBe("couldn't verify");
+  });
+  it("flags a wrong date without calling the citation wrong", () => {
+    const r = checkCitation({ ...claim, date: "2023-06-01" }, facts);
+    expect(r.date).toBe("no");
+    expect(r.verdict).toBe("holds");
+  });
+});
+
+describe("publisherMatches", () => {
+  it("accepts a short form of the outlet's name", () => {
+    const u = "https://harbourherald.com/news/x";
+    expect(publisherMatches("HH", pageFacts(article({ url: u, site: "Harbour Herald" }), u))).toBe("yes");
+  });
+  it("accepts a short form spelled through the site's name, and nothing looser", () => {
+    const u = "https://nbcharbourcity.com/news/x";
+    const f = pageFacts(article({ url: u, site: "NBC Coast" }), u);
+    expect(publisherMatches("NBCHC", f)).toBe("yes");
+    expect(publisherMatches("CNBC", f)).toBe("no");
+  });
+  it("ignores a description that names no outlet", () => {
+    const u = "https://harbourherald.com/news/x";
+    expect(checkCitation({ link: u, outlet: "A local newsletter" }, pageFacts(article({ url: u }), u)).outlet).toBe("unknown");
+  });
+  it("matches a regional outlet on its brand's subdomain", () => {
+    const u = "https://la.eater.com/2025/1/14/best-noodles";
+    expect(publisherMatches("Eater Los Angeles", pageFacts(article({ url: u, site: "Eater LA" }), u))).toBe("yes");
+  });
+});
+
+import { findCitations, readClaimPlain } from "../extract";
+
+describe("findCitations", () => {
+  it("ties footnote markers and inline links to their sentences", () => {
+    const answer = `The council extended night buses to the harbour [1]. Rosa Vey said "the change would help shift workers" (https://valleypost.com/night-buses).\n\n[1] Harbour Herald - https://harbourherald.com/news/night-buses`;
+    const c = findCitations(answer);
+    expect(c).toHaveLength(2);
+    expect(c[0]).toEqual({ sentence: "The council extended night buses to the harbour.", link: "https://harbourherald.com/news/night-buses" });
+    expect(c[1].link).toBe("https://valleypost.com/night-buses");
+  });
+  it("gives a marker on its own line to the sentence before it", () => {
+    const c = findCitations("- The council voted to extend night buses.\n [1]\n\n[1] https://harbourherald.com/a");
+    expect(c).toEqual([{ sentence: "The council voted to extend night buses.", link: "https://harbourherald.com/a" }]);
+  });
+  it("reads markdown links", () => {
+    const c = findCitations("Buses now run all night, according to the [Harbour Herald](https://harbourherald.com/a/b).");
+    expect(c[0].link).toBe("https://harbourherald.com/a/b");
+  });
+});
+
+describe("readClaimPlain", () => {
+  it("pulls the quoted words and the credited outlet", () => {
+    const r = readClaimPlain('According to the Harbour Herald, Rosa Vey said "the change would help shift workers who finish late".');
+    expect(r.outlet).toBe("Harbour Herald");
+    expect(r.quote).toBe("the change would help shift workers who finish late");
+  });
+});
+
+import { focus } from "../support";
+
+describe("focus", () => {
+  it("keeps the paragraphs that share words with the sentence when a page is long", () => {
+    const filler = Array.from({ length: 200 }, (_, i) => `Unrelated paragraph number ${i} about sports scores and weather.`).join("\n");
+    const page = filler + "\nCouncil member Rosa Vey said the night buses will help shift workers.\n" + filler;
+    const kept = focus(page, "Rosa Vey said night buses help shift workers", 500);
+    expect(kept).toContain("Rosa Vey");
+    expect(kept.length).toBeLessThanOrEqual(500);
+  });
+});

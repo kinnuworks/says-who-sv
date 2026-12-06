@@ -1,0 +1,106 @@
+// Facts a news page states about itself: who published it, its headline, dates, the original
+// it points to, and its readable text. Pure parsing (works in a server route, a script or an
+// extension service worker), no AI model.
+import { parse, HTMLElement } from "node-html-parser";
+
+export type PageFacts = {
+  url: string;
+  publisher: string | null; // JSON-LD publisher.name or og:site_name
+  headline: string | null; // JSON-LD headline, og:title, or <title>
+  published: string | null; // ISO date from JSON-LD/OG/meta
+  modified: string | null;
+  canonical: string | null; // rel=canonical
+  ampCanonical: string | null; // AMP pages point to the full page with rel=canonical too
+  isAmp: boolean;
+  agency: string | null; // wire service named in the byline ("Associated Press", "Reuters", ...)
+  originallyAppeared: string | null; // "This article originally appeared in <outlet>"
+  text: string; // visible article text
+  isErrorPage: boolean;
+};
+
+const AGENCIES = ["Associated Press", "Reuters", "AFP", "Agence France-Presse", "Bloomberg", "The Canadian Press", "Press Association", "PA Media", "dpa", "ANI", "PTI"];
+
+function meta(root: HTMLElement, names: string[]): string | null {
+  for (const n of names) {
+    const el = root.querySelector(`meta[property="${n}"]`) || root.querySelector(`meta[name="${n}"]`) || root.querySelector(`meta[itemprop="${n}"]`);
+    const c = el?.getAttribute("content");
+    if (c && c.trim()) return c.trim();
+  }
+  return null;
+}
+
+type Json = Record<string, unknown>;
+
+function jsonLdArticles(root: HTMLElement): Json[] {
+  const out: Json[] = [];
+  for (const s of root.querySelectorAll('script[type="application/ld+json"]')) {
+    let data: unknown;
+    try {
+      data = JSON.parse(s.textContent);
+    } catch {
+      continue;
+    }
+    const stack: unknown[] = [data];
+    while (stack.length) {
+      const x = stack.pop();
+      if (Array.isArray(x)) stack.push(...x);
+      else if (x && typeof x === "object") {
+        const o = x as Json;
+        if (Array.isArray(o["@graph"])) stack.push(...(o["@graph"] as unknown[]));
+        const t = o["@type"];
+        const types = Array.isArray(t) ? t : [t];
+        if (types.some((y) => typeof y === "string" && /Article|NewsArticle|Report|BlogPosting|LiveBlogPosting/i.test(y))) out.push(o);
+      }
+    }
+  }
+  return out;
+}
+
+function nameOf(x: unknown): string | null {
+  if (!x) return null;
+  if (typeof x === "string") return x;
+  if (Array.isArray(x)) return nameOf(x[0]);
+  if (typeof x === "object" && typeof (x as Json).name === "string") return (x as Json).name as string;
+  return null;
+}
+
+export function pageFacts(html: string, url: string, status = 200): PageFacts {
+  const root = parse(html, { comment: false, blockTextElements: { script: true, style: false, noscript: false } });
+  const ld = jsonLdArticles(root)[0] ?? {};
+  const title = root.querySelector("title")?.text?.trim() ?? null;
+
+  const canonical = root.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
+  const isAmp = root.querySelector("html")?.hasAttribute("amp") || root.querySelector("html")?.hasAttribute("⚡") || /\/amp(\/|$)|[?&]amp/.test(url);
+
+  for (const sel of ["script", "style", "noscript", "nav", "footer", "header", "aside", "form", "svg"]) root.querySelectorAll(sel).forEach((e) => e.remove());
+  const body = root.querySelector("article") ?? root.querySelector("main") ?? root.querySelector("body") ?? root;
+  const text = body.structuredText.replace(/\n{2,}/g, "\n").trim();
+
+  const head = text.slice(0, 1500);
+  const tail = text.slice(-1500);
+  const agency = AGENCIES.find((a) => new RegExp(`\\b${a}\\b`).test(head) || new RegExp(`\\(${a}\\)|${a} contributed`, "i").test(tail)) ?? null;
+  // "This story originally appeared in X": a republished copy. Republishing *instructions*
+  // ("republish ... credit X") are not a copy marker, so lines about republishing are skipped.
+  const orig = text
+    .split("\n")
+    .filter((l) => !/republish|reprint|creative commons|credit\b/i.test(l))
+    .join("\n")
+    .match(/(?:this (?:story|article|piece|report) (?:was )?(?:originally|first) (?:appeared|published) (?:in|on|by|at))\s+([A-Z][^.\n]{2,60})/i);
+
+  const errorish = status >= 400 || (/\b(404|page not found|page can.?t be found|no longer available|doesn.?t exist)\b/i.test((title ?? "") + " " + head) && text.length < 3000);
+
+  return {
+    url,
+    publisher: nameOf(ld["publisher"]) ?? meta(root, ["og:site_name", "application-name"]),
+    headline: (typeof ld["headline"] === "string" ? (ld["headline"] as string) : null) ?? meta(root, ["og:title", "twitter:title"]) ?? title,
+    published: (typeof ld["datePublished"] === "string" ? (ld["datePublished"] as string) : null) ?? meta(root, ["article:published_time", "datePublished", "pubdate", "publishdate", "date", "parsely-pub-date", "sailthru.date"]),
+    modified: (typeof ld["dateModified"] === "string" ? (ld["dateModified"] as string) : null) ?? meta(root, ["article:modified_time", "dateModified"]),
+    canonical,
+    ampCanonical: isAmp ? canonical : null,
+    isAmp: Boolean(isAmp),
+    agency,
+    originallyAppeared: orig ? orig[1].trim() : null,
+    text,
+    isErrorPage: errorish,
+  };
+}

@@ -1,0 +1,118 @@
+// Split an AI search answer into attributions: which sentence cites which link, and what it
+// says about that source (outlet, headline, date, quoted words). Links and the sentence each
+// one is attached to are found by code; what the sentence claims about its source is read by
+// an AI model when a key is set, else by simple patterns.
+import { normalizeUrl } from "./url";
+import { words } from "./text";
+import type { CitationClaim } from "./match";
+
+export type Attribution = CitationClaim & { sentence: string; n: number };
+
+const URL_RE = /https?:\/\/[^\s<>()\[\]"'`]+[^\s<>()\[\]"'`.,;:!?]/g;
+
+/** Sentences with the links attached to each: inline links, markdown links, and [n] footnotes. */
+export function findCitations(answer: string): { sentence: string; link: string }[] {
+  const text = answer.replace(/\r/g, "");
+  // Footnote list: lines like "[1] https://..." or "1. Title - https://...".
+  const notes = new Map<string, string>();
+  for (const line of text.split("\n")) {
+    const m = line.match(/^\s*\[?(\d{1,3})[\].:)]\s+.*?(https?:\/\/\S+)/);
+    if (m) notes.set(m[1], m[2].replace(/[).,;]+$/, ""));
+  }
+  const body = text
+    .split("\n")
+    .filter((l) => !/^\s*\[?\d{1,3}[\].:)]\s+.*https?:\/\//.test(l))
+    .join("\n");
+  const sentences = body
+    .replace(/\n\s*((?:\[\d{1,3}\]\s*)+)(?=\n|$)/g, " $1") // a marker alone on its line belongs to the line before
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 $2") // markdown links
+    .split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(])|\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const out: { sentence: string; link: string }[] = [];
+  const seen = new Set<string>();
+  for (const s of sentences) {
+    const links = new Set<string>();
+    for (const u of s.match(URL_RE) ?? []) links.add(u);
+    for (const m of s.matchAll(/\[(\d{1,3})\]/g)) if (notes.has(m[1])) links.add(notes.get(m[1])!);
+    const clean = s.replace(/\*\*|__/g, "").replace(URL_RE, "").replace(/\[\d{1,3}\]/g, "").replace(/^[-*•]\s+/, "").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
+    if (words(clean).length < 3) continue; // a heading or a stray marker, not a claim
+    for (const l of links) {
+      const key = clean + "|" + normalizeUrl(l);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ sentence: clean, link: l });
+    }
+  }
+  return out;
+}
+
+/** Pattern reading, used when no AI model is configured: quoted words and "according to X". */
+export function readClaimPlain(sentence: string): Omit<CitationClaim, "link"> {
+  const quote = sentence.match(/[“"]([^”"]{12,400})[”"]/)?.[1] ?? null;
+  const outlet =
+    sentence.match(/(?:[Aa]ccording to|[Rr]eported by|reports?|wrote|writes|told)\s+(?:the\s+)?((?:[A-Z][\w&'.-]+\s?){1,5})/)?.[1]?.trim() ??
+    sentence.match(/^(?:The\s+)?((?:[A-Z][\w&'.-]+\s?){1,5})\s+(?:reported|reports|wrote|said)/)?.[1]?.trim() ??
+    null;
+  const headline = sentence.match(/(?:titled|headlined|article)\s+[“"']([^”"']{8,200})[”"']/i)?.[1] ?? null;
+  const date = sentence.match(/\b(\d{4}-\d{2}-\d{2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2},? \d{4})\b/)?.[1] ?? null;
+  return { outlet, headline, date, quote };
+}
+
+const TOOL = {
+  name: "attributions",
+  description: "What each numbered sentence claims about the source it cites.",
+  input_schema: {
+    type: "object",
+    properties: {
+      items: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            n: { type: "integer" },
+            outlet: { type: ["string", "null"], description: "Publication the sentence credits, as written; null if none named" },
+            headline: { type: ["string", "null"], description: "Article title the sentence gives, if any" },
+            date: { type: ["string", "null"], description: "Publication date the sentence gives, ISO if possible" },
+            quote: { type: ["string", "null"], description: "Words the sentence presents as quoted from the source, exactly as written in the sentence" },
+          },
+          required: ["n", "outlet", "headline", "date", "quote"],
+        },
+      },
+    },
+    required: ["items"],
+  },
+};
+
+export async function readClaims(cites: { sentence: string; link: string }[], key = process.env.ANTHROPIC_API_KEY_BACKUP || process.env.ANTHROPIC_API_KEY): Promise<Attribution[]> {
+  const plain = cites.map((c, n) => ({ ...c, n, ...readClaimPlain(c.sentence) }));
+  if (!key || cites.length === 0) return plain;
+  const list = cites.map((c, n) => `${n}. ${c.sentence}\n   cites: ${c.link}`).join("\n");
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({
+        model: process.env.SAYS_WHO_MODEL ?? "claude-sonnet-5-5",
+        max_tokens: 6000,
+        tools: [TOOL],
+        tool_choice: { type: "auto" },
+        messages: [{ role: "user", content: `Each numbered sentence comes from an AI search answer and cites a link. For each, record only what the sentence itself says about its source. Copy names and quoted words exactly; do not fill anything in from the link. Reply only by calling the attributions tool.\n\n${list}` }],
+      }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!r.ok) throw new Error(`model call failed: ${r.status}`);
+    const data = await r.json();
+    const use = data.content?.find((b: { type: string }) => b.type === "tool_use");
+    if (!use) throw new Error("model gave no attributions");
+    const byN = new Map<number, Omit<CitationClaim, "link">>(use.input.items.map((i: Attribution) => [i.n, i]));
+    return plain.map((p) => {
+      const m = byN.get(p.n);
+      return m ? { ...p, outlet: m.outlet ?? p.outlet, headline: m.headline ?? p.headline, date: m.date ?? p.date, quote: m.quote ?? p.quote } : p;
+    });
+  } catch (e) {
+    // Loud, not silent: the caller shows that pattern reading was used.
+    console.error("readClaims fell back to pattern reading:", (e as Error).message);
+    return plain.map((p) => ({ ...p, readBy: "patterns" }) as Attribution);
+  }
+}

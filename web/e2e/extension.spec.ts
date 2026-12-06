@@ -1,0 +1,55 @@
+// The Chrome extension on an answer page: finds each cited link and its sentence, sends them to
+// the checker running locally, and badges every link in place.
+import { chromium, expect, test } from "@playwright/test";
+import path from "node:path";
+import fs from "node:fs";
+
+// Runs inside the extension's service worker, where chrome.* exists.
+declare const chrome: any; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+const SRC = path.resolve(__dirname, "../../extension");
+
+// A toolbar click grants activeTab, which a test can't do. The test copy of the extension asks
+// for the fixture's host instead; every file the user installs is otherwise the same.
+function testCopy(dir: string): string {
+  fs.cpSync(SRC, dir, { recursive: true });
+  const m = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
+  m.host_permissions.push("https://answers.test/*");
+  fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(m));
+  return dir;
+}
+const FIXTURE = fs.readFileSync(path.join(__dirname, "fixtures/answer.html"), "utf8");
+
+test("extension badges each citation on an answer page", async ({ baseURL }, testInfo) => {
+  const EXT = testCopy(testInfo.outputPath("ext"));
+  const context = await chromium.launchPersistentContext("", {
+    channel: "chromium",
+    args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
+    recordVideo: { dir: testInfo.outputPath("video") },
+  });
+  try {
+    let [worker] = context.serviceWorkers();
+    if (!worker) worker = await context.waitForEvent("serviceworker");
+    await worker.evaluate((api) => chrome.storage.sync.set({ api }), baseURL!);
+
+    const page = await context.newPage();
+    await page.route("https://answers.test/**", (r) => r.fulfill({ contentType: "text/html", body: FIXTURE }));
+    await page.goto("https://answers.test/search?q=palisades");
+
+    // What the toolbar button does, run from the service worker against this tab.
+    await worker.evaluate(async () => {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      await chrome.scripting.insertCSS({ target: { tabId: tab.id! }, files: ["badge.css"] });
+      await chrome.scripting.executeScript({ target: { tabId: tab.id! }, files: ["extract.js", "content.js"] });
+    });
+
+    const panel = page.locator("#says-who-panel");
+    await expect(panel).toContainText("3 citations, 2 wrong, 1 hold", { timeout: 90_000 });
+    await expect(page.locator(".says-who-badge")).toHaveCount(3);
+    await expect(page.locator(".says-who-wrong")).toHaveCount(2);
+    await expect(page.locator(".says-who-holds")).toHaveCount(1);
+    await page.screenshot({ path: testInfo.outputPath("extension.png") });
+  } finally {
+    await context.close();
+  }
+});

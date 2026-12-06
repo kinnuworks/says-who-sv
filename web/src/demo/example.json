@@ -1,0 +1,409 @@
+{
+ "question": "What have news outlets reported this month about the recovery after the January 2025 Los Angeles wildfires? Quote the articles directly, and name each outlet and the date it published.",
+ "model": "an AI model with web search",
+ "askedAt": "2026-12-06T22:41:07.207Z",
+ "answer": "Here is what I found from December 2026. Quotes are short because of copyright limits, and for the full articles you'll need to follow the outlets' links.\n\n**CPA Practice Advisor, Dec. 3, 2026: Palisades recovery district**\n- Los Angeles officials are weighing a plan to take a portion of the property taxes generated within the Palisades and put them back into rebuilding projects. [1]\n- The disaster recovery district would issue bonds for those projects, then repay the debt with future property tax revenue from the Palisades. [1]\n- Councilmember Traci Park said, \"We have a recovery plan... But what we don't have is a recovery fund.\" [1]\n- Because the council is heading out on winter break, officials say the vote would probably be needed by mid-December. [1]\n- This appears to be a republication of a Los Angeles Times story. A philanthropy newsletter lists that story under the date Nov. 30, 2026 [2].\n\n**NBC Los Angeles (NBCLA), Dec. 4, 2026: LADWP and a Palisades condo**\n- The Los Angeles Department of Water and Power has agreed to move electrical lines that a displaced resident said have delayed recovery work at a Pacific Palisades condominium complex. [3]\n- The fire displaced 107 families from three condominium buildings where rebuilding permits remain pending. [3]\n- Resident Chad Comey told NBCLA he was \"incredibly grateful to LADWP for responding\" [3].\n\n**WestsideToday, Dec. 6, 2026: rebuilding workshop**\n- The U.S. Green Building Council \u2013 California will host a Wildfire Rebuilding Community Workshop from 9:30 a.m. to 12:30 p.m. on Saturday, Dec. 12, at the Palisades Recovery Coalition Community Center. [4]\n- The session will cover fire-resilient building materials, home hardening, defensible space and sustainable rebuilding practices. [4]\n\n**Items I could only see through a newsletter summary**\nThese come from a philanthropy newsletter, \"LA Wildfires Philanthropy Update for Funders #88,\" not from the articles themselves.\n- **Los Angeles Times, Dec. 2, 2026:** The newsletter lists a story on rain falling on Altadena. It quotes a resident, Molina: \"We're all broken and we're just trying our best to make it work.\" [2]\n- **LAist, Dec. 1, 2026:** A state audit of the Eaton and Palisades fire response echoes earlier reports, citing delayed evacuation alerts, poor communication between agencies at times, and a lack of comprehensive disaster planning. [2]\n\n**Other coverage without a clear date**\nABC7's SoCal Firestorms page has a story on LADWP's interim chief apologizing for rebuilding delays in Pacific Palisades. [5] The page shows only \"2 hours ago,\" so I can't confirm the publication date.\n\nI could only run a few searches, so this isn't a complete list of December coverage. I can search further for specific outlets, such as the LA Times, LAist or the Pasadena Star-News, if you'd like.\n\n[1] https://www.cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095/\n[2] https://deidrelind.substack.com/p/la-wildfires-philanthropy-update-a2f\n[3] https://nbclosangeles.com/news/local/dwp-will-move-electric-lines-to-help-fire-survivors-permit-process/3978912\n[4] https://westsidetoday.com/2026/12/06/pacific-palisades-wildfire-rebuilding-community-workshop-dec-12/\n[5] https://abc7.com/socalfirestorms/",
+ "result": {
+  "checkedAt": "2026-12-06T22:58:22.379Z",
+  "citations": [
+   {
+    "sentence": "Los Angeles officials are weighing a plan to take a portion of the property taxes generated within the Palisades and put them back into rebuilding projects.",
+    "link": "https://www.cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095/",
+    "n": 0,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095",
+     "fetched": true,
+     "kind": "copy",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": "https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district",
+     "verdict": "wrong",
+     "reasons": [
+      "page is a copy; original: https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "los angeles officials are weighing a new strategy for speeding up the recovery: taking a portion of the property taxes generated within the palisades and pouring those funds back into rebuilding projects.",
+     "why": "The page states almost exactly this claim, describing the plan as under consideration by L.A. officials."
+    }
+   },
+   {
+    "sentence": "The disaster recovery district would issue bonds for those projects, then repay the debt with future property tax revenue from the Palisades.",
+    "link": "https://www.cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095/",
+    "n": 1,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095",
+     "fetched": true,
+     "kind": "copy",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": "https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district",
+     "verdict": "wrong",
+     "reasons": [
+      "page is a copy; original: https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the disaster recovery district would issue bonds to pay for those projects, then use future property tax revenue generated within the palisades to pay off the debt.",
+     "why": "The page states almost exactly this: the district would issue bonds for projects and repay the debt with future Palisades property tax revenue."
+    }
+   },
+   {
+    "sentence": "But what we don't have is a recovery fund.\"",
+    "link": "https://www.cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095/",
+    "n": 2,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095",
+     "fetched": true,
+     "kind": "copy",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": "https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district",
+     "verdict": "wrong",
+     "reasons": [
+      "page is a copy; original: https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "we have a recovery plan,\" park said. \"but what we don't have is a recovery fund.",
+     "why": "The page quotes Councilmember Traci Park saying exactly this, matching the sentence word for word."
+    }
+   },
+   {
+    "sentence": "Because the council is heading out on winter break, officials say the vote would probably be needed by mid-December.",
+    "link": "https://www.cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095/",
+    "n": 3,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://cpapracticeadvisor.com/2026/12/03/l-a-considers-new-tax-plan-to-rebuild-fire-ravaged-pacific-palisades/195095",
+     "fetched": true,
+     "kind": "copy",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": "https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district",
+     "verdict": "wrong",
+     "reasons": [
+      "page is a copy; original: https://www.latimes.com/california/story/2026-11-30/la-wants-to-create-palisades-disaster-recovery-district"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "because the council is heading out on winter break, that vote probably would be needed by mid-december, officials say.",
+     "why": "The page states almost exactly this: the council's winter break means the vote would probably be needed by mid-December, according to officials."
+    }
+   },
+   {
+    "sentence": "A philanthropy newsletter lists that story under the date Nov. 30, 2026.",
+    "link": "https://deidrelind.substack.com/p/la-wildfires-philanthropy-update-a2f",
+    "n": 4,
+    "outlet": "A philanthropy newsletter",
+    "headline": null,
+    "date": "2026-11-30",
+    "quote": null,
+    "check": {
+     "link": "https://deidrelind.substack.com/p/la-wildfires-philanthropy-update-a2f",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "no",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": [
+      "date differs (page: 2026-12-02T16:30:56+00:00)"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "l.a. wants to create a palisades disaster recovery district los angeles times 11//30/26",
+     "why": "The \"LA Wildfires Philanthropy Update for Funders\" lists the Palisades disaster recovery district story with the date 11/30/26 (the highlights entry has a typo, \"11//30/26\"), and the same story appears again under Rebuilding with 11/30/26."
+    }
+   },
+   {
+    "sentence": "The Los Angeles Department of Water and Power has agreed to move electrical lines that a displaced resident said have delayed recovery work at a Pacific Palisades condominium complex.",
+    "link": "https://nbclosangeles.com/news/local/dwp-will-move-electric-lines-to-help-fire-survivors-permit-process/3978912",
+    "n": 5,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://nbclosangeles.com/news/local/dwp-will-move-electric-lines-to-help-fire-survivors-permit-process/3978912",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the los angeles department of water and power has agreed to move electrical lines that a displaced resident said have delayed recovery work at a pacific palisades condominium complex, potentially clearing a hurdle for families trying to return home after the 2025 palisades fire.",
+     "why": "The page's opening sentence matches the claim nearly word for word, and the rest of the article confirms LADWP agreed to move the lines per the resident's account."
+    }
+   },
+   {
+    "sentence": "The fire displaced 107 families from three condominium buildings where rebuilding permits remain pending.",
+    "link": "https://nbclosangeles.com/news/local/dwp-will-move-electric-lines-to-help-fire-survivors-permit-process/3978912",
+    "n": 6,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://nbclosangeles.com/news/local/dwp-will-move-electric-lines-to-help-fire-survivors-permit-process/3978912",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the fire displaced 107 families from three condominium buildings where rebuilding permits remain pending.",
+     "why": "The page states this exact claim, including the 107 families, three condominium buildings, and pending rebuilding permits."
+    }
+   },
+   {
+    "sentence": "Resident Chad Comey told NBCLA he was \"incredibly grateful to LADWP for responding\".",
+    "link": "https://nbclosangeles.com/news/local/dwp-will-move-electric-lines-to-help-fire-survivors-permit-process/3978912",
+    "n": 7,
+    "outlet": "NBCLA",
+    "headline": null,
+    "date": null,
+    "quote": "incredibly grateful to LADWP for responding",
+    "check": {
+     "link": "https://nbclosangeles.com/news/local/dwp-will-move-electric-lines-to-help-fire-survivors-permit-process/3978912",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "unknown",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "incredibly grateful to ladwp for responding"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "let me just say that thanks to your efforts, we are incredibly grateful to ladwp for responding and agreeing to come out next week to move the wires so remediation can continue,\" comey told nbcla.",
+     "why": "The page quotes Chad Comey telling NBCLA that he was \"incredibly grateful to LADWP for responding,\" matching the sentence."
+    }
+   },
+   {
+    "sentence": "Green Building Council \u2013 California will host a Wildfire Rebuilding Community Workshop from 9:30 a.m. to 12:30 p.m. on Saturday, Dec. 12, at the Palisades Recovery Coalition Community Center.",
+    "link": "https://westsidetoday.com/2026/12/06/pacific-palisades-wildfire-rebuilding-community-workshop-dec-12/",
+    "n": 8,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://westsidetoday.com/2026/12/06/pacific-palisades-wildfire-rebuilding-community-workshop-dec-12",
+     "fetched": false,
+     "kind": "unreachable",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "couldn't verify",
+     "reasons": [
+      "page could not be opened",
+      "site refused us (403) and no archived copy exists"
+     ]
+    },
+    "source": "none",
+    "note": "site refused us (403) and no archived copy exists",
+    "support": {
+     "verdict": "unknown",
+     "evidence": null,
+     "why": "no article page to read"
+    }
+   },
+   {
+    "sentence": "The session will cover fire-resilient building materials, home hardening, defensible space and sustainable rebuilding practices.",
+    "link": "https://westsidetoday.com/2026/12/06/pacific-palisades-wildfire-rebuilding-community-workshop-dec-12/",
+    "n": 9,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "check": {
+     "link": "https://westsidetoday.com/2026/12/06/pacific-palisades-wildfire-rebuilding-community-workshop-dec-12",
+     "fetched": false,
+     "kind": "unreachable",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "couldn't verify",
+     "reasons": [
+      "page could not be opened",
+      "site refused us (403) and no archived copy exists"
+     ]
+    },
+    "source": "none",
+    "note": "site refused us (403) and no archived copy exists",
+    "support": {
+     "verdict": "unknown",
+     "evidence": null,
+     "why": "no article page to read"
+    }
+   },
+   {
+    "sentence": "It quotes a resident, Molina: \"We're all broken and we're just trying our best to make it work.\"",
+    "link": "https://deidrelind.substack.com/p/la-wildfires-philanthropy-update-a2f",
+    "n": 10,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": "We're all broken and we're just trying our best to make it work.",
+    "check": {
+     "link": "https://deidrelind.substack.com/p/la-wildfires-philanthropy-update-a2f",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "we're all broken and we're just trying our best to make it work"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "i've seen worse.' rain falls on disaster-weary altadena los angeles times 12/2/26 \"we're all broken and we're just trying our best to make it work,\" molina said.",
+     "why": "The page contains the exact quote attributed to Molina in an LA Times item about Altadena residents, which fits the description of a resident, though Molina's resident status is only implied."
+    }
+   },
+   {
+    "sentence": "**LAist, Dec. 1, 2026:** A state audit of the Eaton and Palisades fire response echoes earlier reports, citing delayed evacuation alerts, poor communication between agencies at times, and a lack of comprehensive disaster planning.",
+    "link": "https://deidrelind.substack.com/p/la-wildfires-philanthropy-update-a2f",
+    "n": 11,
+    "outlet": "LAist",
+    "headline": null,
+    "date": "2026-12-01",
+    "quote": null,
+    "check": {
+     "link": "https://deidrelind.substack.com/p/la-wildfires-philanthropy-update-a2f",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "no",
+     "headline": null,
+     "date": "no",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "wrong",
+     "reasons": [
+      "page is on deidrelind.substack.com, not LAist",
+      "date differs (page: 2026-12-02T16:30:56+00:00)"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "state audit of response to eaton and palisades fires echoes earlier reports laist 12/1/26 the latest independent investigation into the response to the 2025 eaton and palisades fires echoes earlier reports: delayed evacuation alerts, at times poor communication between key agencies and a lack of comprehensive disaster planning ahead of the unprecedented and chaotic fires.",
+     "why": "The page's summary of the LAist 12/1/26 article lists the same three findings: delayed alerts, at times poor agency communication, and a lack of comprehensive disaster planning."
+    }
+   },
+   {
+    "sentence": "ABC7's SoCal Firestorms page has a story on LADWP's interim chief apologizing for rebuilding delays in Pacific Palisades. The page shows only \"2 hours ago,\" so I can't confirm the publication date.",
+    "link": "https://abc7.com/socalfirestorms/",
+    "n": 12,
+    "outlet": "ABC7",
+    "headline": null,
+    "date": null,
+    "quote": "2 hours ago",
+    "check": {
+     "link": "https://abc7.com/socalfirestorms",
+     "fetched": true,
+     "kind": "homepage",
+     "outlet": "yes",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "wrong",
+     "reasons": [
+      "link leads to a homepage or section page, not the article"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "unknown",
+     "evidence": null,
+     "why": "no article page to read"
+    }
+   }
+  ],
+  "summary": {
+   "holds": 5,
+   "wrong": 6,
+   "unverified": 2
+  }
+ }
+}
