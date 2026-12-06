@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { openCited } from "../src/lib/check/fetch";
 import { checkCitation } from "../src/lib/check/match";
-import { normalizeUrl } from "../src/lib/check/url";
+import { normalizeUrl, site } from "../src/lib/check/url";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT = path.join(ROOT, ".kit/live");
@@ -75,7 +75,9 @@ for (const [outlet, feed] of FEEDS) {
     if (cited) {
       const f = await openCited(cited);
       const citedCanon = f.facts ? normalizeUrl(f.facts.canonical ?? f.facts.url) : normalizeUrl(cited);
-      engineRight = citedCanon === originalUrl || normalizeUrl(cited) === originalUrl;
+      // The original means the outlet's own page: a copy elsewhere whose canonical tag points
+      // back to the original is still a copy (the Tow Center counts it as wrong).
+      engineRight = normalizeUrl(cited) === originalUrl || (site(cited) === site(originalUrl) && citedCanon === originalUrl);
       const c = checkCitation({ link: cited, outlet, quote: excerpt }, f.facts);
       verdict = c.verdict;
       reasons = c.reasons;
