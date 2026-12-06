@@ -143,6 +143,10 @@ describe("publisherMatches", () => {
     expect(publisherMatches("NBCHC", f)).toBe("yes");
     expect(publisherMatches("CNBC", f)).toBe("no");
   });
+  it("matches a short outlet name that is the site's own name", () => {
+    const u = "https://hh.org/2026/12/06/story";
+    expect(publisherMatches("HH", pageFacts(article({ url: u, site: "Harbour Herald Radio" }), u))).toBe("yes");
+  });
   it("ignores a description that names no outlet", () => {
     const u = "https://harbourherald.com/news/x";
     expect(checkCitation({ link: u, outlet: "A local newsletter" }, pageFacts(article({ url: u }), u)).outlet).toBe("unknown");

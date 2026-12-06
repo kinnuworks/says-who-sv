@@ -35,6 +35,15 @@ export const OUTLET_HOSTS: Record<string, string[]> = {
   "axios": ["axios.com"],
   "yahoo news": ["yahoo.com", "news.yahoo.com"],
   msn: ["msn.com"],
+  npr: ["npr.org"],
+  "bbc news": ["bbc.com", "bbc.co.uk"],
+  "cbs news": ["cbsnews.com"],
+  "abc news": ["abcnews.go.com", "abcnews.com"],
+  "pbs news": ["pbs.org"],
+  "pbs newshour": ["pbs.org"],
+  "al jazeera": ["aljazeera.com"],
+  propublica: ["propublica.org"],
+  calmatters: ["calmatters.org"],
   aol: ["aol.com"],
 };
 
@@ -77,6 +86,7 @@ export function publisherMatches(claimed: string, facts: PageFacts): "yes" | "no
   if (squashed.length >= 4 && hostFlat.includes(squashed)) return "yes";
   // "Eater Los Angeles" on la.eater.com: the outlet's distinctive word is the host's brand label.
   const brand = h.split(".").slice(-2, -1)[0] ?? "";
+  if (squashed.length >= 2 && brand === squashed) return "yes"; // NPR on npr.org
   if (brand.length >= 4 && canonName(claimed).split(" ").includes(brand)) return "yes";
   if (facts.publisher && acronym(facts.publisher) === squashed) return "yes"; // NBCLA = NBC Los Angeles
   // A short form spelled through the site's own name: NBCLA on nbclosangeles.com.
