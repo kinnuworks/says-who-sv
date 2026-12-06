@@ -15,7 +15,13 @@ def site(u):
     import re
     return ".".join(parts[-3:] if re.search(r"\.(co|com|org|net|gov|ac|edu)\.[a-z]{2}$", h) else parts[-2:])
 
-rows = [json.loads(l) for l in open(Path(__file__).resolve().parent.parent / ".kit/live/sample.jsonl")]
+rows, seen = [], set()
+for l in open(Path(__file__).resolve().parent.parent / ".kit/live/sample.jsonl"):
+    r = json.loads(l)
+    if r["original"] in seen:
+        continue  # an article sampled twice counts once
+    seen.add(r["original"])
+    rows.append(r)
 for r in rows:
     if r["cited"] and r["engineRight"] and site(r["cited"]) != site(r["original"]):
         r["engineRight"] = False

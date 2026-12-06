@@ -19,13 +19,15 @@ const MODEL = process.env.SAYS_WHO_SEARCH_MODEL ?? "claude-sonnet-5-5";
 // Public RSS feeds of outlets with plain article pages.
 const FEEDS: [string, string][] = [
   ["NPR", "https://feeds.npr.org/1001/rss.xml"],
-  ["The Guardian", "https://www.theguardian.com/us-news/rss"],
   ["BBC News", "https://feeds.bbci.co.uk/news/rss.xml"],
   ["CBS News", "https://www.cbsnews.com/latest/rss/main"],
-  ["The Texas Tribune", "https://www.texastribune.org/feeds/latest/"],
-  ["CalMatters", "https://calmatters.org/feed/"],
   ["ProPublica", "https://www.propublica.org/feeds/propublica/main"],
   ["Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"],
+  ["Politico", "https://rss.politico.com/politics-news.xml"],
+  ["ABC News", "https://abcnews.go.com/abcnews/topstories"],
+  ["PBS News", "https://www.pbs.org/newshour/feeds/rss/headlines"],
+  ["Los Angeles Times", "https://www.latimes.com/california/rss2.0.xml"],
+  // The Guardian, The Texas Tribune and CalMatters refuse automated feed requests (403), 2026-12-07.
 ];
 
 async function feedLinks(url: string): Promise<string[]> {
