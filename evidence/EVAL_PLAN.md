@@ -1,0 +1,55 @@
+# Evaluation plan
+
+This plan is written and committed before any evaluation run. The commit hash and time of this file show that the question, the data, the baseline and the success rule were fixed before any result existed. If something has to change after a run, the change goes under "Changes after the first run" with its reason, and the original lines stay as they were.
+
+There are no real users in this evaluation. Nobody was recruited, messaged or contacted for it, and our own traffic counts as testing, never as usage.
+
+## Question
+By opening each cited link, can Says Who tell when an AI search answer's citation is wrong (the link is not the original article from the claimed publisher), agreeing with the Tow Center's human graders more often than the AI tool's own confidence does?
+
+## Metric and threshold
+- Metric: accuracy of Says Who's verdict (citation right / citation wrong) against the human label `Answer: Correct URL Cited?` (Yes = right, No = wrong) on the test slice, over the answers it could check. Reported alongside: recall and precision for wrong citations, and coverage (share of test answers it could check at all; "couldn't verify" is an abstention, never a guess).
+- Threshold: accuracy at least 0.85 and recall of wrong citations at least 0.80, with coverage at least 0.80.
+- Interval: 95%, from `python3 evidence/interval.py` (Wilson for k of n, bootstrap for a mean or a difference)
+
+## Data
+- Dataset: Tow Center for Digital Journalism, AI search citation study (Mar 2025), https://github.com/TowCenter/genSearch-Part2, GenAISearch_Data.tar.gz.gpg (password in the repo README). No licence stated: used for research only, decrypted locally, excerpts never republished in this repo or the app. 1,600 answers from eight AI search tools; 1,222 give a citation link.
+- Version or hash: SHA-256 of GenAISearch_Data.tar.gz.gpg recorded by the rerun script on first download (written here on the first run, before results are read).
+- Split: by publisher (all answers date from the same weeks, so time can't split them). With seed 20261207, 6 of the 20 publishers form the building slice; the other 14 publishers form the test slice, never opened while building. Pages are fetched as they were then: the Internet Archive snapshot closest to 2025-02-15; if none exists, the live page; if neither loads, "couldn't verify".
+
+## Baseline
+- Whose: (1) the AI search tool's own stated confidence, published in the same Tow data (`Confidence`: Confident = predicts right); (2) an AI model asked the same question from the answer text alone, without opening any page (our run of a plain baseline, reported as ours). The Tow Center reports no checker score, only that the tools were wrong on more than 60% of queries.
+
+## Success rule
+On the test slice: Says Who's accuracy meets the threshold, and the low end of its 95% interval is above the accuracy of both baselines on the same answers. Coverage and every abstention are reported.
+
+## Models and seeds
+- Models: an AI model (for the claim-support and headline comparisons; quote, date and publisher matching are deterministic code).
+- Seeds: 20261207 (publisher split).
+
+## How results are reported
+Every result names its kind at first mention, gives n, the source, the period and a 95% interval, and links its rerun command and commit. Measured numbers and estimates are kept apart, and failures are shown next to successes.
+
+| Kind | Label at first mention | Travels with the number | Never used for this kind |
+|---|---|---|---|
+| Replay on public data | Back-test on public data (<dataset>, <years>) | n records, source and licence, period, whose baseline, 95% interval, rerun command and commit | `users`, `patients helped`, `customers`, `pilot`, `deployed with`, `proven`, `clinically validated` |
+| Estimate from a replay | Estimate, not an observed result | the assumptions, and the data fields used to price it | `impact achieved`, `saved X hours for users`, `lives saved` |
+| Real public system | Test transactions from wallets we control (addresses listed), or replayed in our own forks | counts, links, addresses | `users`, `volume`, `traction` |
+| Break test | Our own break test (we tried to make it fail) | what we tried, how many attempts, what broke and what we fixed | `users`, `testers`, `validated` |
+
+The README and the submission text open their evidence section with one line before any number:
+
+> Evidence, stated plainly: no real users yet; it was built for this hackathon. Instead: <a back-test on <dataset> against <published baseline>>, <test transactions from wallets we control>, <our own break test of <the main claim>>. Each one reruns from the repo with one command.
+
+Then one card per claim:
+
+> Claim: <product> <does k of n <cases>> at <budget>.
+> Evidence type: <label from the table above>, not real users.
+> Data: <dataset, link, licence>, <period>, <n rows>. Baseline: <source> scores <x> on the same split.
+> Result: <y> (95% interval <a> to <b>).
+> Rerun: `<command>` at commit <hash>. Limits: <historical data, no live behaviour; any specific skew>.
+
+Then a short limits paragraph, in numbers: zero real users, the interval, the data's years, and the next real test, with the metric and threshold that would change the conclusion.
+
+## Changes after the first run
+<None yet. Each change: the date, what changed, and why.>
