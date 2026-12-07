@@ -10,6 +10,8 @@ export const maxDuration = 60;
 
 const MAX_CHARS = 40_000;
 
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
 export async function POST(req: Request) {
   const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   const gate = allow(ip);
@@ -18,8 +20,9 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Send JSON: {\"answer\": \"...\"}" }, { status: 400 });
+    body = null as never;
   }
+  if (!isObject(body)) return NextResponse.json({ error: "Send JSON: {\"answer\": \"...\"}" }, { status: 400 });
   if (Array.isArray(body.citations)) {
     const cites = body.citations
       .filter((c): c is { sentence: string; link: string } => typeof c?.sentence === "string" && typeof c?.link === "string" && /^https?:\/\//.test(c.link))

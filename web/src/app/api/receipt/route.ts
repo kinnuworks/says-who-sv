@@ -12,8 +12,9 @@ export async function POST(req: Request) {
   try {
     body = JSON.parse(raw);
   } catch {
-    return NextResponse.json({ error: "Bad request." }, { status: 400 });
+    body = null as never;
   }
+  if (typeof body !== "object" || body === null || Array.isArray(body)) return NextResponse.json({ error: "Bad request." }, { status: 400 });
   if (!body.result || typeof body.signature !== "string" || !verify(body.result, body.signature)) {
     return NextResponse.json({ error: "Only a check Says Who ran can be shared." }, { status: 403 });
   }
