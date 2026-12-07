@@ -62,23 +62,32 @@ export function Citation({ c }: { c: CheckedAttribution }) {
   );
 }
 
-const KIND_PLURAL: Record<string, string> = { copy: "copies", error: "dead pages", homepage: "homepages", search: "search pages", article: "outlet or quote mismatches" };
+const KIND_NAME: Record<string, [string, string]> = {
+  copy: ["copy", "copies"],
+  error: ["dead page", "dead pages"],
+  homepage: ["homepage", "homepages"],
+  search: ["search page", "search pages"],
+  outlet: ["different outlet", "different outlets"],
+  quote: ["quote not on the page", "quotes not on the page"],
+};
+
+function cause(c: CheckedAttribution): string {
+  if (c.check.kind !== "article") return c.check.kind;
+  return c.check.outlet === "no" ? "outlet" : "quote";
+}
 
 function breakdown(data: AnswerCheck): string {
   const n = new Map<string, number>();
-  for (const c of data.citations) {
-    if (c.check.verdict !== "wrong") continue;
-    const k = KIND_PLURAL[c.check.kind] ?? c.check.kind;
-    n.set(k, (n.get(k) ?? 0) + 1);
-  }
-  return n.size ? ` (${[...n].map(([k, v]) => `${v} ${k}`).join(", ")})` : "";
+  for (const c of data.citations) if (c.check.verdict === "wrong") n.set(cause(c), (n.get(cause(c)) ?? 0) + 1);
+  const parts = [...n].map(([k, v]) => `${v} ${(KIND_NAME[k] ?? [k, k])[v === 1 ? 0 : 1]}`);
+  return parts.length ? ` (${parts.join(", ")})` : "";
 }
 
 export function Result({ data }: { data: AnswerCheck }) {
   return (
     <section aria-label="Check result">
       <p className={styles.summary}>
-        {data.citations.length} citations: {data.summary.wrong} wrong links{breakdown(data)}, {data.summary.holds} right, {data.summary.unverified} couldn&apos;t be verified
+        {data.citations.length} citations: {data.summary.wrong} wrong {data.summary.wrong === 1 ? "link" : "links"}{breakdown(data)}, {data.summary.holds} right, {data.summary.unverified} couldn&apos;t be verified
       </p>
       <p className={styles.lede}>
         A right link goes to the named outlet&apos;s own article, the page loads, and any quoted words are on it. &ldquo;Page backs it&rdquo; is a separate question: does that page support the sentence?
