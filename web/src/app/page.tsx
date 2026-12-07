@@ -156,10 +156,9 @@ export default function Home() {
                 </span>
               </h1>
               <p className="sw-lede">
-                Paste an answer from an AI search tool, with its source links.
-                Says Who opens every news link it cites and checks four things:
-                is it the outlet the answer names, is it the original article or
-                a copy, does the page load, and are the quoted words on it.
+                Paste an AI search answer. Says Who opens every news link it
+                cites and checks that it&apos;s the named outlet&apos;s original
+                article, not a copy, with the quoted words on the page.
               </p>
               <div className="sw-actions">
                 <a
