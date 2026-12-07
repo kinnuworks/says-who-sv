@@ -114,6 +114,20 @@ describe("checkCitation", () => {
     const r = checkCitation({ ...claim, outlet: null, link: u }, pageFacts(article({ url: u, canonical: url }), u));
     expect(r.kind).toBe("copy");
   });
+  it("holds for the same article on the outlet's other domain (same path, the page names that outlet)", () => {
+    // Seen on DuckDuckGo, 7 Dec 2026: the-independent.com pages carry a canonical on independent.co.uk.
+    const u = "https://www.harbour-herald.com/news/2025/night-buses-b3097523.html";
+    const canonical = "https://www.harbourherald.co.uk/news/2025/night-buses-b3097523.html";
+    const r = checkCitation({ ...claim, outlet: null, link: u }, pageFacts(article({ url: u, canonical }), u));
+    expect(r.kind).toBe("article");
+    expect(r.verdict).toBe("holds");
+  });
+  it("is still a copy when a site copies the path under its own name", () => {
+    const u = "https://valleypost.com/news/2025/night-buses-b3097523.html";
+    const canonical = "https://www.harbourherald.co.uk/news/2025/night-buses-b3097523.html";
+    const r = checkCitation({ ...claim, outlet: null, link: u }, pageFacts(article({ url: u, site: "Valley Post", canonical }), u));
+    expect(r.kind).toBe("copy");
+  });
   it("treats a regional or AMP host of the same site as the same site", () => {
     const u = "https://eu.harbourherald.com/news/night-buses";
     const r = checkCitation({ ...claim, link: u }, pageFacts(article({ url: u, canonical: url }), u));
