@@ -1,6 +1,6 @@
 // URL normalisation for citation links copied out of AI search answers.
 
-const TRACKING = /^(utm_[a-z]+|gclid|fbclid|ref|ref_src|cmpid|mc_cid|mc_eid|ocid)$/i;
+const TRACKING = /^(utm_[a-z]+|gclid|fbclid|ref|ref_src|cmpid|mc_cid|mc_eid|ocid|xtor|at_medium|at_campaign)$/i;
 
 export function normalizeUrl(raw: string): string {
   let u: URL;

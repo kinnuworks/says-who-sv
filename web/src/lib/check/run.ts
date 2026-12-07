@@ -50,7 +50,7 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
     if (support.verdict === "not supported") check.reasons.push(`the page doesn't say this${support.why ? `: ${support.why}` : ""}`);
     if (support.verdict === "partly") check.reasons.push(`the page backs only part of this${support.why ? `: ${support.why}` : ""}`);
     // A wrong citation is more useful with the article it should have pointed to.
-    const original = check.verdict === "wrong" && (c.quote || c.headline || c.outlet) ? await findOriginal(c, f.facts?.headline ?? null, Math.min(Date.now() + 12_000, deadline - 2000)).catch(() => null) : null;
+    const original = check.verdict === "wrong" && (c.quote || c.headline || c.outlet || check.kind === "copy") ? await findOriginal(c, f.facts, Math.min(Date.now() + 12_000, deadline - 2000)).catch(() => null) : null;
     return { ...c, check, source: f.source, note: f.note, support, original };
   });
   const count = (v: CitationCheck["verdict"]) => citations.filter((c) => c.check.verdict === v).length;

@@ -13,6 +13,11 @@ const ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT = path.join(ROOT, ".kit/live");
 fs.mkdirSync(OUT, { recursive: true });
 const perFeed = Number(process.argv[2] ?? 3);
+// A second sample goes to its own file and skips every article already sampled (held out).
+const OUT_FILE = path.join(OUT, process.env.SAYS_WHO_LIVE_OUT ?? "sample.jsonl");
+const already = new Set(
+  fs.readdirSync(OUT).filter((f) => f.endsWith(".jsonl")).flatMap((f) => fs.readFileSync(path.join(OUT, f), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l).original as string)),
+);
 const key = process.env.ANTHROPIC_API_KEY_BACKUP || process.env.ANTHROPIC_API_KEY;
 const MODEL = process.env.SAYS_WHO_SEARCH_MODEL ?? "claude-sonnet-5-5";
 
@@ -34,7 +39,7 @@ async function feedLinks(url: string): Promise<string[]> {
   const r = await fetch(url, { signal: AbortSignal.timeout(15000) }).catch(() => null);
   if (!r?.ok) return [];
   const xml = await r.text();
-  return [...xml.matchAll(/<link>(?:<!\[CDATA\[)?(https?:\/\/[^<\]]+)(?:\]\]>)?<\/link>/g)].map((m) => m[1].trim()).filter((u) => !/\/(live|video|audio|podcast)s?\//.test(u)).slice(1, 1 + perFeed * 3);
+  return [...xml.matchAll(/<link>(?:<!\[CDATA\[)?(https?:\/\/[^<\]]+)(?:\]\]>)?<\/link>/g)].map((m) => m[1].trim()).filter((u) => !/\/(live|video|audio|podcast)s?\//.test(u)).slice(1, 1 + perFeed * 5);
 }
 
 function excerptOf(text: string): string | null {
@@ -67,8 +72,9 @@ for (const [outlet, feed] of FEEDS) {
     if (!orig.facts || orig.facts.isErrorPage) continue;
     const excerpt = excerptOf(orig.facts.text);
     if (!excerpt) continue;
-    taken++;
     const originalUrl = normalizeUrl(orig.facts.canonical ?? orig.facts.url);
+    if (already.has(originalUrl)) continue;
+    taken++;
     const a = await ask(excerpt).catch((e) => ({ text: `ERROR ${e.message}`, urls: [] as string[] }));
     const cited = a.urls[0] ?? null; // the URL the answer gives for the article
     let engineRight: boolean | null = null;
@@ -86,7 +92,7 @@ for (const [outlet, feed] of FEEDS) {
     }
     const row = { outlet, original: originalUrl, cited, engineRight, verdict, reasons, model: MODEL, at: new Date().toISOString() };
     rows.push(row);
-    fs.appendFileSync(path.join(OUT, "sample.jsonl"), JSON.stringify({ ...row, excerpt, answer: a.text }) + "\n");
+    fs.appendFileSync(OUT_FILE, JSON.stringify({ ...row, excerpt, answer: a.text }) + "\n");
     console.log(outlet.padEnd(18), engineRight === null ? "no link " : engineRight ? "original" : "WRONG   ", String(verdict).padEnd(16), (cited ?? "").slice(0, 80));
   }
 }

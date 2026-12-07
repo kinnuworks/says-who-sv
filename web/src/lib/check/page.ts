@@ -2,6 +2,7 @@
 // it points to, and its readable text. Pure parsing (works in a server route, a script or an
 // extension service worker), no AI model.
 import { parse, HTMLElement } from "node-html-parser";
+import { overlap } from "./text";
 
 export type PageFacts = {
   url: string;
@@ -14,6 +15,7 @@ export type PageFacts = {
   isAmp: boolean;
   agency: string | null; // wire service named in the byline ("Associated Press", "Reuters", ...)
   originallyAppeared: string | null; // "This article originally appeared in <outlet>"
+  sourceLinks: string[]; // links on another site the page names as its source (copies on Yahoo and the like)
   text: string; // visible article text
   isErrorPage: boolean;
 };
@@ -64,6 +66,48 @@ function nameOf(x: unknown): string | null {
   return null;
 }
 
+function siteOf(raw: string): string | null {
+  try {
+    const h = new URL(raw).hostname.toLowerCase().replace(/^www\./, "");
+    return h.split(".").slice(/\.(?:co|com|org|net|gov|ac|edu)\.[a-z]{2}$/.test(h) ? -3 : -2).join(".");
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Where a copy says the story came from: a "provider" URL in the page's own data (Yahoo, MSN),
+ * then links to another site whose address reads like this page's headline. Only candidates:
+ * the original-finder opens each one and checks it before naming it.
+ */
+function sourceLinksOf(html: string, body: HTMLElement, url: string, headline: string | null): string[] {
+  const here = siteOf(url);
+  const out: string[] = [];
+  const add = (u: string) => {
+    const clean = u.replace(/\\\//g, "/").replace(/&amp;/g, "&");
+    if (/^https?:\/\//.test(clean) && siteOf(clean) && siteOf(clean) !== here && !out.includes(clean)) out.push(clean);
+  };
+  for (const m of html.slice(0, 4_000_000).matchAll(/providerContentUrl\\?"\s*:\s*\\?"(https?:[^"\\]{8,400})/g)) add(m[1]);
+  if (headline) {
+    const scored: [number, string][] = [];
+    for (const a of body.querySelectorAll("a[href]").slice(0, 400)) {
+      const href = a.getAttribute("href") ?? "";
+      let path: string[];
+      try {
+        path = new URL(href).pathname.split("/").filter(Boolean);
+      } catch {
+        continue;
+      }
+      if (path.length < 2) continue;
+      const slug = path.reduce((x, y) => (y.length > x.length ? y : x), "").replace(/[-_]+/g, " ").replace(/\.\w+$/, "");
+      const score = overlap(slug, headline);
+      if (slug.split(" ").length >= 4 && score >= 0.6) scored.push([score, href]);
+    }
+    scored.sort((x, y) => y[0] - x[0]).forEach(([, h]) => add(h));
+  }
+  return out.slice(0, 3);
+}
+
 export function pageFacts(html: string, url: string, status = 200): PageFacts {
   const root = parse(html, { comment: false, blockTextElements: { script: true, style: false, noscript: false } });
   const ld = jsonLdArticles(root)[0] ?? {};
@@ -91,6 +135,7 @@ export function pageFacts(html: string, url: string, status = 200): PageFacts {
   const shown = description && !flat(bodyText).includes(flat(description)) && body !== root && flat((root.querySelector("body") ?? root).structuredText).includes(flat(description));
   const lead = [headline && !bodyText.includes(headline.trim()) ? headline.trim() : null, shown ? flat(description!) : null].filter(Boolean).join("\n");
   const text = lead ? `${lead}\n${bodyText}` : bodyText;
+  const sourceLinks = sourceLinksOf(html, body, url, headline);
 
   const head = text.slice(0, 1500);
   const tail = text.slice(-1500);
@@ -116,6 +161,7 @@ export function pageFacts(html: string, url: string, status = 200): PageFacts {
     isAmp: Boolean(isAmp),
     agency,
     originallyAppeared: orig ? orig[1].trim() : null,
+    sourceLinks,
     text,
     isErrorPage: errorish,
   };
