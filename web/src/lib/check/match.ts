@@ -77,6 +77,14 @@ export function hostsFor(outlet: string): string[] {
 
 /** Does this page belong to the outlet the answer names? */
 export function publisherMatches(claimed: string, facts: PageFacts): "yes" | "no" | "unknown" {
+  // "Mortgage Professional America (MPA)": either the name or its bracketed short form may match.
+  const m = claimed.match(/^(.+?)\s*\(([^()]{2,40})\)\s*$/);
+  if (!m) return matchesOne(claimed, facts);
+  const both = [matchesOne(m[1], facts), matchesOne(m[2], facts)];
+  return both.includes("yes") ? "yes" : both.includes("no") ? "no" : "unknown";
+}
+
+function matchesOne(claimed: string, facts: PageFacts): "yes" | "no" | "unknown" {
   const h = host(facts.url);
   const known = hostsFor(claimed);
   if (known.length) return known.some((k) => h === k || h.endsWith("." + k)) ? "yes" : "no";
@@ -89,6 +97,8 @@ export function publisherMatches(claimed: string, facts: PageFacts): "yes" | "no
   if (squashed.length >= 2 && brand === squashed) return "yes"; // NPR on npr.org
   if (brand.length >= 4 && canonName(claimed).split(" ").includes(brand)) return "yes";
   if (facts.publisher && acronym(facts.publisher) === squashed) return "yes"; // NBCLA = NBC Los Angeles
+  const initials = acronym(claimed);
+  if (initials.length >= 3 && brand.startsWith(initials)) return "yes"; // Mortgage Professional America on mpamag.com
   // A short form spelled through the site's own name: NBCLA on nbclosangeles.com.
   if (squashed.length >= 4 && brand.startsWith(squashed.slice(0, 2)) && subsequence(squashed, brand)) return "yes";
   if (facts.publisher) return overlap(claimed, facts.publisher) >= 0.8 ? "yes" : "no";
@@ -97,8 +107,9 @@ export function publisherMatches(claimed: string, facts: PageFacts): "yes" | "no
 
 export function sameDay(a: string | null, b: string | null): "yes" | "no" | "unknown" {
   if (!a || !b) return "unknown";
-  const da = new Date(a);
   const db = new Date(b);
+  // "November 22" has no year, and Date would read it as 2001: use the page's year.
+  const da = new Date(/\b\d{4}\b/.test(a) || isNaN(+db) ? a : `${a.replace(/\./g, "")} ${db.getUTCFullYear()}`);
   if (isNaN(+da) || isNaN(+db)) return "unknown";
   return Math.abs(+da - +db) <= 36 * 3600 * 1000 ? "yes" : "no"; // one calendar day either side covers time zones
 }

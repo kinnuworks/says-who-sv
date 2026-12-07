@@ -72,13 +72,25 @@ export function pageFacts(html: string, url: string, status = 200): PageFacts {
   const canonical = root.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
   const isAmp = root.querySelector("html")?.hasAttribute("amp") || root.querySelector("html")?.hasAttribute("⚡") || /\/amp(\/|$)|[?&]amp/.test(url);
 
-  for (const sel of ["script", "style", "noscript", "nav", "footer", "header", "aside", "form", "svg", "template", "[hidden]", "[aria-hidden=true]"]) root.querySelectorAll(sel).forEach((e) => e.remove());
+  for (const sel of ["script", "style", "noscript", "nav", "footer", "aside", "form", "svg", "template", "[hidden]", "[aria-hidden=true]"]) root.querySelectorAll(sel).forEach((e) => e.remove());
+  // The site's header goes; an article's own header (headline, summary line, byline) stays.
+  root.querySelectorAll("header").forEach((e) => {
+    if (!e.parentNode || !(e.parentNode as HTMLElement).closest?.("article, main")) e.remove();
+  });
   // Text a reader can't see isn't part of the article (and is where a page would hide instructions).
   root.querySelectorAll("[style]").forEach((e) => {
     if (/display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0|opacity\s*:\s*0(?![.\d])/i.test(e.getAttribute("style") ?? "")) e.remove();
   });
   const body = root.querySelector("article") ?? root.querySelector("main") ?? root.querySelector("body") ?? root;
-  const text = body.structuredText.replace(/\n{2,}/g, "\n").trim();
+  const headline = (typeof ld["headline"] === "string" ? (ld["headline"] as string) : null) ?? meta(root, ["og:title", "twitter:title"]) ?? title;
+  const bodyText = body.structuredText.replace(/\n{2,}/g, "\n").trim();
+  // The headline is on the page even when a template puts it outside the article: quotes in it count.
+  // So is a summary line that templates put above the article, but only if a reader can see it.
+  const description = (typeof ld["description"] === "string" ? (ld["description"] as string) : null) ?? meta(root, ["og:description", "description"]);
+  const flat = (x: string) => x.replace(/\s+/g, " ").trim();
+  const shown = description && !flat(bodyText).includes(flat(description)) && body !== root && flat((root.querySelector("body") ?? root).structuredText).includes(flat(description));
+  const lead = [headline && !bodyText.includes(headline.trim()) ? headline.trim() : null, shown ? flat(description!) : null].filter(Boolean).join("\n");
+  const text = lead ? `${lead}\n${bodyText}` : bodyText;
 
   const head = text.slice(0, 1500);
   const tail = text.slice(-1500);
@@ -96,7 +108,7 @@ export function pageFacts(html: string, url: string, status = 200): PageFacts {
   return {
     url,
     publisher: nameOf(ld["publisher"]) ?? meta(root, ["og:site_name", "application-name"]),
-    headline: (typeof ld["headline"] === "string" ? (ld["headline"] as string) : null) ?? meta(root, ["og:title", "twitter:title"]) ?? title,
+    headline,
     published: (typeof ld["datePublished"] === "string" ? (ld["datePublished"] as string) : null) ?? meta(root, ["article:published_time", "datePublished", "pubdate", "publishdate", "date", "parsely-pub-date", "sailthru.date"]),
     modified: (typeof ld["dateModified"] === "string" ? (ld["dateModified"] as string) : null) ?? meta(root, ["article:modified_time", "dateModified"]),
     canonical,

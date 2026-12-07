@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { findQuote, overlap } from "../text";
 import { normalizeUrl, looksLikeHomepage, looksLikeSearchPage, host } from "../url";
 import { pageFacts } from "../page";
-import { checkCitation, publisherMatches } from "../match";
+import { checkCitation, publisherMatches, sameDay } from "../match";
 
 const BODY =
   "The city council voted on Tuesday to extend the night bus service to the harbour district. " +
@@ -151,6 +151,15 @@ describe("publisherMatches", () => {
     const u = "https://harbourherald.com/news/x";
     expect(checkCitation({ link: u, outlet: "A local newsletter" }, pageFacts(article({ url: u }), u)).outlet).toBe("unknown");
   });
+  it("reads an outlet written with its short form in brackets", () => {
+    const u = "https://hhmag.com/us/markets/rates-hold";
+    expect(publisherMatches("Harbour Herald Magazine (HH)", pageFacts(article({ url: u, site: "Harbour Herald" }), u))).toBe("yes");
+    expect(publisherMatches("Coast Times (CT)", pageFacts(article({ url: u, site: "Harbour Herald" }), u))).toBe("no");
+    // The site's name starts with the outlet's initials, while its publisher name is shorter.
+    const v = "https://hhmmag.com/us/rates";
+    expect(publisherMatches("Harbour Herald Monthly (HHM)", pageFacts(article({ url: v, site: "Harbour Herald" }), v))).toBe("yes");
+    expect(publisherMatches("Coast Monthly", pageFacts(article({ url: v, site: "Harbour Herald" }), v))).toBe("no");
+  });
   it("matches a regional outlet on its brand's subdomain", () => {
     const u = "https://la.eater.com/2025/1/14/best-noodles";
     expect(publisherMatches("Eater Los Angeles", pageFacts(article({ url: u, site: "Eater LA" }), u))).toBe("yes");
@@ -233,5 +242,45 @@ describe("readClaims says who read each sentence", () => {
     const got = await readClaims([{ sentence: 'According to Reuters, the mayor said "we will rebuild".', link: "https://example.com/a" }], "");
     expect(got[0].readBy).toBe("patterns");
     expect(got[0].outlet).toBe("Reuters");
+  });
+});
+
+describe("sameDay", () => {
+  it("reads a date without a year in the page's year", () => {
+    expect(sameDay("November 22", "2026-11-22T09:37:47-05:00")).toBe("yes");
+    expect(sameDay("Nov. 20", "2026-11-22T09:37:47-05:00")).toBe("no");
+  });
+  it("keeps a year that is given", () => {
+    expect(sameDay("November 22, 2025", "2026-11-22T09:37:47-05:00")).toBe("no");
+  });
+});
+
+describe("pageFacts keeps the article's own header", () => {
+  const html = `<html><head><title>Harbour Herald</title><script type="application/ld+json">{"@type":"NewsArticle","headline":"Port warns there is 'no doubt about the tides'"}</script></head>
+<body><header><nav>Home Sports Weather</nav><p>Subscribe to the Harbour Herald</p></header>
+<article><header><h1>Port reopens</h1><p>The harbour board will reopen the north pier on Monday after repairs.</p></header>
+<p>Work crews finished the decking last week, the board said in a statement on Friday afternoon.</p></article></body></html>`;
+  const f = pageFacts(html, "https://harbourherald.com/news/port");
+  it("reads the summary line in the article's header", () => {
+    expect(findQuote("will reopen the north pier on Monday after repairs", f.text)?.kind).toBe("exact");
+  });
+  it("leaves out the site's own header", () => {
+    expect(f.text).not.toContain("Subscribe to the Harbour Herald");
+  });
+  it("finds a quote that is only in the headline", () => {
+    expect(findQuote("There is no doubt about the tides.", f.text)?.kind).toBe("exact");
+  });
+});
+
+describe("pageFacts keeps a visible summary line above the article", () => {
+  const dek = "The harbour board will reopen the north pier on Monday after repairs.";
+  const page = (shown: boolean) => `<html><head><script type="application/ld+json">{"@type":"NewsArticle","headline":"Port reopens","description":"${dek}"}</script></head>
+<body><section><h1>Port reopens</h1>${shown ? `<p>${dek}</p>` : ""}</section>
+<article><p>Work crews finished the decking last week, the board said in a statement on Friday afternoon.</p></article></body></html>`;
+  it("reads it when the page shows it", () => {
+    expect(findQuote("will reopen the north pier on Monday", pageFacts(page(true), "https://harbourherald.com/a").text)?.kind).toBe("exact");
+  });
+  it("leaves it out when it is only in the page's metadata", () => {
+    expect(pageFacts(page(false), "https://harbourherald.com/a").text).not.toContain("north pier");
   });
 });

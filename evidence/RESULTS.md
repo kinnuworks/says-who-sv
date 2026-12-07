@@ -28,3 +28,7 @@ Rerun (needs the decrypted CSV from github.com/TowCenter/genSearch-Part2; passwo
 ## Rerun after the security hardening (2026-12-07)
 
 After the test slice was scored, a security review led to changes in the checker (bounded quote matching, hidden page text removed before reading, pinned addresses; commit after 3555c79). Rerun on the same cached pages: coverage 829 of 850, accuracy 793 of 829 (0.957, 95% 0.940 to 0.968), recall of wrong citations 558 of 569, precision 558 of 583. One answer changed verdict. The frozen run above stays the reported result; this is the version that is live.
+
+## Rerun after the reading fixes from real answers (2026-12-07)
+
+Checking five fresh AI search answers for the first page turned up four reading mistakes, fixed with tests: a date without a year ("November 22") was read as 2001; a quoted person could be taken for the outlet; an outlet written with its initials in brackets ("Mortgage Professional America (MPA)") did not match its site; and quoted words in a headline, an article's own header or a visible summary line above the article were not searched. Rerun on the same cached pages: building slice 317 of 328 (unchanged), test slice coverage 829 of 850 and accuracy 793 of 829 (0.957, 95% 0.940 to 0.968, unchanged from the hardening rerun), recall of wrong citations 558 of 569, precision 558 of 583. The frozen run above stays the reported result.

@@ -75,7 +75,7 @@ const TOOL = {
           type: "object",
           properties: {
             n: { type: "integer" },
-            outlet: { type: ["string", "null"], description: "Publication the sentence credits, as written; null if none named" },
+            outlet: { type: ["string", "null"], description: "News outlet, website or organisation the sentence credits as the publisher of what it reports, as written. A person who is quoted or who said something is not an outlet. Null if the sentence names no publisher." },
             headline: { type: ["string", "null"], description: "Article title the sentence gives, if any" },
             date: { type: ["string", "null"], description: "Publication date the sentence gives, ISO if possible" },
             quote: { type: ["string", "null"], description: "Words the sentence presents as quoted from the source, exactly as written in the sentence" },
@@ -91,6 +91,7 @@ const TOOL = {
 export async function readClaims(cites: { sentence: string; link: string }[], key = process.env.ANTHROPIC_API_KEY_BACKUP || process.env.ANTHROPIC_API_KEY): Promise<Attribution[]> {
   const plain = cites.map((c, n) => ({ ...c, n, ...readClaimPlain(c.sentence) }));
   if (cites.length === 0) return plain;
+  // When the AI model reads a sentence, its "no outlet named" stands: patterns would take a quoted person for one.
   if (!key) return plain.map((p) => ({ ...p, readBy: "patterns" as const }));
   const list = cites.map((c, n) => `${n}. ${c.sentence}\n   cites: ${c.link}`).join("\n");
   try {
@@ -114,7 +115,7 @@ export async function readClaims(cites: { sentence: string; link: string }[], ke
     return plain.map((p) => {
       const m = byN.get(p.n);
       return m
-        ? { ...p, outlet: m.outlet ?? p.outlet, headline: m.headline ?? p.headline, date: m.date ?? p.date, quote: m.quote ?? p.quote, readBy: "model" as const }
+        ? { ...p, outlet: m.outlet === undefined ? p.outlet : m.outlet, headline: m.headline ?? p.headline, date: m.date ?? p.date, quote: m.quote ?? p.quote, readBy: "model" as const }
         : { ...p, readBy: "patterns" as const };
     });
   } catch (e) {

@@ -20,6 +20,7 @@ export function words(s: string): string[] {
   return normalize(s)
     .replace(/[^\p{L}\p{N}'\s-]/gu, " ")
     .split(/\s+/)
+    .map((w) => w.replace(/^['-]+|['-]+$/g, "")) // 'no and tides' are no and tides; don't keeps its apostrophe
     .filter(Boolean);
 }
 
