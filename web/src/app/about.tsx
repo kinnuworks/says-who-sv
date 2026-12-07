@@ -12,7 +12,7 @@ export function About() {
           <li>It compares the outlet the sentence names with the site and publisher on the page, and reads the page&apos;s canonical link and credit lines to tell the original article from a copy on another site.</li>
           <li>It looks for any quoted words on the page and says whether they are there exactly, altered or missing, with the closest passage.</li>
           <li>An AI model reads the page and says whether it backs the sentence. Its evidence has to be found word for word on the page, or the verdict is dropped and shown as unknown.</li>
-          <li>For a link to a copy, it searches for the original and shows one only after running the same checks on it.</li>
+          <li>For a link to a copy, it follows the link the copy names as its source, or searches the outlet's site, and shows an original only after running the same checks on it.</li>
         </ol>
       </section>
       <section aria-labelledby="well" className={styles.about}>

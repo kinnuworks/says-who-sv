@@ -46,3 +46,19 @@ A first run counted 8 wrong links as called right. All 8 were mistakes in buildi
 Rerun (needs the forward test's sample and an Anthropic key; live sites change, so numbers can move):
 
     cd web && npx tsx --env-file=.env.local scripts/break-test.mts ../.kit/live/sample.jsonl ../.kit/eval/break.jsonl
+
+## Second forward sample and the original-finder (2026-12-07)
+
+Planned in evidence/EVAL_PLAN.md before the run. A second sample of fresh articles from the same 9 public feeds, none already in the first sample, asked the same way (`SAYS_WHO_LIVE_OUT=sample-2.jsonl`), with the checker frozen at commit 1555f2e. 46 answers, 45 with a link.
+
+- The engine (an AI model with web search) cited the original article in 26 of 45 answers (0.58, 95% 0.43 to 0.71).
+- Says Who checked 42 of 45 links and agreed with the known answer on 40 of 42 (0.95, 95% 0.84 to 0.99); it flagged 14 of 16 wrong citations (0.88, 95% 0.64 to 0.97). Both disagreements are links to another article from the same outlet that also carries the excerpt's words (a photo caption that ran in two ABC News stories; a CBS News story and its 60 Minutes piece).
+
+The original-finder ("The original:" under a wrong link) was changed on the first sample's 8 wrong citations: it now follows the link the copy names as its own source (its canonical link, or the provider link Yahoo keeps in the page data) before searching, and keeps a candidate only when it is the same story on the right outlet. On that tuning set it went from 0 of 8 to 7 of 8 named correctly (the miss is on Politico, which refuses automated visits).
+
+Held out, run through the whole check on the second sample's answers at 1555f2e: of the 4 citations Says Who called wrong, it named an original for 3, and all 3 were the article the excerpt came from (3 of 4, 95% 30% to 95%). The run also showed two problems, fixed afterwards with tests (commit ebef9e3): a link alone on a line after a label ("URL: https://...") was dropped, so 7 answers lost their citation; and a two-word quote let a search pick an unrelated page as "the original" once. After the fixes, on the same answers: 5 called wrong, 3 originals named, all 3 right, none wrong. Across both samples with the final code, 10 of 13 wrong citations got the right original (95% 50% to 92%) and no wrong original was named; this mixes tuning and held-out answers, so the held-out 3 of 4 is the number to quote.
+
+Rerun (needs an Anthropic and a Tavily key; live sites change):
+
+    cd web && npx tsx --env-file=.env.local scripts/original-hit.mts ../.kit/live/sample-2.jsonl
+    python3 eval/score_live.py .kit/live/sample-2.jsonl
