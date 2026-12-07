@@ -38,6 +38,7 @@ function liveDeps(): OriginalDeps | null {
 
 const SAME_HEADLINE = 0.8;
 const MAX_OPENED = 4;
+const NOT_AN_ARTICLE = /\/(watch|live|livestream|video|videos|tag|tags|topic|topics|section|category|author|authors|search)(\/|$)/i;
 
 /** The same story: the headlines match, or sentences of the copy are on the candidate page. */
 export function sameStory(copy: PageFacts, found: PageFacts): boolean {
@@ -60,6 +61,8 @@ export async function findOriginal(claim: CitationClaim, page: PageFacts | null,
 
   // Is this page the same story, on the right outlet, and not a copy itself?
   async function accept(link: string, via: "source" | "search"): Promise<Original | null> {
+    // Live streams, video pages and topic pages aren't the article an answer should cite.
+    if (NOT_AN_ARTICLE.test(new URL(link).pathname)) return null;
     const f = await deps!.open(link, Math.max(500, deadline - Date.now()));
     if (!f.facts || f.facts.isErrorPage) return null;
     // A source link the copy names is the original even when the answer misquoted it, so the

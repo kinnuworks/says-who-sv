@@ -88,6 +88,13 @@ describe("findOriginal", () => {
     expect(o?.matchedBy).toBe("source link");
   });
 
+  it("never names a live stream, video or topic page as the original", async () => {
+    const live = "https://www.harbourherald.example/watch/live";
+    const d = deps({ [live]: html({ site: "Harbour Herald", title: "Watch Harbour Herald live" }) }, [live]);
+    const o = await findOriginal({ link: COPY, outlet: "Harbour Herald", quote: "Rosa Vey said the change would help shift workers" }, null, Date.now() + 10_000, d);
+    expect(o).toBeNull();
+  });
+
   it("names no original when the quoted words are not on the candidate page", async () => {
     const d = deps({ [ORIGINAL]: html({ site: "Harbour Herald", title: "Council extends night buses to the harbour" }) }, [ORIGINAL]);
     const o = await findOriginal({ link: COPY, outlet: "Harbour Herald", quote: "The mayor promised free parking for every resident next year" }, null, Date.now() + 10_000, d);

@@ -9,6 +9,14 @@ test("first screen shows a real checked answer", async ({ page }) => {
   await expect(result.getByText("Wrong", { exact: false }).first()).toBeVisible();
 });
 
+test("a wrong copy on the first screen names the outlet's own article", async ({ page }) => {
+  await page.goto("/");
+  const result = page.getByRole("region", { name: "Check result" });
+  const original = result.getByText("The original:", { exact: false }).first();
+  await expect(original).toBeVisible();
+  await expect(original.getByRole("link")).toHaveAttribute("href", /latimes\.com\/california\/story\//);
+});
+
 test("paste an answer and check it live", async ({ page }) => {
   await page.goto("/?state=empty");
   const box = page.getByLabel("AI answer with source links");
