@@ -54,6 +54,7 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 
 ## Check it yourself
 
+- A live check saved as a signed receipt (the LA fires answer, 13 citations, checked 7 Dec 2026 02:16 UTC): https://says-who-eta.vercel.app/r/cVtCFebhRkKI
 - Unit and browser tests: `./check.sh`
 - Back-test results and rerun commands: `evidence/RESULTS.md`
 
