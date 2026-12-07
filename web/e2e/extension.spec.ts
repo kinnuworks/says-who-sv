@@ -93,7 +93,15 @@ test("on DuckDuckGo's Search Assist, a chip row cites the paragraph above it", a
   const paragraph = "The board said repairs to the decking took six weeks. Ferries resume at seven on Monday morning.";
   expect(by("https://harbourboard.example/")).toEqual([paragraph]);
   expect(by("https://coasttv.com/topics/harbour")).toEqual([paragraph]);
-  // Ordinary search results under the answer are not citations.
+  // Two chips side by side: the second chip's label is not sentence text either.
+  expect(by("https://harbourherald.com/news/tickets")).toEqual(["Tickets go on sale at noon."]);
+  expect(by("https://coasttv.com/article/tickets")).toEqual(["Tickets go on sale at noon."]);
+  // A chip row under a section cites the section's text, not its heading.
+  const section = "The board meets on Friday. It will publish the ferry timetable after the meeting.";
+  expect(by("https://harbourherald.com/news/board-meets")).toEqual([section]);
+  expect(by("https://coasttv.com/article/board")).toEqual([section]);
+  // Ordinary search results under the answer are not citations, nor is the engine's own chat link.
   expect(found.map((f) => f.link)).not.toContain("https://coasttv.com/");
-  expect(found).toHaveLength(3);
+  expect(found.map((f) => f.link)).not.toContain("https://duck.ai/chat");
+  expect(found).toHaveLength(7);
 });
