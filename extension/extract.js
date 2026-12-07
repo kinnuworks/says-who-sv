@@ -6,9 +6,11 @@
     { host: /(^|\.)perplexity\.ai$/, answer: "[id^='markdown-content'], .prose" },
     { host: /(^|\.)chatgpt\.com$/, answer: "[data-message-author-role='assistant']" },
     { host: /(^|\.)copilot\.microsoft\.com$/, answer: "[data-content='ai-message'], cib-message-group[source='bot']" },
-    { host: /(^|\.)google\.[a-z.]+$/, answer: "[data-attrid='AIOverview'], [jsname][data-subtree='aimc'], #m-x-content" },
+    { host: /(^|\.)google\.[a-z.]+$/, answer: "[data-attrid='AIOverview'], #m-x-content, [data-subtree='aimc']" },
   ];
   const BLOCK = "p, li, td, blockquote, h1, h2, h3, h4, dd";
+  // Source lists beside an answer (Google's side panel) are not citations of a sentence.
+  const NOT_CITATION = "aside, [data-xid^='aim-aside'], [data-src-id]";
 
   function unwrap(href) {
     try {
@@ -54,28 +56,52 @@
     return [best];
   }
 
+  /** The block a link sits in: its paragraph or list item, or else the nearest ancestor with a sentence's worth of text. */
+  function blockOf(a, root) {
+    const b = a.closest(BLOCK);
+    if (b && root.contains(b)) return b;
+    let el = a.parentElement;
+    while (el && el !== root && (el.textContent || "").trim().length < 80 && !el.matches("div")) el = el.parentElement;
+    return el || a.parentElement;
+  }
+
   /** The sentence around the link: the text of its block, narrowed to the sentence it ends or sits in. */
-  function sentenceFor(a) {
-    const block = a.closest(BLOCK) || a.parentElement;
+  function sentenceFor(a, root) {
+    const block = blockOf(a, root);
     const clone = block.cloneNode(true);
-    // Mark where the link sits, drop citation chips' own text (domain names, numbers).
-    const marker = "⁣";
+    // Chip buttons carry their own labels ("Harbour Board | Official site +2"): never sentence text.
+    clone.querySelectorAll("button, [role='button']").forEach((b) => b.remove());
+    const marker = "\u2063";
     const links = clone.querySelectorAll("a");
     const original = block.querySelectorAll("a");
     links.forEach((l, i) => {
       const isThis = original[i] === a;
       const t = (l.textContent || "").trim();
-      const chip = t.length < 40 && (/^\[?\d+\]?$/.test(t) || /^[\w.-]+\.[a-z]{2,}(\s*\+\d+)?$/i.test(t) || /^[\w .&-]{2,30}$/.test(t) && !/\s\w+\s\w+\s/.test(t));
+      // What comes before the link decides a short name: "prompting the CDC to" is sentence text,
+      // "...gatherings. Reuters" is a citation chip.
+      const range = block.ownerDocument.createRange();
+      range.setStart(block, 0);
+      range.setEndBefore(original[i]);
+      const before = range.toString().replace(/\s+$/, "");
+      const afterSentence = before === "" || /[.!?)\]"”:;]$/.test(before);
+      const nameLike = /^[\w .&'-]{2,30}(\s*\+\d+)?$/.test(t) && !/\s\w+\s\w+\s/.test(t);
+      const chip = t === "" || /^\[?\d+\]?$/.test(t) || /^[\w.-]+\.[a-z]{2,}(\s*\+\d+)?$/i.test(t) || /\+\d+$/.test(t) || (nameLike && afterSentence);
       if (chip) l.textContent = isThis ? marker : "";
       else if (isThis) l.textContent = t + marker;
     });
-    const text = (clone.textContent || "").replace(/\s+/g, " ").trim();
+    // Google marks highlighted words with hidden "[Highlight start]" labels for screen readers.
+    const text = (clone.textContent || "").replace(/\[Highlight (start|end)\]/g, " ").replace(/\s+/g, " ").trim();
     const at = text.indexOf(marker);
-    const sentences = text.split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(])/);
+    const sentences = [];
+    for (const piece of text.split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(])/)) {
+      // "Kennedy Jr. and" or "Dr. Lee": an abbreviation, not the end of a sentence.
+      if (sentences.length && /\b(Jr|Sr|Dr|Mr|Mrs|Ms|St|Gov|Sen|Rep|Gen|Lt|Col|No|U\.S|U\.K|[A-Z])\.$/.test(sentences[sentences.length - 1])) sentences[sentences.length - 1] += " " + piece;
+      else if (piece) sentences.push(piece);
+    }
     let pos = 0;
     for (const s of sentences) {
-      pos += s.length + 1;
-      if (at >= 0 && pos > at) return s.replace(marker, "").replace(/\s+([.,;:!?])/g, "$1").trim();
+      pos = text.indexOf(s, pos) + s.length;
+      if (at >= 0 && pos >= at) return s.replace(marker, "").replace(/\s+([.,;:!?])/g, "$1").trim();
     }
     return text.replace(marker, "").trim();
   }
@@ -86,9 +112,10 @@
     const seen = new Set();
     for (const root of containers(doc)) {
       for (const a of root.querySelectorAll("a[href]")) {
+        if (a.closest(NOT_CITATION)) continue;
         const link = outbound(a, pageHost);
         if (!link) continue;
-        const sentence = sentenceFor(a).slice(0, 1500);
+        const sentence = sentenceFor(a, root).slice(0, 1500);
         const key = sentence + "|" + link;
         if (!sentence || seen.has(key)) continue;
         seen.add(key);

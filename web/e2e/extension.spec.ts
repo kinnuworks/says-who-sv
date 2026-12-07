@@ -53,3 +53,23 @@ test("extension badges each citation on an answer page", async ({ baseURL }, tes
     await context.close();
   }
 });
+
+test("on a Google AI Overview, each link gets the sentence it cites", async ({ page }) => {
+  const html = fs.readFileSync(path.join(__dirname, "fixtures/google-aio.html"), "utf8");
+  await page.route("https://www.google.com/**", (r) => r.fulfill({ contentType: "text/html", body: html }));
+  await page.goto("https://www.google.com/search?q=north+pier");
+  await page.addScriptTag({ path: path.join(SRC, "extract.js") });
+  const found: { sentence: string; link: string }[] = await page.evaluate(() =>
+    (window as unknown as { saysWhoExtract: (d: Document) => { sentence: string; link: string }[] }).saysWhoExtract(document).map(({ sentence, link }) => ({ sentence, link })),
+  );
+  const by = (link: string) => found.filter((f) => f.link === link).map((f) => f.sentence);
+  // An inline outlet name stays in its sentence, and a link in a small span still gets the whole sentence.
+  expect(by("https://harbourboard.example/notices/n12")).toContain("Port officials said this week that the north pier will reopen on Monday, prompting the Harbour Board to issue its first ferry notice in a year.");
+  expect(by("https://coasttv.com/article/pier")).toContain("Key takeaways from coverage across outlets like Harbour Herald and Coast TV:");
+  // A citation chip's own label is not part of the sentence.
+  expect(by("https://harbourherald.com/news/pier-cost")).toEqual(["Repair cost: The board said the decking repairs cost two million dollars over six weeks."]);
+  // Abbreviations don't end a sentence.
+  expect(by("https://coasttv.com/article/pier-ferries")).toEqual(["Reopening: The Port's chair Sam F. Ortega Jr. and harbour master Lee Tan said ferries resume at seven on Monday."]);
+  // The source panel beside the answer is not a citation.
+  expect(found.map((f) => f.link)).not.toContain("https://harbourboard.example/notices");
+});

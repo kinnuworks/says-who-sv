@@ -54,6 +54,6 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 ## What doesn't work yet
 
 - Sites that refuse automated visits and have no archived copy come back as "couldn't verify", never as wrong.
-- The extension's engine-specific answer finders (Perplexity, ChatGPT search, Copilot, Google AI Overviews) are written but not yet tested on saved real pages; the generic finder and text selection work everywhere.
+- The extension's Google AI Overviews finder is tested on that page's real structure (checked 7 Dec 2026). The Perplexity, ChatGPT search and Copilot finders are written but untested on real pages, because those engines need an account to answer; the generic finder and text selection work everywhere.
 - Finding the original of a copy uses the copy's own canonical link or credit line, then a web search on the claimed outlet's site; in a small try during building, the search found a verified original for 1 of 8 wrong citations.
 - The rate limit lives in each server instance's memory; spend caps on the API keys are the real ceiling.
