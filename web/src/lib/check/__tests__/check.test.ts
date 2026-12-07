@@ -97,7 +97,9 @@ describe("checkCitation", () => {
   });
   it("is wrong for a syndicated copy on an aggregator", () => {
     const u = "https://news.yahoo.com/council-extends-night-buses-100000123.html";
-    const r = checkCitation({ ...claim, link: u }, pageFacts(article({ url: u, site: "Yahoo News" }), u));
+    // Real Yahoo copies name their source in the page data (seen on LA Times and Politico copies, 7 Dec 2026).
+    const provider = `<script>window.d={"providerContentUrl":"${url}"}</script>`;
+    const r = checkCitation({ ...claim, link: u }, pageFacts(article({ url: u, site: "Yahoo News", extra: provider }), u));
     expect(r.kind).toBe("copy");
     expect(r.verdict).toBe("wrong");
   });
