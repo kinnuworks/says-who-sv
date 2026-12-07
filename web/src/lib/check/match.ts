@@ -147,6 +147,28 @@ export type CitationCheck = {
   reasons: string[];
 };
 
+/**
+ * The same article on another domain of the same outlet (the-independent.com and independent.co.uk):
+ * the path is the same, and the page names the outlet whose domain the canonical is on.
+ */
+function sameOutletMirror(facts: PageFacts): boolean {
+  if (!facts.canonical || !facts.publisher) return false;
+  let a: URL, b: URL;
+  try {
+    a = new URL(facts.url);
+    b = new URL(facts.canonical);
+  } catch {
+    return false;
+  }
+  const path = (p: string) => p.replace(/\/+$/, "");
+  if (path(a.pathname) !== path(b.pathname) || path(a.pathname).split("/").filter(Boolean).length < 2) return false;
+  const ch = host(facts.canonical);
+  const known = hostsFor(facts.publisher);
+  if (known.length) return known.some((k) => ch === k || ch.endsWith("." + k));
+  const brand = normalize(facts.publisher).replace(/^the /, "").replace(/[^a-z0-9]/g, "");
+  return brand.length >= 4 && ch.replace(/[^a-z0-9]/g, "").includes(brand);
+}
+
 /** Combine the page's own facts with the claim. `facts` is null when the page couldn't be fetched. */
 export function checkCitation(raw: CitationClaim, facts: PageFacts | null): CitationCheck {
   // "a philanthropy newsletter" describes a source; it doesn't name one.
@@ -175,7 +197,8 @@ export function checkCitation(raw: CitationClaim, facts: PageFacts | null): Cita
   const h = host(facts.url);
   const canonHost = facts.canonical ? host(facts.canonical) : "";
   let copyOf: string | null = null;
-  if (canonHost && site(canonHost) !== site(h) && !facts.isAmp) copyOf = facts.canonical;
+  const mirror = sameOutletMirror(facts);
+  if (canonHost && site(canonHost) !== site(h) && !facts.isAmp && !mirror) copyOf = facts.canonical;
   if (!copyOf && AGGREGATOR_HOSTS.some((a) => h === a || h.endsWith("." + a))) {
     // An aggregator also runs its own articles: a page is a copy only if it names a source (a credit
     // line, a provider link) or a publisher other than the aggregator itself.
