@@ -69,7 +69,13 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <h1>Says Who</h1>
-      <p className={styles.lede}>Paste an answer from an AI search tool, with its source links. Says Who opens every news link it cites and checks the outlet, the quoted words, the headline and the date.</p>
+      <p className={styles.lede}>Paste an answer from an AI search tool, with its source links. Says Who opens every news link it cites and checks four things: is it the outlet the answer names, is it the original article or a copy, does the page load, and are the quoted words on it.</p>
+      {state.kind === "example" && (
+        <p className={styles.lede}>
+            Example: the answer below came from {example.model} on {example.askedAt.slice(0, 10)}, asked “{example.question}” Says Who checked it at{" "}
+            {new Date(example.result.checkedAt).toISOString().slice(11, 16)} UTC. Press the button to check it again now, or paste your own.
+          </p>
+      )}
       <textarea className={styles.input} value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Paste the answer and its sources here" aria-label="AI answer with source links" />
       <div className={styles.row}>
         <button className={styles.button} onClick={run} disabled={state.kind === "loading" || !answer.trim()}>
@@ -79,10 +85,7 @@ export default function Home() {
       {state.kind === "error" && <p className={styles.error}>{state.message}</p>}
       {state.kind === "example" && (
         <section>
-          <p className={styles.lede}>
-            Example: the answer above came from {example.model} on {example.askedAt.slice(0, 10)}, asked “{example.question}” Says Who checked it at{" "}
-            {new Date(example.result.checkedAt).toISOString().slice(11, 16)} UTC. Press the button to check it again now, or paste your own.
-          </p>
+
           <Result data={example.result as AnswerCheck} />
         </section>
       )}

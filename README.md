@@ -2,7 +2,7 @@
 
 Says Who opens every news link an AI search answer cites and tells you whether each one is what the answer says it is: the right outlet, the original article rather than a copy, a page that loads, and quoted words that are really on it.
 
-AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
+AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. An AI model reads what each sentence claims about its source and whether the page backs it; plain code decides whether the link itself is right. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
 
 Live app: https://says-who-eta.vercel.app
 

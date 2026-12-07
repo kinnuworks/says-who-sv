@@ -2,11 +2,30 @@
 import styles from "./page.module.css";
 import type { AnswerCheck, CheckedAttribution } from "@/lib/check/run";
 
-const VERDICT: Record<string, { label: string; cls: string }> = {
-  holds: { label: "Holds", cls: styles.holds },
-  wrong: { label: "Wrong", cls: styles.wrong },
-  "couldn't verify": { label: "Couldn't verify", cls: styles.unverified },
+const VERDICT: Record<string, { cls: string }> = {
+  holds: { cls: styles.holds },
+  wrong: { cls: styles.wrong },
+  "couldn't verify": { cls: styles.unverified },
 };
+
+const KIND_WORDS: Record<string, string> = {
+  copy: "Wrong link: a copy on another site, not the original",
+  error: "Wrong link: the page doesn't load",
+  homepage: "Wrong link: a homepage or section page, not the article",
+  search: "Wrong link: a search page, not an article",
+  unreachable: "Couldn't verify: the site wouldn't let us read the page",
+};
+
+/** Says what is wrong with the link, so "wrong" is never read as "the claim is false". */
+function headline(c: CheckedAttribution): string {
+  const k = c.check;
+  if (k.verdict === "holds") return "Right link: the outlet's own article";
+  if (k.verdict === "couldn't verify") return KIND_WORDS.unreachable;
+  if (KIND_WORDS[k.kind] && k.kind !== "unreachable") return KIND_WORDS[k.kind];
+  if (k.outlet === "no") return "Wrong link: a different outlet than the answer names";
+  if (k.quote?.kind === "absent") return "Wrong link: the quoted words aren't on this page";
+  return "Wrong link";
+}
 
 export function Citation({ c }: { c: CheckedAttribution }) {
   const v = VERDICT[c.check.verdict];
@@ -14,8 +33,7 @@ export function Citation({ c }: { c: CheckedAttribution }) {
   return (
     <li className={styles.card}>
       <div className={`${styles.verdict} ${v.cls}`}>
-        {v.label}
-        {c.check.kind !== "article" ? ` · ${c.check.kind}` : ""}
+        {headline(c)}
       </div>
       <p className={styles.sentence}>{c.sentence}</p>
       <a className={styles.url} href={c.check.link} target="_blank" rel="noreferrer noopener">
@@ -44,11 +62,26 @@ export function Citation({ c }: { c: CheckedAttribution }) {
   );
 }
 
+const KIND_PLURAL: Record<string, string> = { copy: "copies", error: "dead pages", homepage: "homepages", search: "search pages", article: "outlet or quote mismatches" };
+
+function breakdown(data: AnswerCheck): string {
+  const n = new Map<string, number>();
+  for (const c of data.citations) {
+    if (c.check.verdict !== "wrong") continue;
+    const k = KIND_PLURAL[c.check.kind] ?? c.check.kind;
+    n.set(k, (n.get(k) ?? 0) + 1);
+  }
+  return n.size ? ` (${[...n].map(([k, v]) => `${v} ${k}`).join(", ")})` : "";
+}
+
 export function Result({ data }: { data: AnswerCheck }) {
   return (
     <section aria-label="Check result">
       <p className={styles.summary}>
-        {data.citations.length} citations: {data.summary.wrong} wrong, {data.summary.holds} hold, {data.summary.unverified} couldn&apos;t be verified
+        {data.citations.length} citations: {data.summary.wrong} wrong links{breakdown(data)}, {data.summary.holds} right, {data.summary.unverified} couldn&apos;t be verified
+      </p>
+      <p className={styles.lede}>
+        A right link goes to the named outlet&apos;s own article, the page loads, and any quoted words are on it. &ldquo;Page backs it&rdquo; is a separate question: does that page support the sentence?
       </p>
       <ul className={styles.list}>
         {data.citations.map((c, i) => (
