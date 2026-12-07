@@ -1,10 +1,9 @@
-import styles from "./page.module.css";
 
 // What a judge needs to trust a verdict: the method, the measured results (Evidence ledger, STATE.md) and the limits.
 export function About() {
   return (
     <>
-      <section aria-labelledby="how" className={styles.about}>
+      <section aria-labelledby="how" className="sw-about">
         <h2 id="how">How it checks</h2>
         <ol>
           <li>It pairs each sentence with the link the answer gives for it, inline or as a numbered source.</li>
@@ -15,7 +14,7 @@ export function About() {
           <li>For a link to a copy, it follows the link the copy names as its source, or searches the outlet's site, and shows an original only after running the same checks on it.</li>
         </ol>
       </section>
-      <section aria-labelledby="well" className={styles.about}>
+      <section aria-labelledby="well" className="sw-about">
         <h2 id="well">How well it works</h2>
         <p>
           <strong>Back-test on public data (Tow Center AI search citation study, 2025), not real users.</strong> On 829 AI search answers it could check, from 14 publishers held out while it was built, Says Who agreed with the Tow Center&apos;s human graders on whether the cited link was right in 794 of 829 (0.958, 95% interval 0.942 to 0.969). The search tools&apos; own confidence got 323 of 829 right, and an AI model judging without opening the page got 601 of 829.
@@ -36,7 +35,7 @@ export function About() {
           <strong>Back-test on public data (the five AI search answers above, 6 and 7 Dec 2026), not real users.</strong> Across the 48 citations in those answers, the AI model found the outlet a sentence credits in 27, including two that only say &ldquo;It notes&rdquo; or &ldquo;The Fortune piece says&rdquo;. The pattern reader that runs without the model found 3, and took a quoted person for an outlet once. Every reading was checked by hand. Without the model, the outlet check would run on 3 of these 48 citations.
         </p>
       </section>
-      <section aria-labelledby="limits" className={styles.about}>
+      <section aria-labelledby="limits" className="sw-about">
         <h2 id="limits">Limits and responsible use</h2>
         <ul>
           <li>It has no real users yet. It was built for a hackathon, and the numbers above are tests on public data.</li>

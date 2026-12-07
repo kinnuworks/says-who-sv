@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import styles from "../../page.module.css";
 import { Result } from "../../result";
 import type { AnswerCheck } from "@/lib/check/run";
 
@@ -17,20 +16,26 @@ export function Receipt() {
       .catch(() => setState({ kind: "error" }));
   }, [id]);
   return (
-    <main className={styles.main}>
-      <h1>
+    <div className="sw-page sw-page--receipt">
+    <main className="sw-main sw-receipt">
+      <h1 className="sw-receipt__title">
         <a href="/">Says Who</a> receipt
       </h1>
-      {state.kind === "loading" && <p className={styles.lede}>Loading the receipt…</p>}
-      {state.kind === "error" && <p className={styles.error}>No such receipt. Links are case-sensitive.</p>}
+      {state.kind === "loading" && <p className="sw-lede">Loading the receipt…</p>}
+      {state.kind === "error" && <p className="sw-error">No such receipt. Links are case-sensitive.</p>}
       {state.kind === "ok" && (
         <>
-          <p className={styles.lede}>
+          <p className="sw-lede">
             Checked {new Date(state.r.result.checkedAt).toUTCString()}. Each card shows what the answer claimed, what the page showed, and which copy of the page was read.
           </p>
-          <Result data={state.r.result} />
+          <div className="sw-window sw-window--receipt">
+            <div className="sw-window__body">
+              <Result data={state.r.result} />
+            </div>
+          </div>
         </>
       )}
     </main>
+    </div>
   );
 }

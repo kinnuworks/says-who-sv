@@ -1,14 +1,24 @@
 "use client";
 import { useEffect, useState } from "react";
-import styles from "./page.module.css";
 import type { AnswerCheck } from "@/lib/check/run";
 import { Result } from "./result";
 import { About } from "./about";
 import { EXAMPLES } from "@/demo/examples";
 
-type State = { kind: "example" } | { kind: "empty" } | { kind: "loading" } | { kind: "error"; message: string } | { kind: "result"; data: AnswerCheck; signature: string };
+type State =
+  | { kind: "example" }
+  | { kind: "empty" }
+  | { kind: "loading" }
+  | { kind: "error"; message: string }
+  | { kind: "result"; data: AnswerCheck; signature: string };
 
-function Share({ result, signature }: { result: AnswerCheck; signature: string }) {
+function Share({
+  result,
+  signature,
+}: {
+  result: AnswerCheck;
+  signature: string;
+}) {
   const [link, setLink] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +26,11 @@ function Share({ result, signature }: { result: AnswerCheck; signature: string }
     setBusy(true);
     setError(null);
     try {
-      const r = await fetch("/api/receipt", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ result, signature }) });
+      const r = await fetch("/api/receipt", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ result, signature }),
+      });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
       setLink(`${window.location.origin}/r/${d.id}`);
@@ -27,20 +41,51 @@ function Share({ result, signature }: { result: AnswerCheck; signature: string }
     }
   }
   return (
-    <div className={styles.row}>
+    <div className="sw-share">
       {link ? (
         <span>
           Receipt: <a href={link}>{link}</a>
         </span>
       ) : (
-        <button className={styles.link} onClick={share} disabled={busy}>
-          {busy ? "Saving…" : "Share this check (saves the citations and verdicts at a public link)"}
+        <button className="sw-textbtn" onClick={share} disabled={busy}>
+          {busy
+            ? "Saving…"
+            : "Share this check (saves the citations and verdicts at a public link)"}
         </button>
       )}
-      {error && <span className={styles.error}>{error}</span>}
+      {error && <span className="sw-error-text">{error}</span>}
     </div>
   );
 }
+
+// The checks each card reports, lit in turn while the links are being opened.
+const STEPS = [
+  "Page read",
+  "Outlet named",
+  "Quote",
+  "Date given",
+  "Page backs it (AI model)",
+];
+
+function Opening() {
+  return (
+    <div
+      className="sw-state sw-state--loading"
+      role="status"
+      aria-label="Checking"
+    >
+      <ol className="sw-progress">
+        {STEPS.map((s, i) => (
+          <li key={s} style={{ "--i": i } as React.CSSProperties}>
+            {s}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+const time = (iso: string) => new Date(iso).toISOString().slice(11, 16);
 
 export default function Home() {
   const [pick, setPick] = useState(0);
@@ -61,58 +106,199 @@ export default function Home() {
       setState({ kind: "empty" });
     }
     if (forced === "loading") setState({ kind: "loading" });
-    if (forced === "error") setState({ kind: "error", message: "No source links found in that answer. Paste it with its links or numbered sources." });
+    if (forced === "error")
+      setState({
+        kind: "error",
+        message:
+          "No source links found in that answer. Paste it with its links or numbered sources.",
+      });
   }, []);
 
   async function run() {
     setState({ kind: "loading" });
     try {
-      const r = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ answer }) });
+      const r = await fetch("/api/check", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ answer }),
+      });
       const data = await r.json();
-      setState(r.ok ? { kind: "result", data: data.result, signature: data.signature } : { kind: "error", message: data.error ?? `Check failed (${r.status})` });
+      setState(
+        r.ok
+          ? { kind: "result", data: data.result, signature: data.signature }
+          : {
+              kind: "error",
+              message: data.error ?? `Check failed (${r.status})`,
+            },
+      );
     } catch {
-      setState({ kind: "error", message: "Couldn't reach the checker. Try again." });
+      setState({
+        kind: "error",
+        message: "Couldn't reach the checker. Try again.",
+      });
     }
   }
 
-  return (
-    <main className={styles.main}>
-      <h1>Says Who</h1>
-      <p className={styles.lede}>Paste an answer from an AI search tool, with its source links. Says Who opens every news link it cites and checks four things: is it the outlet the answer names, is it the original article or a copy, does the page load, and are the quoted words on it.</p>
-      <div role="group" aria-label="Real answers to try" className={styles.row}>
-        <span>Real answers to try:</span>
-        {EXAMPLES.map((e, i) => (
-          <button key={e.topic} className={styles.chip} aria-pressed={state.kind === "example" && i === pick} onClick={() => choose(i)}>
-            {e.topic}
-          </button>
-        ))}
-      </div>
-      {state.kind === "example" && (
-        <p className={styles.lede}>
-            Example: the answer below came from {example.model} on {example.askedAt.slice(0, 10)}, asked “{example.question}” Says Who checked it at{" "}
-            {new Date(example.result.checkedAt).toISOString().slice(11, 16)} UTC. Press the button to check it again now, or paste your own.
-          </p>
-      )}
-      <textarea className={styles.input} value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Paste the answer and its sources here" aria-label="AI answer with source links" />
-      <div className={styles.row}>
-        <button className={styles.button} onClick={run} disabled={state.kind === "loading" || !answer.trim()}>
-          {state.kind === "loading" ? "Opening every link…" : "Check the sources"}
-        </button>
-      </div>
-      {state.kind === "error" && <p className={styles.error}>{state.message}</p>}
-      {state.kind === "example" && (
-        <section>
+  const showingExample = state.kind === "example";
+  const n = example.result.citations.length;
 
-          <Result data={example.result} />
+  return (
+    <div className="sw-page">
+      <main className="sw-main">
+        <section className="sw-hero">
+          <div className="sw-hero__band">
+            <div className="sw-hero__backdrop" aria-hidden="true" />
+            <div className="sw-hero__copy">
+              <h1 className="sw-title">
+                <span className="sw-title__name">Says Who</span>{" "}
+                <span className="sw-title__tag">
+                  Every news citation in an AI answer, checked.
+                </span>
+              </h1>
+              <p className="sw-lede">
+                Paste an answer from an AI search tool, with its source links.
+                Says Who opens every news link it cites and checks four things:
+                is it the outlet the answer names, is it the original article or
+                a copy, does the page load, and are the quoted words on it.
+              </p>
+              <div className="sw-actions">
+                <a
+                  className="sw-btn sw-btn--hero"
+                  href="#answer"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const box = document.getElementById("answer");
+                    box?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "center",
+                    });
+                    box?.focus({ preventScroll: true });
+                  }}
+                >
+                  Paste your own
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="sw-stage" id="check">
+            <div className="sw-window">
+              <div className="sw-window__bar">
+                <span className="sw-picker__label">Real answers to try:</span>
+                <span className="sw-window__end">
+                  {showingExample
+                    ? `${n} citations, checked ${example.result.checkedAt.slice(0, 10)}`
+                    : state.kind === "result"
+                      ? `${state.data.citations.length} citations, checked ${time(state.data.checkedAt)} UTC`
+                      : "Paste an answer"}
+                </span>
+              </div>
+
+              <div className="sw-window__main">
+                <div
+                  role="group"
+                  aria-label="Real answers to try"
+                  className="sw-picker"
+                >
+                  <div className="sw-picker__chips">
+                    {EXAMPLES.map((e, i) => (
+                      <button
+                        key={e.topic}
+                        className="sw-chip"
+                        aria-pressed={showingExample && i === pick}
+                        onClick={() => choose(i)}
+                      >
+                        {e.topic}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="sw-window__body">
+                  <div className="sw-window__scroll">
+                    {showingExample && (
+                      <p className="sw-note">
+                        Example: the answer below came from {example.model} on{" "}
+                        {example.askedAt.slice(0, 10)}, asked “
+                        {example.question}” Says Who checked it at{" "}
+                        {time(example.result.checkedAt)} UTC. Press the button
+                        to check it again now, or paste your own.
+                      </p>
+                    )}
+                    {showingExample && <Result data={example.result} />}
+                    {state.kind === "result" && (
+                      <>
+                        <Share
+                          result={state.data}
+                          signature={state.signature}
+                        />
+                        <Result data={state.data} />
+                      </>
+                    )}
+                    {state.kind === "loading" && <Opening />}
+                    {state.kind === "error" && (
+                      <div className="sw-state sw-state--error" role="alert">
+                        <p className="sw-error">{state.message}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="sw-compose">
+                    <textarea
+                      id="answer"
+                      className="sw-input"
+                      value={answer}
+                      onChange={(e) => setAnswer(e.target.value)}
+                      placeholder="Paste the answer and its sources here"
+                      aria-label="AI answer with source links"
+                    />
+                    <div className="sw-compose__row">
+                      <button
+                        className="sw-btn"
+                        onClick={run}
+                        disabled={state.kind === "loading" || !answer.trim()}
+                      >
+                        {state.kind === "loading"
+                          ? "Opening every link…"
+                          : "Check the sources"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="sw-proof">
+            <ul className="sw-stats" aria-label="Measured results">
+              <li>
+                <span className="sw-stats__value">794 of 829</span>
+                <span className="sw-stats__label">
+                  AI search answers where it agreed with the Tow Center&apos;s
+                  human graders on whether the cited link was right
+                </span>
+              </li>
+              <li>
+                <span className="sw-stats__value">3 of 42</span>
+                <span className="sw-stats__label">
+                  citations it checked in six Google AI Overviews credit an
+                  outlet the link isn&apos;t from
+                </span>
+              </li>
+              <li>
+                <span className="sw-stats__value">4 of 21</span>
+                <span className="sw-stats__label">
+                  citations in six DuckDuckGo AI answers link a copy, not the
+                  original
+                </span>
+              </li>
+            </ul>
+            <p className="sw-stats__note">
+              Back-tests on public data, not real users. Details under How well
+              it works.
+            </p>
+          </div>
         </section>
-      )}
-      {state.kind === "result" && (
-        <>
-          <Share result={state.data} signature={state.signature} />
-          <Result data={state.data} />
-        </>
-      )}
-      <About />
-    </main>
+        <About />
+      </main>
+    </div>
   );
 }

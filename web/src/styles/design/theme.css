@@ -1,0 +1,30 @@
+/* Says Who theme: Kelp's measured system (design/refs/kelp/system.md). Tokens only. */
+:root {
+  --sheet: #ffffff; --sheet-2: #f5f7f9;
+  --ink: #1a344a; --ink-2: #4f4f4f; --ink-3: #616a77;
+  --rule: #dde2e6; --rule-strong: #7d8a96;
+  --act: #3d7d7d; --act-ink: #367272; --on-act: #ffffff; --focus: #3d7d7d;
+  --ok: #065f46; --ok-bg: #d1fae5; --bad: #b91c1c; --bad-bg: #fee2e2; --warn: #92400e; --warn-bg: #fef3c7;
+  --btn-bg: #1a344a; --btn-fg: #ffffff; --btn-border: #1a344a; --btn-radius: 7px;
+  --h-control: 42px; --pad-control: 35px; --btn-fs: 0.9375rem; --btn-weight: 500;
+  --shadow-btn: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06);
+  --font-display: var(--font-ref-display), Georgia, serif; --font-heading: var(--font-display);
+  --font-ui: var(--font-ref-body), system-ui, sans-serif; --font-body: var(--font-ui);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-display: clamp(2rem, 1.55rem + 1.9vw, 3.0625rem); --lh-display: 1.15; --track-display: -0.02em; --weight-display: 400;
+  --fs-h2: clamp(1.75rem, 1.5rem + 1vw, 2.1875rem); --fs-h3: 1.3125rem; --weight-heading: 600; --track-heading: -0.01em; --lh-heading: 1.25;
+  --fs-lead: 1rem; --fs-body: 1rem; --fs-small: 0.875rem; --fs-label: 0.875rem;
+  --label-case: uppercase; --label-track: 0.1em; --label-weight: 600; --label-font: var(--font-ui);
+  --r-card: 7px; --r-window: 14px; --r-control: 7px; --r-badge: 5px; --pill-dot-radius: 50%;
+  --card-edge: transparent; --card-bg: #f2f5f6; --card-bar: 3px;
+  --frame-line: #dde2e6; --shadow-window: 0 4px 12px rgb(0 0 0 / 0.12); --shadow-card: none;
+  --chrome-bg: transparent; --chrome-fg: var(--ink-3); --chrome-font: var(--font-ui); --chrome-pad: 24px 28px;
+  --title-pill-bg: #e3eaee; --title-pill-pad: 4px 8px; --chrome-title-weight: 600;
+  --paper: #f5f7f9;
+  --page-max: 1100px; --copy-max: 760px; --stage-max: 920px; --pad-panel: 28px;
+  --title-tag: #3d7d7d; --stat-font: var(--font-display); --stat-size: 1.0625rem; --stat-weight: 600;
+  --summary-font: var(--font-display); --claim-font: var(--font-display); --claim-size: 1.125rem;
+  --verdict-size: 0.8125rem; --evidence-head-font: var(--font-display);
+  --gap-section: clamp(56px, 7vw, 84px);
+  --chip-bg: #ffffff; --chip-edge: #c7cfd6; --chip-on-bg: #1a344a; --chip-on-fg: #ffffff;
+}

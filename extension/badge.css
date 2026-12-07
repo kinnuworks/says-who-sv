@@ -1,5 +1,7 @@
-.says-who-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 4px; font: 600 11px/18px system-ui, sans-serif; vertical-align: middle; cursor: help; }
-.says-who-holds { background: #e3f3e6; color: #1b6e2a; }
-.says-who-wrong { background: #fbe4e7; color: #b00020; }
-.says-who-couldn-t-verify { background: #fbf3d9; color: #6b5400; }
-#says-who-panel { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647; max-width: 360px; padding: 10px 14px; background: #111; color: #fff; border-radius: 8px; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+/* Says Who badges and panel, in the web app's Kelp look: tag pills and a briefing card. */
+.says-who-badge { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 5px; font: 600 13px/20px system-ui, -apple-system, "Segoe UI", sans-serif; vertical-align: middle; cursor: help; white-space: nowrap; }
+.says-who-holds { background: #d1fae5; color: #065f46; }
+.says-who-wrong { background: #fee2e2; color: #b91c1c; }
+.says-who-couldn-t-verify { background: #fef3c7; color: #92400e; }
+#says-who-panel { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647; max-width: 380px; padding: 14px 18px 14px 21px; background: #ffffff; color: #4f4f4f; border-radius: 11px; border-left: 3px solid #3d7d7d; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 0 0 1px #dde2e6; }
+#says-who-panel .says-who-name { display: block; font: 600 17px/1.3 Lora, Georgia, "Times New Roman", serif; color: #1a344a; margin-bottom: 2px; }

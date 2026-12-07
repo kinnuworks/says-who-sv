@@ -1,12 +1,14 @@
 "use client";
-import styles from "./page.module.css";
 import type { AnswerCheck, CheckedAttribution } from "@/lib/check/run";
 
 const VERDICT: Record<string, { cls: string }> = {
-  holds: { cls: styles.holds },
-  wrong: { cls: styles.wrong },
-  "couldn't verify": { cls: styles.unverified },
+  holds: { cls: "sw-holds" },
+  wrong: { cls: "sw-wrong" },
+  "couldn't verify": { cls: "sw-unverified" },
 };
+
+// Wrong links first, then the ones it couldn't check, then the ones that hold.
+const RANK: Record<string, number> = { wrong: 0, "couldn't verify": 1, holds: 2 };
 
 const KIND_WORDS: Record<string, string> = {
   copy: "Wrong link: a copy on another site, not the original",
@@ -31,27 +33,28 @@ export function Citation({ c }: { c: CheckedAttribution }) {
   const v = VERDICT[c.check.verdict];
   const q = c.check.quote;
   return (
-    <li className={styles.card}>
-      <div className={`${styles.verdict} ${v.cls}`}>
+    <li className={`sw-card ${v.cls}`}>
+      <div className="sw-verdict">
+        <span className="sw-verdict__mark" aria-hidden="true" />
         {headline(c)}
       </div>
-      <p className={styles.sentence}>{c.sentence}</p>
-      <a className={styles.url} href={c.check.link} target="_blank" rel="noreferrer noopener">
+      <p className="sw-claim">{c.sentence}</p>
+      <a className="sw-url" href={c.check.link} target="_blank" rel="noreferrer noopener">
         {c.check.link}
       </a>
       {c.original && (
-        <p className={styles.sentence}>
+        <p className="sw-original">
           The original: <a href={c.original.link} target="_blank" rel="noreferrer noopener">{c.original.headline ?? c.original.link}</a> (found by its {c.original.matchedBy}, checked on the page)
         </p>
       )}
       {c.check.reasons.length > 0 && (
-        <ul className={styles.reasons}>
+        <ul className="sw-reasons">
           {c.check.reasons.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
       )}
-      <div className={styles.facts}>
+      <div className="sw-facts">
         {c.outlet && (<><span>Outlet named</span><span>{c.outlet} · {c.check.outlet === "yes" ? "matches the page" : c.check.outlet === "no" ? "does not match the page" : "not confirmed"}</span></>)}
         {q && (<><span>Quote</span><span>{q.kind === "exact" ? "found word for word" : q.kind === "altered" ? `reworded on the page: “${q.passage}”` : q.passage && q.similarity >= 0.4 ? `not on the page; closest words there: “${q.passage}”` : "not on the page"}</span></>)}
         {c.date && (<><span>Date given</span><span>{c.date} · {c.check.date === "yes" ? "matches" : c.check.date === "no" ? "differs" : "page has no date"}</span></>)}
@@ -86,21 +89,24 @@ function breakdown(data: AnswerCheck): string {
 export function Result({ data }: { data: AnswerCheck }) {
   return (
     <section aria-label="Check result">
-      <p className={styles.summary}>
+      <p className="sw-summary">
         {data.citations.length} citations: {data.summary.wrong} wrong {data.summary.wrong === 1 ? "link" : "links"}{breakdown(data)}, {data.summary.holds} right, {data.summary.unverified} couldn&apos;t be verified
       </p>
-      <p className={styles.lede}>
+      <p className="sw-key">
         A right link goes to the named outlet&apos;s own article, the page loads, and any quoted words are on it. &ldquo;Page backs it&rdquo; is a separate question: does that page support the sentence? An AI model answers it, and its quote must be on the page.
       </p>
       {data.citations.some((c) => c.readBy === "patterns") && (
-        <p className={styles.lede}>
+        <p className="sw-key">
           The AI model could not read {data.citations.every((c) => c.readBy === "patterns") ? "these sentences" : "some sentences"}, so outlet names and quotes there were read by simple patterns and may be missed.
         </p>
       )}
-      <ul className={styles.list}>
-        {data.citations.map((c, i) => (
-          <Citation key={i} c={c} />
-        ))}
+      <ul className="sw-list">
+        {data.citations
+          .map((c, i) => ({ c, i }))
+          .sort((a, b) => RANK[a.c.check.verdict] - RANK[b.c.check.verdict] || a.i - b.i)
+          .map(({ c, i }) => (
+            <Citation key={i} c={c} />
+          ))}
       </ul>
     </section>
   );
