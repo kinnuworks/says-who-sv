@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import styles from "./page.module.css";
 import type { AnswerCheck } from "@/lib/check/run";
 import { Result } from "./result";
+import { About } from "./about";
 import example from "@/demo/example.json";
 
 type State = { kind: "example" } | { kind: "empty" } | { kind: "loading" } | { kind: "error"; message: string } | { kind: "result"; data: AnswerCheck; signature: string };
@@ -95,6 +96,7 @@ export default function Home() {
           <Result data={state.data} />
         </>
       )}
+      <About />
     </main>
   );
 }

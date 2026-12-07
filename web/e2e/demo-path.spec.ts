@@ -48,3 +48,14 @@ test("a live check can be shared as a receipt, and a forged one is refused", asy
   const forged = await request.post("/api/receipt", { data: { result: { checkedAt: "x", citations: [], summary: { holds: 9, wrong: 0, unverified: 0 } }, signature: "00" } });
   expect(forged.status()).toBe(403);
 });
+
+test("the first page says how it checks, how well it works and its limits", async ({ page }) => {
+  await page.goto("/");
+  const how = page.getByRole("region", { name: "How it checks" });
+  await expect(how).toContainText("found word for word on the page");
+  const well = page.getByRole("region", { name: "How well it works" });
+  await expect(well).toContainText("794 of 829");
+  await expect(well).toContainText("38 of the 40");
+  const limits = page.getByRole("region", { name: "Limits and responsible use" });
+  await expect(limits).toContainText("no real users");
+});

@@ -17,3 +17,6 @@
 .reasons { margin: 6px 0 0; padding-left: 18px; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; margin-top: 8px; }
 .error { color: #b00020; }
+.about { margin-top: 40px; }
+.about h2 { font-size: 18px; margin: 0 0 8px; }
+.about li { margin: 4px 0; }

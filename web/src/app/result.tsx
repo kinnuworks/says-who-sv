@@ -55,7 +55,7 @@ export function Citation({ c }: { c: CheckedAttribution }) {
         {c.outlet && (<><span>Outlet named</span><span>{c.outlet} · {c.check.outlet === "yes" ? "matches the page" : c.check.outlet === "no" ? "does not match the page" : "not confirmed"}</span></>)}
         {q && (<><span>Quote</span><span>{q.kind === "exact" ? "found word for word" : q.kind === "altered" ? `reworded on the page: “${q.passage}”` : q.passage && q.similarity >= 0.4 ? `not on the page; closest words there: “${q.passage}”` : "not on the page"}</span></>)}
         {c.date && (<><span>Date given</span><span>{c.date} · {c.check.date === "yes" ? "matches" : c.check.date === "no" ? "differs" : "page has no date"}</span></>)}
-        {c.support && c.support.verdict !== "unknown" && (<><span>Page backs it</span><span>{c.support.verdict === "supported" ? "yes" : c.support.verdict === "partly" ? "partly" : "no"}{c.support.evidence ? `: “${c.support.evidence}”` : ""}</span></>)}
+        {c.support && c.support.verdict !== "unknown" && (<><span>Page backs it (AI model)</span><span>{c.support.verdict === "supported" ? "yes" : c.support.verdict === "partly" ? "partly" : "no"}{c.support.evidence ? `: “${c.support.evidence}”` : ""}</span></>)}
         <span>Page read</span><span>{c.source === "live" ? "live page" : c.source.startsWith("archive:") ? `Internet Archive copy ${c.source.slice(8, 16)}` : "not opened"}</span>
       </div>
     </li>
@@ -90,8 +90,13 @@ export function Result({ data }: { data: AnswerCheck }) {
         {data.citations.length} citations: {data.summary.wrong} wrong {data.summary.wrong === 1 ? "link" : "links"}{breakdown(data)}, {data.summary.holds} right, {data.summary.unverified} couldn&apos;t be verified
       </p>
       <p className={styles.lede}>
-        A right link goes to the named outlet&apos;s own article, the page loads, and any quoted words are on it. &ldquo;Page backs it&rdquo; is a separate question: does that page support the sentence?
+        A right link goes to the named outlet&apos;s own article, the page loads, and any quoted words are on it. &ldquo;Page backs it&rdquo; is a separate question: does that page support the sentence? An AI model answers it, and its quote must be on the page.
       </p>
+      {data.citations.some((c) => c.readBy === "patterns") && (
+        <p className={styles.lede}>
+          The AI model could not read {data.citations.every((c) => c.readBy === "patterns") ? "these sentences" : "some sentences"}, so outlet names and quotes there were read by simple patterns and may be missed.
+        </p>
+      )}
       <ul className={styles.list}>
         {data.citations.map((c, i) => (
           <Citation key={i} c={c} />

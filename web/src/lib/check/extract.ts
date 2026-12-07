@@ -6,7 +6,8 @@ import { normalizeUrl } from "./url";
 import { words } from "./text";
 import type { CitationClaim } from "./match";
 
-export type Attribution = CitationClaim & { sentence: string; n: number };
+/** readBy: who read the outlet, headline, date and quote from the sentence. */
+export type Attribution = CitationClaim & { sentence: string; n: number; readBy?: "model" | "patterns" };
 
 export const MAX_SENTENCE = 600;
 const URL_RE = /https?:\/\/[^\s<>()\[\]"'`]+[^\s<>()\[\]"'`.,;:!?]/g;
@@ -89,7 +90,8 @@ const TOOL = {
 
 export async function readClaims(cites: { sentence: string; link: string }[], key = process.env.ANTHROPIC_API_KEY_BACKUP || process.env.ANTHROPIC_API_KEY): Promise<Attribution[]> {
   const plain = cites.map((c, n) => ({ ...c, n, ...readClaimPlain(c.sentence) }));
-  if (!key || cites.length === 0) return plain;
+  if (cites.length === 0) return plain;
+  if (!key) return plain.map((p) => ({ ...p, readBy: "patterns" as const }));
   const list = cites.map((c, n) => `${n}. ${c.sentence}\n   cites: ${c.link}`).join("\n");
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -111,11 +113,13 @@ export async function readClaims(cites: { sentence: string; link: string }[], ke
     const byN = new Map<number, Omit<CitationClaim, "link">>(use.input.items.map((i: Attribution) => [i.n, i]));
     return plain.map((p) => {
       const m = byN.get(p.n);
-      return m ? { ...p, outlet: m.outlet ?? p.outlet, headline: m.headline ?? p.headline, date: m.date ?? p.date, quote: m.quote ?? p.quote } : p;
+      return m
+        ? { ...p, outlet: m.outlet ?? p.outlet, headline: m.headline ?? p.headline, date: m.date ?? p.date, quote: m.quote ?? p.quote, readBy: "model" as const }
+        : { ...p, readBy: "patterns" as const };
     });
   } catch (e) {
     // Loud, not silent: the caller shows that pattern reading was used.
     console.error("readClaims fell back to pattern reading:", (e as Error).message);
-    return plain.map((p) => ({ ...p, readBy: "patterns" }) as Attribution);
+    return plain.map((p) => ({ ...p, readBy: "patterns" as const }));
   }
 }

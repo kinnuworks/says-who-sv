@@ -226,3 +226,12 @@ describe("rate limit", () => {
     expect(allow("203.0.113.9", t + 11 * 60_000).ok).toBe(true);
   });
 });
+
+describe("readClaims says who read each sentence", () => {
+  it("marks every sentence as read by patterns when no AI model key is set", async () => {
+    const { readClaims } = await import("../extract");
+    const got = await readClaims([{ sentence: 'According to Reuters, the mayor said "we will rebuild".', link: "https://example.com/a" }], "");
+    expect(got[0].readBy).toBe("patterns");
+    expect(got[0].outlet).toBe("Reuters");
+  });
+});
