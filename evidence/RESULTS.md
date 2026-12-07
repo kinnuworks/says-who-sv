@@ -32,3 +32,17 @@ After the test slice was scored, a security review led to changes in the checker
 ## Rerun after the reading fixes from real answers (2026-12-07)
 
 Checking five fresh AI search answers for the first page turned up four reading mistakes, fixed with tests: a date without a year ("November 22") was read as 2001; a quoted person could be taken for the outlet; an outlet written with its initials in brackets ("Mortgage Professional America (MPA)") did not match its site; and quoted words in a headline, an article's own header or a visible summary line above the article were not searched. Rerun on the same cached pages: building slice 317 of 328 (unchanged), test slice coverage 829 of 850 and accuracy 793 of 829 (0.957, 95% 0.940 to 0.968, unchanged from the hardening rerun), recall of wrong citations 558 of 569, precision 558 of 583. The frozen run above stays the reported result.
+
+## Break test: trying to make it call a right link wrong, or a wrong link right (2026-12-07)
+
+Built from the forward test's 43 fresh articles whose original link is known (the feed's own link), 421 real, live links, each in a sentence crediting the outlet with words from the article:
+
+- Right links, the ways engines and readers pass them around: the original; with ChatGPT search's tracking parameter; with a Google text fragment; over http without www; the outlet named in short form (CBS, BBC, ABC, PBS); a changed link the site redirects to the original. 196 cases: 184 held, 0 were called wrong (184 of 184, 95% interval 98.0% to 100%), 12 couldn't be verified.
+- Wrong links that look like a citation of the article: the copy the engine really cited (Yahoo, AOL, US News and others); the outlet's homepage; the article's link with its last part changed (a dead page); another article from the same outlet; the right link credited to a different outlet; an Internet Archive copy. 225 cases: 204 were called wrong, 0 held (204 of 204, 95% interval 98.2% to 100%), 21 couldn't be verified.
+- Couldn't verify: 33 of 421 (7.8%), 24 of them on one site that refuses automated visits (Politico).
+
+A first run counted 8 wrong links as called right. All 8 were mistakes in building the cases, fixed before the run above: NPR and ABC News find articles by an ID and redirect a changed link to the original (so it is a right link; the script now follows the link and labels it by where it lands), and one quote was cut at "U.S." (quotes now have at least 8 words). The checker was not changed between the two runs.
+
+Rerun (needs the forward test's sample and an Anthropic key; live sites change, so numbers can move):
+
+    cd web && npx tsx --env-file=.env.local scripts/break-test.mts ../.kit/live/sample.jsonl ../.kit/eval/break.jsonl
