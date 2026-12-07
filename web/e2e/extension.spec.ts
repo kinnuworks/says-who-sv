@@ -77,3 +77,23 @@ test("on a Google AI Overview, each link gets the sentence it cites", async ({ p
   // The source panel beside the answer is not a citation.
   expect(found.map((f) => f.link)).not.toContain("https://harbourboard.example/notices");
 });
+
+test("on DuckDuckGo's Search Assist, a chip row cites the paragraph above it", async ({ page }) => {
+  const html = fs.readFileSync(path.join(__dirname, "fixtures/ddg-assist.html"), "utf8");
+  await page.route("https://duckduckgo.com/**", (r) => r.fulfill({ contentType: "text/html", body: html }));
+  await page.goto("https://duckduckgo.com/?q=north+pier&assist=true");
+  await page.addScriptTag({ path: path.join(SRC, "extract.js") });
+  const found: { sentence: string; link: string }[] = await page.evaluate(() =>
+    (window as unknown as { saysWhoExtract: (d: Document) => { sentence: string; link: string }[] }).saysWhoExtract(document).map(({ sentence, link }) => ({ sentence, link })),
+  );
+  const by = (link: string) => found.filter((f) => f.link === link).map((f) => f.sentence);
+  // A domain chip after a paragraph cites its last sentence.
+  expect(by("https://harbourherald.com/news/pier-reopens")).toEqual(["The decision followed a safety review of the decking."]);
+  // A row holding only chips cites the paragraph above it, never the chips' own labels.
+  const paragraph = "The board said repairs to the decking took six weeks. Ferries resume at seven on Monday morning.";
+  expect(by("https://harbourboard.example/")).toEqual([paragraph]);
+  expect(by("https://coasttv.com/topics/harbour")).toEqual([paragraph]);
+  // Ordinary search results under the answer are not citations.
+  expect(found.map((f) => f.link)).not.toContain("https://coasttv.com/");
+  expect(found).toHaveLength(3);
+});

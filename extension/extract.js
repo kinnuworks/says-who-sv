@@ -6,6 +6,8 @@
     { host: /(^|\.)perplexity\.ai$/, answer: "[id^='markdown-content'], .prose" },
     { host: /(^|\.)chatgpt\.com$/, answer: "[data-message-author-role='assistant']" },
     { host: /(^|\.)copilot\.microsoft\.com$/, answer: "[data-content='ai-message'], cib-message-group[source='bot']" },
+    // DuckDuckGo's Search Assist: the short answer and its expanded version share this module.
+    { host: /(^|\.)duckduckgo\.com$/, answer: "[data-react-module-id='wikinlp']" },
     { host: /(^|\.)google\.[a-z.]+$/, answer: "[data-attrid='AIOverview'], #m-x-content, [data-subtree='aimc']" },
   ];
   const BLOCK = "p, li, td, blockquote, h1, h2, h3, h4, dd";
@@ -72,11 +74,46 @@
     return (c.textContent || "").replace(/\[Highlight (start|end)\]/g, " ").replace(/\s+/g, " ").trim();
   }
 
+  function splitSentences(text) {
+    const sentences = [];
+    for (const piece of text.split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(])/)) {
+      // "Kennedy Jr. and", "Dr. Lee" or "9 p.m. ET": an abbreviation, not the end of a sentence.
+      if (sentences.length && /\b(Jr|Sr|Dr|Mr|Mrs|Ms|St|Gov|Sen|Rep|Gen|Lt|Col|No|U\.S|U\.K|[A-Z]|[ap]\.m|[AP]\.M|etc|vs|e\.g|i\.e)\.$/.test(sentences[sentences.length - 1])) sentences[sentences.length - 1] += " " + piece;
+      else if (piece) sentences.push(piece);
+    }
+    return sentences;
+  }
+
+  const words = (t) => (t.match(/[A-Za-z0-9]+/g) || []).length;
+
+  /** A block's text once its links and buttons are taken out. */
+  function textWithoutLinks(el) {
+    const c = el.cloneNode(true);
+    c.querySelectorAll("a, button, [role='button']").forEach((x) => x.remove());
+    return (c.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  /** A row that holds only links (chips under a paragraph) cites the nearest text above it: its last three sentences. */
+  function textAbove(block, root) {
+    for (let el = block; el && el !== root; el = el.parentElement) {
+      for (let p = el.previousElementSibling; p; p = p.previousElementSibling) {
+        if (p.matches("h1, h2, h3, h4, h5, h6, button, [role='button']")) continue;
+        const t = textWithoutLinks(p);
+        if (words(t) >= 3) return splitSentences(t).slice(-3).join(" ");
+      }
+    }
+    return null;
+  }
+
   /** The sentence around the link: the text of its block, narrowed to the sentence it ends or sits in. */
   function sentenceFor(a, root) {
     // A news card (a link wrapping its own headline, age and outlet): the card is the claim.
     if (a.querySelector("div")) return spacedText(a);
     const block = blockOf(a, root);
+    if (words(textWithoutLinks(block)) < 3) {
+      const above = textAbove(block, root);
+      if (above) return above;
+    }
     const clone = block.cloneNode(true);
     // Chip buttons carry their own labels ("Harbour Board | Official site +2"): never sentence text.
     clone.querySelectorAll("button, [role='button']").forEach((b) => b.remove());
@@ -101,12 +138,7 @@
     // Google marks highlighted words with hidden "[Highlight start]" labels for screen readers.
     const text = (clone.textContent || "").replace(/\[Highlight (start|end)\]/g, " ").replace(/\s+/g, " ").trim();
     const at = text.indexOf(marker);
-    const sentences = [];
-    for (const piece of text.split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(])/)) {
-      // "Kennedy Jr. and", "Dr. Lee" or "9 p.m. ET": an abbreviation, not the end of a sentence.
-      if (sentences.length && /\b(Jr|Sr|Dr|Mr|Mrs|Ms|St|Gov|Sen|Rep|Gen|Lt|Col|No|U\.S|U\.K|[A-Z]|[ap]\.m|[AP]\.M|etc|vs|e\.g|i\.e)\.$/.test(sentences[sentences.length - 1])) sentences[sentences.length - 1] += " " + piece;
-      else if (piece) sentences.push(piece);
-    }
+    const sentences = splitSentences(text);
     let pos = 0;
     for (const s of sentences) {
       pos = text.indexOf(s, pos) + s.length;
