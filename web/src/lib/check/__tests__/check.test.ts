@@ -103,6 +103,12 @@ describe("checkCitation", () => {
     expect(r.kind).toBe("copy");
     expect(r.verdict).toBe("wrong");
   });
+  it("holds for an aggregator's own article (no provider, no credit line)", () => {
+    const u = "https://news.yahoo.com/council-extends-night-buses-explainer-100000124.html";
+    const r = checkCitation({ ...claim, outlet: null, link: u }, pageFacts(article({ url: u, site: "Yahoo News" }), u));
+    expect(r.kind).toBe("article");
+    expect(r.verdict).toBe("holds");
+  });
   it("is wrong for a page whose canonical points elsewhere", () => {
     const u = "https://valleypost.com/night-buses";
     const r = checkCitation({ ...claim, outlet: null, link: u }, pageFacts(article({ url: u, canonical: url }), u));
@@ -135,6 +141,13 @@ describe("checkCitation", () => {
 });
 
 describe("publisherMatches", () => {
+  it("matches when the sentence names two outlets and the page is one of them", () => {
+    const u = "https://harbourherald.com/news/x";
+    const f = pageFacts(article({ url: u, site: "Harbour Herald" }), u);
+    expect(publisherMatches("Valley Post and Harbour Herald", f)).toBe("yes");
+    expect(publisherMatches("the Valley Post, Harbour Herald", f)).toBe("yes");
+    expect(publisherMatches("Valley Post or Coast TV", f)).toBe("no");
+  });
   it("accepts a short form of the outlet's name", () => {
     const u = "https://harbourherald.com/news/x";
     expect(publisherMatches("HH", pageFacts(article({ url: u, site: "Harbour Herald" }), u))).toBe("yes");

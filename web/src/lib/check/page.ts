@@ -16,6 +16,7 @@ export type PageFacts = {
   agency: string | null; // wire service named in the byline ("Associated Press", "Reuters", ...)
   originallyAppeared: string | null; // "This article originally appeared in <outlet>"
   sourceLinks: string[]; // links on another site the page names as its source (copies on Yahoo and the like)
+  providerLink: string | null; // the source link in the page's own data (Yahoo's providerContentUrl), when on another site
   text: string; // visible article text
   isErrorPage: boolean;
 };
@@ -136,6 +137,8 @@ export function pageFacts(html: string, url: string, status = 200): PageFacts {
   const lead = [headline && !bodyText.includes(headline.trim()) ? headline.trim() : null, shown ? flat(description!) : null].filter(Boolean).join("\n");
   const text = lead ? `${lead}\n${bodyText}` : bodyText;
   const sourceLinks = sourceLinksOf(html, body, url, headline);
+  const provider = html.slice(0, 4_000_000).match(/providerContentUrl\\?"\s*:\s*\\?"(https?:[^"\\]{8,400})/)?.[1]?.replace(/\\\//g, "/") ?? null;
+  const providerLink = provider && siteOf(provider) !== siteOf(url) ? provider : null;
 
   const head = text.slice(0, 1500);
   const tail = text.slice(-1500);
@@ -162,6 +165,7 @@ export function pageFacts(html: string, url: string, status = 200): PageFacts {
     agency,
     originallyAppeared: orig ? orig[1].trim() : null,
     sourceLinks,
+    providerLink,
     text,
     isErrorPage: errorish,
   };

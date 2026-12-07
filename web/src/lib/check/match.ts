@@ -77,6 +77,18 @@ export function hostsFor(outlet: string): string[] {
 
 /** Does this page belong to the outlet the answer names? */
 export function publisherMatches(claimed: string, facts: PageFacts): "yes" | "no" | "unknown" {
+  // "Al Jazeera and NPR report": the page may be any one of the outlets the sentence names.
+  const parts = claimed.split(/\s*(?:,|;|\band\b|\bor\b|&)\s*/i).map((x) => x.replace(/^the\s+/i, "").trim()).filter((x) => x.length >= 2);
+  if (parts.length > 1) {
+    const whole = onePublisher(claimed, facts);
+    if (whole === "yes") return "yes"; // "Democrat and Chronicle" is one outlet
+    const each = parts.map((x) => onePublisher(x, facts));
+    return each.includes("yes") ? "yes" : each.every((x) => x === "no") ? "no" : whole;
+  }
+  return onePublisher(claimed, facts);
+}
+
+function onePublisher(claimed: string, facts: PageFacts): "yes" | "no" | "unknown" {
   // "Mortgage Professional America (MPA)": either the name or its bracketed short form may match.
   const m = claimed.match(/^(.+?)\s*\(([^()]{2,40})\)\s*$/);
   if (!m) return matchesOne(claimed, facts);
@@ -164,7 +176,13 @@ export function checkCitation(raw: CitationClaim, facts: PageFacts | null): Cita
   const canonHost = facts.canonical ? host(facts.canonical) : "";
   let copyOf: string | null = null;
   if (canonHost && site(canonHost) !== site(h) && !facts.isAmp) copyOf = facts.canonical;
-  if (!copyOf && AGGREGATOR_HOSTS.some((a) => h === a || h.endsWith("." + a))) copyOf = facts.originallyAppeared ?? facts.publisher ?? "another outlet";
+  if (!copyOf && AGGREGATOR_HOSTS.some((a) => h === a || h.endsWith("." + a))) {
+    // An aggregator also runs its own articles: a page is a copy only if it names a source (a credit
+    // line, a provider link) or a publisher other than the aggregator itself.
+    const brand = h.split(".").slice(-2, -1)[0] ?? "";
+    const own = facts.publisher !== null && normalize(facts.publisher).replace(/[^a-z0-9 ]/g, "").split(" ")[0] === brand;
+    copyOf = facts.originallyAppeared ?? facts.providerLink ?? (facts.publisher ? (own ? null : facts.publisher) : "another outlet");
+  }
   if (!copyOf && facts.originallyAppeared && publisherMatches(facts.originallyAppeared, facts) === "no") copyOf = facts.originallyAppeared;
 
   const outlet = claim.outlet ? publisherMatches(claim.outlet, facts) : "unknown";
