@@ -1,16 +1,16 @@
 # Says Who
 
-Says Who opens every news link an AI search answer cites and tells you whether each one is what the answer says it is: the right outlet, the original article rather than a copy, a page that loads, and quoted words that are really on it.
+Says Who opens every news link an AI search answer cites and checks it against what the answer says: is it the outlet named, the original article, a page that loads, and are the quoted words on it?
 
-AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. An AI model reads what each sentence claims about its source and whether the page backs it; plain code decides whether the link itself is right. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
+AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. Plain code decides whether the link is right; an AI model reads what each sentence claims about its source and whether the page backs it. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
 
 Live app: https://says-who-eta.vercel.app
 
 ## Try it in 30 seconds
 
-1. Open the live app. The first screen already shows a real AI search answer with every citation checked.
+1. Open the live app. The first screen shows a real AI search answer from 6 Dec 2026, already checked, and four more real answers you can switch to.
 2. Press "Check the sources" to run it again live, or paste your own answer with its links or numbered sources.
-3. Hover or read each card: what the answer claimed, what the page shows, and why the citation holds or doesn't.
+3. Read each card: what the answer claimed, what the page shows, and why the link is right or wrong.
 
 Chrome extension: load the `extension/` folder unpacked (chrome://extensions, Developer mode, Load unpacked), open an AI search answer, and click the Says Who button. Each cited link gets a badge in place.
 
@@ -24,7 +24,7 @@ For each citation, Says Who:
 4. compares them: outlet against the page's site and publisher, quoted words exact or reworded or absent (with the closest words on the page), syndicated and republished copies, error pages, homepages;
 5. asks an AI model whether the page backs the sentence, and accepts the answer only if the passage it quotes is really on the page.
 
-Outlet, quote, date and copy checks are plain code. The AI model reads the sentence and judges support; it never decides whether a link is right.
+The outlet, quote, date and copy checks are plain code, so the model never decides whether a link is right.
 
 Code: `web/src/lib/check/` (checker), `web/src/app/api/check/route.ts` (API), `extension/` (Chrome extension).
 
@@ -62,4 +62,4 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 - Sites that refuse automated visits and have no archived copy come back as "couldn't verify", never as wrong.
 - The extension's Google AI Overviews finder is tested on that page's real structure (checked 7 Dec 2026). The Perplexity, ChatGPT search and Copilot finders are written but untested on real pages, because those engines need an account to answer; the generic finder and text selection work everywhere.
 - Finding the original of a copy uses the copy's own canonical link or credit line, then a web search on the claimed outlet's site; in a small try during building, the search found a verified original for 1 of 8 wrong citations.
-- The rate limit lives in each server instance's memory; spend caps on the API keys are the real ceiling.
+- The rate limit lives in each server instance's memory, so the spend caps on the API keys set the hard limit.
