@@ -56,6 +56,7 @@ test("the first page says how it checks, how well it works and its limits", asyn
   const well = page.getByRole("region", { name: "How well it works" });
   await expect(well).toContainText("794 of 829");
   await expect(well).toContainText("38 of the 40");
+  await expect(well).toContainText("none of the 204 wrong links");
   const limits = page.getByRole("region", { name: "Limits and responsible use" });
   await expect(limits).toContainText("no real users");
 });

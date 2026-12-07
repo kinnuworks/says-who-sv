@@ -23,6 +23,9 @@ export function About() {
         <p>
           <strong>Back-test on public data (fresh articles from public news feeds, 7 Dec 2026), not real users.</strong> For 44 articles from that day&apos;s news feeds, an AI model with web search cited the original article in 22. Says Who agreed with the known right answer in 38 of the 40 it could check.
         </p>
+        <p>
+          <strong>Our own break test (we tried to make it fail), not real users.</strong> From 43 of those articles we built 421 live links: right links written the ways engines pass them around, and wrong links that look like the article (the copy an engine really cited, the homepage, a dead link, another article, the wrong outlet, an archive copy). It called none of the 184 right links it could check wrong, and none of the 204 wrong links it could check right. It couldn&apos;t verify 33, most of them on one site that blocks automated visits.
+        </p>
       </section>
       <section aria-labelledby="limits" className={styles.about}>
         <h2 id="limits">Limits and responsible use</h2>

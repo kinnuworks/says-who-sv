@@ -30,7 +30,7 @@ Code: `web/src/lib/check/` (checker), `web/src/app/api/check/route.ts` (API), `e
 
 ## Evidence
 
-Evidence, stated plainly: no real users yet; it was built for this hackathon. Instead: a back-test on the Tow Center's AI search citation data against the AI tools' own confidence and an AI model that doesn't open the page, and a forward test on today's AI search answers where the right article is known. Each one reruns from the repo with one command.
+Evidence, stated plainly: no real users yet; it was built for this hackathon. Instead: a back-test on the Tow Center's AI search citation data against the AI tools' own confidence and an AI model that doesn't open the page, a forward test on today's AI search answers where the right article is known, and our own break test of the main claim on 421 live links. Each one reruns from the repo with one command.
 
 > Claim: Says Who agrees with the Tow Center's human graders on whether an AI answer's citation link is right in 794 of 829 answers it could check.
 > Evidence type: Back-test on public data (Tow Center AI search citation study, 2025), not real users.
@@ -44,7 +44,13 @@ Evidence, stated plainly: no real users yet; it was built for this hackathon. In
 > Result: engine 22 of 44 (0.50, 95% interval 0.36 to 0.64); Says Who 38 of 40 (0.95, 95% interval 0.83 to 0.99).
 > Rerun: `cd web && npx tsx --env-file=.env.local scripts/live-sample.mts 6 && python3 ../eval/score_live.py` at commit 3555c79. Limits: one engine, one day, 44 answers.
 
-Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward test is 44 answers from one engine on one day. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
+> Claim: in our own break test (we tried to make it fail) on 421 live links built from 43 fresh articles, Says Who called none of the 184 right links it could check wrong and none of the 204 wrong links it could check right.
+> Evidence type: Our own break test (we tried to make it fail), not real users.
+> Data: 43 articles from 9 public news feeds, 7 Dec 2026. Right links: the original, with a tracking parameter, with a text fragment, over http, with the outlet's short name, and a changed link the site redirects to the original. Wrong links: the copy an engine really cited, the homepage, a dead link, another article from the same outlet, the right link credited to another outlet, an Internet Archive copy.
+> Result: right links held 184 of 184 (95% interval 98.0% to 100%); wrong links flagged 204 of 204 (95% interval 98.2% to 100%); 33 of 421 couldn't be verified, 24 of them on one site that blocks automated visits. The first run showed 8 breaks; all 8 were mistakes in building the cases (sites that redirect a changed link to the original, a one-word quote), fixed in the script with the checker unchanged.
+> Rerun: `cd web && npx tsx --env-file=.env.local scripts/break-test.mts ../.kit/live/sample.jsonl ../.kit/eval/break.jsonl` at commit 8cc1e72. Limits: one day's articles, live sites change.
+
+Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward test is 44 answers from one engine on one day; the break test is one day's articles. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
 
 ## Check it yourself
 
