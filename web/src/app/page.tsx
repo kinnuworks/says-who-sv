@@ -1,65 +1,43 @@
 "use client";
 import { useEffect, useState } from "react";
 import styles from "./page.module.css";
-import type { AnswerCheck, CheckedAttribution } from "@/lib/check/run";
+import type { AnswerCheck } from "@/lib/check/run";
+import { Result } from "./result";
 import example from "@/demo/example.json";
 
-type State = { kind: "example" } | { kind: "empty" } | { kind: "loading" } | { kind: "error"; message: string } | { kind: "result"; data: AnswerCheck };
+type State = { kind: "example" } | { kind: "empty" } | { kind: "loading" } | { kind: "error"; message: string } | { kind: "result"; data: AnswerCheck; signature: string };
 
-const VERDICT: Record<string, { label: string; cls: string }> = {
-  holds: { label: "Holds", cls: styles.holds },
-  wrong: { label: "Wrong", cls: styles.wrong },
-  "couldn't verify": { label: "Couldn't verify", cls: styles.unverified },
-};
-
-function Citation({ c }: { c: CheckedAttribution }) {
-  const v = VERDICT[c.check.verdict];
-  const q = c.check.quote;
+function Share({ result, signature }: { result: AnswerCheck; signature: string }) {
+  const [link, setLink] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function share() {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await fetch("/api/receipt", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ result, signature }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      setLink(`${window.location.origin}/r/${d.id}`);
+    } catch (e) {
+      setError((e as Error).message || "Couldn't save the receipt.");
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
-    <li className={styles.card}>
-      <div className={`${styles.verdict} ${v.cls}`}>
-        {v.label}
-        {c.check.kind !== "article" ? ` · ${c.check.kind}` : ""}
-      </div>
-      <p className={styles.sentence}>{c.sentence}</p>
-      <a className={styles.url} href={c.check.link} target="_blank" rel="noreferrer noopener">
-        {c.check.link}
-      </a>
-      {c.original && (
-        <p className={styles.sentence}>
-          The original: <a href={c.original.link} target="_blank" rel="noreferrer noopener">{c.original.headline ?? c.original.link}</a> (found by its {c.original.matchedBy}, checked on the page)
-        </p>
+    <div className={styles.row}>
+      {link ? (
+        <span>
+          Receipt: <a href={link}>{link}</a>
+        </span>
+      ) : (
+        <button className={styles.link} onClick={share} disabled={busy}>
+          {busy ? "Saving…" : "Share this check (saves the citations and verdicts at a public link)"}
+        </button>
       )}
-      {c.check.reasons.length > 0 && (
-        <ul className={styles.reasons}>
-          {c.check.reasons.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
-      )}
-      <div className={styles.facts}>
-        {c.outlet && (<><span>Outlet named</span><span>{c.outlet} · {c.check.outlet === "yes" ? "matches the page" : c.check.outlet === "no" ? "does not match the page" : "not confirmed"}</span></>)}
-        {q && (<><span>Quote</span><span>{q.kind === "exact" ? "found word for word" : q.kind === "altered" ? `reworded on the page: “${q.passage}”` : q.passage && q.similarity >= 0.4 ? `not on the page; closest words there: “${q.passage}”` : "not on the page"}</span></>)}
-        {c.date && (<><span>Date given</span><span>{c.date} · {c.check.date === "yes" ? "matches" : c.check.date === "no" ? "differs" : "page has no date"}</span></>)}
-        {c.support && c.support.verdict !== "unknown" && (<><span>Page backs it</span><span>{c.support.verdict === "supported" ? "yes" : c.support.verdict === "partly" ? "partly" : "no"}{c.support.evidence ? `: “${c.support.evidence}”` : ""}</span></>)}
-        <span>Page read</span><span>{c.source === "live" ? "live page" : c.source.startsWith("archive:") ? `Internet Archive copy ${c.source.slice(8, 16)}` : "not opened"}</span>
-      </div>
-    </li>
-  );
-}
-
-function Result({ data }: { data: AnswerCheck }) {
-  return (
-    <section aria-label="Check result">
-      <p className={styles.summary}>
-        {data.citations.length} citations: {data.summary.wrong} wrong, {data.summary.holds} hold, {data.summary.unverified} couldn&apos;t be verified
-      </p>
-      <ul className={styles.list}>
-        {data.citations.map((c, i) => (
-          <Citation key={i} c={c} />
-        ))}
-      </ul>
-    </section>
+      {error && <span className={styles.error}>{error}</span>}
+    </div>
   );
 }
 
@@ -82,7 +60,7 @@ export default function Home() {
     try {
       const r = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ answer }) });
       const data = await r.json();
-      setState(r.ok ? { kind: "result", data } : { kind: "error", message: data.error ?? `Check failed (${r.status})` });
+      setState(r.ok ? { kind: "result", data: data.result, signature: data.signature } : { kind: "error", message: data.error ?? `Check failed (${r.status})` });
     } catch {
       setState({ kind: "error", message: "Couldn't reach the checker. Try again." });
     }
@@ -108,7 +86,12 @@ export default function Home() {
           <Result data={example.result as AnswerCheck} />
         </section>
       )}
-      {state.kind === "result" && <Result data={state.data} />}
+      {state.kind === "result" && (
+        <>
+          <Share result={state.data} signature={state.signature} />
+          <Result data={state.data} />
+        </>
+      )}
     </main>
   );
 }

@@ -23,7 +23,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         body: JSON.stringify({ citations: msg.citations }),
       });
       const data = await r.json();
-      reply(r.ok ? { ok: true, data } : { ok: false, error: data.error || `Checker returned ${r.status}` });
+      reply(r.ok ? { ok: true, data: data.result } : { ok: false, error: data.error || `Checker returned ${r.status}` });
     } catch (e) {
       reply({ ok: false, error: "Couldn't reach the checker." });
     }

@@ -32,3 +32,19 @@ test("an answer with no links says so", async ({ page }) => {
   await page.getByRole("button", { name: "Check the sources" }).click();
   await expect(page.getByText("No source links found")).toBeVisible({ timeout: 30_000 });
 });
+
+test("a live check can be shared as a receipt, and a forged one is refused", async ({ page, request }) => {
+  await page.goto("/?state=empty");
+  const box = page.getByLabel("AI answer with source links");
+  await expect(box).toHaveValue("");
+  await box.fill("ABC7 kept a running page of fire coverage [1].\n\n[1] https://abc7.com/socalfirestorms");
+  await page.getByRole("button", { name: "Check the sources" }).click();
+  await expect(page.getByRole("region", { name: "Check result" })).toContainText("1 citations: 1 wrong", { timeout: 90_000 });
+  await page.getByRole("button", { name: /Share this check/ }).click();
+  const receipt = page.getByRole("link", { name: /\/r\// });
+  await expect(receipt).toBeVisible({ timeout: 30_000 });
+  await receipt.click();
+  await expect(page.getByRole("region", { name: "Check result" })).toContainText("1 citations: 1 wrong");
+  const forged = await request.post("/api/receipt", { data: { result: { checkedAt: "x", citations: [], summary: { holds: 9, wrong: 0, unverified: 0 } }, signature: "00" } });
+  expect(forged.status()).toBe(403);
+});
