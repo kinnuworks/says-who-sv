@@ -7,7 +7,8 @@
     { host: /(^|\.)chatgpt\.com$/, answer: "[data-message-author-role='assistant']" },
     { host: /(^|\.)copilot\.microsoft\.com$/, answer: "[data-content='ai-message'], cib-message-group[source='bot']" },
     // DuckDuckGo's Search Assist: the short answer and its expanded version share this module.
-    { host: /(^|\.)duckduckgo\.com$/, answer: "[data-react-module-id='wikinlp']" },
+    // Its "try asking Duck.ai" link is the engine's own, not a source.
+    { host: /(^|\.)duckduckgo\.com$/, answer: "[data-react-module-id='wikinlp']", own: /(^|\.)(duck\.ai|duckduckgo\.com)$/ },
     { host: /(^|\.)google\.[a-z.]+$/, answer: "[data-attrid='AIOverview'], #m-x-content, [data-subtree='aimc']" },
   ];
   const BLOCK = "p, li, td, blockquote, h1, h2, h3, h4, dd";
@@ -32,9 +33,10 @@
     return href;
   }
 
+  const engineFor = (doc) => ENGINES.find((e) => e.host.test(doc.location ? doc.location.hostname : ""));
+
   function containers(doc) {
-    const host = doc.location ? doc.location.hostname : "";
-    const engine = ENGINES.find((e) => e.host.test(host));
+    const engine = engineFor(doc);
     if (engine) {
       const found = [...doc.querySelectorAll(engine.answer)];
       if (found.length) return [found[found.length - 1]]; // the latest answer
@@ -86,10 +88,11 @@
 
   const words = (t) => (t.match(/[A-Za-z0-9]+/g) || []).length;
 
-  /** A block's text once its links and buttons are taken out. */
+  /** A block's text once its links, buttons and headings are taken out, with its blocks kept apart. */
   function textWithoutLinks(el) {
     const c = el.cloneNode(true);
-    c.querySelectorAll("a, button, [role='button']").forEach((x) => x.remove());
+    c.querySelectorAll("a, button, [role='button'], h1, h2, h3, h4, h5, h6").forEach((x) => x.remove());
+    c.querySelectorAll("div, p, li, br, td, th").forEach((d) => d.after(" "));
     return (c.textContent || "").replace(/\s+/g, " ").trim();
   }
 
@@ -120,6 +123,7 @@
     const marker = "\u2063";
     const links = clone.querySelectorAll("a");
     const original = block.querySelectorAll("a");
+    let prevChip = false;
     links.forEach((l, i) => {
       const isThis = original[i] === a;
       const t = (l.textContent || "").trim();
@@ -129,9 +133,18 @@
       range.setStart(block, 0);
       range.setEndBefore(original[i]);
       const before = range.toString().replace(/\s+$/, "");
-      const afterSentence = before === "" || /[.!?)\]"”:;]$/.test(before);
+      // Right after another chip, with nothing between them, is still after the sentence.
+      let between = null;
+      if (i > 0) {
+        const gap = block.ownerDocument.createRange();
+        gap.setStartAfter(original[i - 1]);
+        gap.setEndBefore(original[i]);
+        between = gap.toString();
+      }
+      const afterSentence = before === "" || /[.!?)\]"”:;]$/.test(before) || (prevChip && between !== null && between.trim() === "");
       const nameLike = /^[\w .&'-]{2,30}(\s*\+\d+)?$/.test(t) && !/\s\w+\s\w+\s/.test(t);
       const chip = t === "" || /^\[?\d+\]?$/.test(t) || /^[\w.-]+\.[a-z]{2,}(\s*\+\d+)?$/i.test(t) || /\+\d+$/.test(t) || (nameLike && afterSentence);
+      prevChip = chip;
       if (chip) l.textContent = isThis ? marker : "";
       else if (isThis) l.textContent = t + marker;
     });
@@ -149,13 +162,14 @@
 
   window.saysWhoExtract = (doc) => {
     const pageHost = doc.location ? doc.location.hostname : "";
+    const engine = engineFor(doc);
     const out = [];
     const seen = new Set();
     for (const root of containers(doc)) {
       for (const a of root.querySelectorAll("a[href]")) {
         if (a.closest(NOT_CITATION)) continue;
         const link = outbound(a, pageHost);
-        if (!link) continue;
+        if (!link || (engine && engine.own && engine.own.test(new URL(link).hostname))) continue;
         const sentence = sentenceFor(a, root).slice(0, 1500);
         const key = sentence + "|" + link;
         if (!sentence || seen.has(key)) continue;
