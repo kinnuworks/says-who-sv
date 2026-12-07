@@ -65,6 +65,7 @@ test("the first page says how it checks, how well it works and its limits", asyn
   await expect(well).toContainText("794 of 829");
   await expect(well).toContainText("38 of the 40");
   await expect(well).toContainText("none of the 204 wrong links");
+  await expect(well).toContainText("Says Who checked 42 and found 3 that credit an outlet the link isn't from");
   await expect(well).toContainText("found the outlet a sentence credits in 27");
   const limits = page.getByRole("region", { name: "Limits and responsible use" });
   await expect(limits).toContainText("no real users");

@@ -62,3 +62,15 @@ Rerun (needs an Anthropic and a Tavily key; live sites change):
 
     cd web && npx tsx --env-file=.env.local scripts/original-hit.mts ../.kit/live/sample-2.jsonl
     python3 eval/score_live.py .kit/live/sample-2.jsonl
+
+## Real Google AI Overviews, read by the extension's extractor (2026-12-07)
+
+Not planned in advance; it describes what the extension finds on today's Google, with no known answer. Six news questions typed into Google Search in a signed-in Chrome on 7 Dec 2026 (02:55 to 02:59 UTC), each showing an AI Overview: Roscoe's House of Chicken and Waffles closing, the LAX Skylink opening, Gadi Eisenkot forming a government, Chuck Schumer retiring, overnight stock trading hours, the Chagai mine attack. The extension's extractor (extension/extract.js) read each citation link and the sentence it sits in (62 in all; one YouTube link left out); the same checker the extension calls then checked each one.
+
+- Checked 42 of 62; 20 couldn't be verified (New York Times 8, KTLA 4, Facebook 2, and one each from AP, Axios, The Hill, Politico, Times of Israel, Democrat and Chronicle refuse automated visits).
+- 3 of the 42 credit an outlet the linked page isn't from. All three, checked by hand, are real: a sentence saying "The Guardian reports" links an NPR article; "According to Yashar and BBC coverage" links Deutsche Welle; "see the Los Angeles Times or KTLA" links NBC Los Angeles. Among the 21 checkable citations whose sentence names an outlet, that is 3 of 21.
+- 39 hold. Without a known answer, "holds" means no check failed, not that a person confirmed it.
+
+Two checker mistakes showed up on the first pass and were fixed with tests before the numbers above (commit 8858387): a sentence naming two outlets ("Al Jazeera and NPR report") was wrong when the link was one of them, and Yahoo's own article was called a copy. The extractor split "9:00 p.m. ET" into two sentences and glued news cards' headline, age and outlet together; fixed with tests (commit 97b9591) and the two affected pages read again. The Tow test slice is unchanged after these fixes (793 of 829).
+
+Rerun on the saved citations (needs an Anthropic key; live sites change): `cd web && npx tsx --env-file=.env.local scripts/check-aio.mts ../.kit/aio ../.kit/eval/aio-checked.jsonl`. The saved Overview text stays local.

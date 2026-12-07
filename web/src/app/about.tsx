@@ -21,7 +21,10 @@ export function About() {
           <strong>Back-test on public data (Tow Center AI search citation study, 2025), not real users.</strong> On 829 AI search answers it could check, from 14 publishers held out while it was built, Says Who agreed with the Tow Center&apos;s human graders on whether the cited link was right in 794 of 829 (0.958, 95% interval 0.942 to 0.969). The search tools&apos; own confidence got 323 of 829 right, and an AI model judging without opening the page got 601 of 829.
         </p>
         <p>
-          <strong>Back-test on public data (fresh articles from public news feeds, 7 Dec 2026), not real users.</strong> For 44 articles from that day&apos;s news feeds, an AI model with web search cited the original article in 22. Says Who agreed with the known right answer in 38 of the 40 it could check.
+          <strong>Back-test on public data (fresh articles from public news feeds, 7 Dec 2026), not real users.</strong> For 44 articles from that day&apos;s news feeds, an AI model with web search cited the original article in 22. Says Who agreed with the known right answer in 38 of the 40 it could check. A second sample of 46 articles, kept out of all tuning: the model cited the original in 26 of 45, and Says Who agreed in 40 of 42.
+        </p>
+        <p>
+          <strong>Back-test on public data (six Google AI Overviews, 7 Dec 2026), not real users.</strong> On six real Google AI Overviews about the news, the extension read 62 citations. Says Who checked 42 and found 3 that credit an outlet the link isn&apos;t from, such as &ldquo;The Guardian reports&rdquo; linking an NPR article. All three were confirmed by hand. It couldn&apos;t verify 20, on sites that block automated visits.
         </p>
         <p>
           <strong>Our own break test (we tried to make it fail), not real users.</strong> From 43 of those articles we built 421 live links: right links written the ways engines pass them around, and wrong links that look like the article (the copy an engine really cited, the homepage, a dead link, another article, the wrong outlet, an archive copy). It called none of the 184 right links it could check wrong, and none of the 204 wrong links it could check right. It couldn&apos;t verify 33, most of them on one site that blocks automated visits.

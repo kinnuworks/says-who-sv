@@ -41,7 +41,7 @@ Evidence, stated plainly: no real users yet; it was built for this hackathon. In
 > Claim: on 44 fresh news excerpts, today's AI search model cited the original article in 22, and Says Who agreed with the known right answer in 38 of the 40 it could check.
 > Evidence type: Back-test on public data (fresh articles from public news feeds, 7 Dec 2026), not real users.
 > Data: 45 articles from 9 public RSS feeds, 7 Dec 2026, the Tow Center's question asked of an AI model with web search. Baseline: the article's own canonical link.
-> Result: engine 22 of 44 (0.50, 95% interval 0.36 to 0.64); Says Who 38 of 40 (0.95, 95% interval 0.83 to 0.99).
+> Result: engine 22 of 44 (0.50, 95% interval 0.36 to 0.64); Says Who 38 of 40 (0.95, 95% interval 0.83 to 0.99). A second sample of 46 fresh articles, held out from all tuning: engine 26 of 45; Says Who 40 of 42 (0.95, 95% interval 0.84 to 0.99).
 > Rerun: `cd web && npx tsx --env-file=.env.local scripts/live-sample.mts 6 && python3 ../eval/score_live.py` at commit 3555c79. Limits: one engine, one day, 44 answers.
 
 > Claim: in our own break test (we tried to make it fail) on 421 live links built from 43 fresh articles, Says Who called none of the 184 right links it could check wrong and none of the 204 wrong links it could check right.
@@ -50,7 +50,13 @@ Evidence, stated plainly: no real users yet; it was built for this hackathon. In
 > Result: right links held 184 of 184 (95% interval 98.0% to 100%); wrong links flagged 204 of 204 (95% interval 98.2% to 100%); 33 of 421 couldn't be verified, 24 of them on one site that blocks automated visits. The first run showed 8 breaks; all 8 were mistakes in building the cases (sites that redirect a changed link to the original, a one-word quote), fixed in the script with the checker unchanged.
 > Rerun: `cd web && npx tsx --env-file=.env.local scripts/break-test.mts ../.kit/live/sample.jsonl ../.kit/eval/break.jsonl` at commit 8cc1e72. Limits: one day's articles, live sites change.
 
-Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward test is 44 answers from one engine on one day; the break test is one day's articles. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
+> Claim: on six real Google AI Overviews about the news (7 Dec 2026), the Says Who extension read 62 citations, checked 42, and found 3 that credit an outlet the linked page isn't from: "The Guardian reports" linking an NPR article, "Yashar and BBC coverage" linking Deutsche Welle, and "the Los Angeles Times or KTLA" linking NBC Los Angeles.
+> Evidence type: Back-test on public data (six Google AI Overviews, 7 Dec 2026), not real users.
+> Data: six news questions typed into Google Search; the extension's extractor read each citation and its sentence. Baseline: none, since there is no known answer; it describes what Says Who finds.
+> Result: 3 of 42 checked citations (95% interval 2.5% to 19.0%), all three confirmed by hand; 20 of 62 couldn't be verified because those sites refuse automated visits.
+> Rerun: `cd web && npx tsx --env-file=.env.local scripts/check-aio.mts ../.kit/aio ../.kit/eval/aio-checked.jsonl` at commit 8858387, after reading Overviews again (the saved Overview text isn't published). Limits: six questions on one day; "holds" there means no check failed, not that a person confirmed it.
+
+Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward tests are 44 and 45 answers from one engine on one day; the break test is one day's articles. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
 
 ## Check it yourself
 
@@ -61,6 +67,6 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 ## What doesn't work yet
 
 - Sites that refuse automated visits and have no archived copy come back as "couldn't verify", never as wrong.
-- The extension's Google AI Overviews finder is tested on that page's real structure (checked 7 Dec 2026). The Perplexity, ChatGPT search and Copilot finders are written but untested on real pages, because those engines need an account to answer; the generic finder and text selection work everywhere.
+- The extension's Google AI Overviews finder read six real Overviews on 7 Dec 2026 (62 citations) and is tested on that page's structure. The Perplexity, ChatGPT search and Copilot finders are written but untested on real pages, because those engines need an account to answer; the generic finder and text selection work everywhere.
 - Finding the original of a copy follows the link the copy names as its source, then searches the claimed outlet's site. On fresh answers held out from tuning it named the right original for 3 of 4 wrong citations (7 Dec 2026); it misses when the outlet refuses automated visits or the copy doesn't name its source.
 - The rate limit lives in each server instance's memory, so the spend caps on the API keys set the hard limit.
