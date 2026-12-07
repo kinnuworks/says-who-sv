@@ -26,13 +26,16 @@ export function About() {
         <p>
           <strong>Our own break test (we tried to make it fail), not real users.</strong> From 43 of those articles we built 421 live links: right links written the ways engines pass them around, and wrong links that look like the article (the copy an engine really cited, the homepage, a dead link, another article, the wrong outlet, an archive copy). It called none of the 184 right links it could check wrong, and none of the 204 wrong links it could check right. It couldn&apos;t verify 33, most of them on one site that blocks automated visits.
         </p>
+        <p>
+          <strong>Back-test on public data (the five AI search answers above, 6 and 7 Dec 2026), not real users.</strong> Across the 48 citations in those answers, the AI model found the outlet a sentence credits in 27, including two that only say &ldquo;It notes&rdquo; or &ldquo;The Fortune piece says&rdquo;. The pattern reader that runs without the model found 3, and took a quoted person for an outlet once. Every reading was checked by hand. Without the model, the outlet check would run on 3 of these 48 citations.
+        </p>
       </section>
       <section aria-labelledby="limits" className={styles.about}>
         <h2 id="limits">Limits and responsible use</h2>
         <ul>
           <li>It has no real users yet. It was built for a hackathon, and the numbers above are tests on public data.</li>
           <li>A site that blocks automated visits and has no archived copy comes back as &ldquo;couldn&apos;t verify&rdquo;, never as wrong.</li>
-          <li>Code decides the outlet, copy, dead link and quote verdicts. The AI model does two things: it reads which outlet and quote each sentence names, and it judges whether the page backs the sentence, a verdict marked &ldquo;AI model&rdquo; on each card. If the model can&apos;t be reached, the result says so.</li>
+          <li>Code makes the verdicts that must not guess: outlet, copy, dead link and quote. The AI model does the two jobs code can&apos;t. It reads the answer to find which outlet each sentence credits and which words it quotes, and it judges whether the page backs the sentence, a verdict marked &ldquo;AI model&rdquo; on each card. If the model can&apos;t be reached, the result says so.</li>
           <li>Your pasted answer is not saved. A check is stored only when you press Share, and only checks this server signed can be shared.</li>
         </ul>
       </section>

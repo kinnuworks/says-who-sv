@@ -24,7 +24,7 @@ For each citation, Says Who:
 4. compares them: outlet against the page's site and publisher, quoted words exact or reworded or absent (with the closest words on the page), syndicated and republished copies, error pages, homepages;
 5. asks an AI model whether the page backs the sentence, and accepts the answer only if the passage it quotes is really on the page.
 
-The outlet, quote, date and copy checks are plain code, so the model never decides whether a link is right.
+Code makes the verdicts that must not guess: outlet, copy, dead link and quote. The AI model does the two jobs code can't: it reads the answer to find which outlet each sentence credits and which words it quotes, and it judges whether the page backs the sentence. In a back-test on public data (the five AI search answers on the first page, 6 and 7 Dec 2026), not real users, the model found the credited outlet in 27 of the 48 citations, checked by hand; the pattern reader that runs without it found 3 and took a quoted person for an outlet once.
 
 Code: `web/src/lib/check/` (checker), `web/src/app/api/check/route.ts` (API), `extension/` (Chrome extension).
 
