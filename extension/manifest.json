@@ -16,7 +16,7 @@
     "storage"
   ],
   "host_permissions": [
-    "https://says-who.vercel.app/*",
+    "https://says-who-eta.vercel.app/*",
     "http://localhost/*"
   ],
   "options_page": "options.html",

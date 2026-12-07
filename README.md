@@ -4,7 +4,7 @@ Says Who opens every news link an AI search answer cites and tells you whether e
 
 AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
 
-Live app: (link added at deploy)
+Live app: https://says-who-eta.vercel.app
 
 ## Try it in 30 seconds
 
