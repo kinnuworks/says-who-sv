@@ -160,6 +160,12 @@ describe("publisherMatches", () => {
     expect(publisherMatches("Harbour Herald Monthly (HHM)", pageFacts(article({ url: v, site: "Harbour Herald" }), v))).toBe("yes");
     expect(publisherMatches("Coast Monthly", pageFacts(article({ url: v, site: "Harbour Herald" }), v))).toBe("no");
   });
+  it("ignores a plural or generic source that names no outlet", () => {
+    const u = "https://harbourherald.com/news/x";
+    for (const outlet of ["News outlets", "outlets", "Local media", "Reports", "Multiple sources"]) {
+      expect(checkCitation({ link: u, outlet }, pageFacts(article({ url: u }), u)).outlet).toBe("unknown");
+    }
+  });
   it("matches a regional outlet on its brand's subdomain", () => {
     const u = "https://la.eater.com/2025/1/14/best-noodles";
     expect(publisherMatches("Eater Los Angeles", pageFacts(article({ url: u, site: "Eater LA" }), u))).toBe("yes");

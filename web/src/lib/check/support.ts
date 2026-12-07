@@ -32,7 +32,8 @@ VERDICT: supported | partly | not supported
 EVIDENCE: the one passage from the page you relied on, copied word for word, at least one full sentence (or NONE)
 WHY: one short sentence
 
-"partly" means some of the sentence is on the page and some is not, or a detail differs (a number, a name, a date, who said it).`;
+"partly" means some of the sentence is on the page and some is not, or a detail differs (a number, a name, a date, who said it).
+If the sentence states no fact to check (a heading, an introduction such as "Key points from coverage:"), answer VERDICT: no claim, EVIDENCE: NONE.`;
   const prompt = `Sentence:\n${sentence}\n\nPage text:\n<page>\n${page}\n</page>`;
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -44,6 +45,7 @@ WHY: one short sentence
     if (!r.ok) return { verdict: "unknown", evidence: null, why: `AI model unavailable (${r.status})` };
     const d = await r.json();
     const text: string = (d.content ?? []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("\n");
+    if (/VERDICT:\s*no claim/i.test(text)) return { verdict: "unknown", evidence: null, why: "the sentence states no fact to check" };
     const verdict = text.match(/VERDICT:\s*(supported|partly|not supported)/i)?.[1]?.toLowerCase() as Support["verdict"] | undefined;
     const evidence = text.match(/EVIDENCE:\s*(.+)/i)?.[1]?.trim().replace(/^["“]|["”]$/g, "") ?? null;
     const why = text.match(/WHY:\s*(.+)/i)?.[1]?.trim() ?? null;

@@ -138,7 +138,11 @@ export type CitationCheck = {
 /** Combine the page's own facts with the claim. `facts` is null when the page couldn't be fetched. */
 export function checkCitation(raw: CitationClaim, facts: PageFacts | null): CitationCheck {
   // "a philanthropy newsletter" describes a source; it doesn't name one.
-  const named = raw.outlet?.trim() && !/^(an?|one|this|that|some|several|local|another)\s/i.test(raw.outlet.trim()) ? raw.outlet.trim() : null;
+  // "A local newsletter", "News outlets", "multiple sources": a description, not a named outlet.
+  const generic = (o: string) =>
+    /^(an?|one|this|that|some|several|local|another|many|multiple|various)\s/i.test(o) ||
+    /^((news|local|national|media|press)\s+)?(outlets?|media|reports?|sources?|publications?|coverage|press|news|journalists?|reporters?)$/i.test(o);
+  const named = raw.outlet?.trim() && !generic(raw.outlet.trim()) ? raw.outlet.trim() : null;
   const claim: CitationClaim = { ...raw, outlet: named, headline: raw.headline?.trim() || null, quote: raw.quote?.trim() || null };
   const link = normalizeUrl(claim.link);
   const reasons: string[] = [];
