@@ -1,0 +1,207 @@
+{
+ "question": "What have news outlets reported this week about measles cases in the United States? Quote the articles directly, and name each outlet and the date it published.",
+ "model": "claude-sonnet-5-5",
+ "askedAt": "2026-12-07T01:24:50.498Z",
+ "answer": "Three outlets published relevant coverage in the past several days. I could only confirm exact publication dates for some of them.\n\n**1. Contagion Live: CDC data update dated December 4, 2026**\n- The page describes a CDC advisory issued December 4. Its headline reads: \"US measles cases jump to 6,943, a 15% increase, in the first CDC data update since the Thanksgiving holiday.\"\n- The CDC Health Alert Network advisory reports 6,943 confirmed measles cases across 47 jurisdictions this year. [1]\n- The page shows December 4 as the date of the update. I couldn't confirm the article's own publication timestamp.\n\n**2. ABC News: published about December 5, 2026**\n- This date is approximate. The search result only said \"2 days ago.\"\n- ABC reported that \"As 2026 comes to a close, the United States is reckoning with a record-breaking year of measles spread.\" [2]\n- On Tuesday, the Wisconsin health department reported the death of a newborn from congenital measles. [2]\n- Experts say the official count is too low. Paul Offit said: \"those 18 deaths are the deaths we know about\" [2].\n- The ABC excerpt cites 6,039 confirmed cases. That is the November 27 CDC figure, so it is older than the December 4 count.\n\n**3. GSM Global News: December 5, 2026**\n- I took this date from the article's URL.\n- The headline is \"CDC Issues First Measles Health Advisory in Over a Year: 6,943 U.S. Cases and Elimination Status Lost.\"\n- The Pan American Health Organization determined in November 2026 that the United States no longer holds measles elimination status. [3]\n- The 6,943 confirmed cases in 2026 are the highest single-year total since 1991. [3]\n\nThe other results were older articles, such as CIDRAP pieces from earlier in the year and 2024 Reuters reports. I left them out. For the full articles, open the links from each outlet.\n\n[1] https://www.contagionlive.com/view/cdc-issues-measles-health-advisory-as-us-cases-hospitalizations-and-deaths-continue-to-climb\n[2] https://abcnews.com/Health/spread-measles-us-worse-gets/story?id=138629293\n[3] https://gsmglobalnews.com/article/d20261205-cdchan1.html",
+ "result": {
+  "checkedAt": "2026-12-07T01:29:00.291Z",
+  "citations": [
+   {
+    "sentence": "The CDC Health Alert Network advisory reports 6,943 confirmed measles cases across 47 jurisdictions this year.",
+    "link": "https://www.contagionlive.com/view/cdc-issues-measles-health-advisory-as-us-cases-hospitalizations-and-deaths-continue-to-climb",
+    "n": 0,
+    "outlet": "CDC Health Alert Network",
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://contagionlive.com/view/cdc-issues-measles-health-advisory-as-us-cases-hospitalizations-and-deaths-continue-to-climb",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "no",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "wrong",
+     "reasons": [
+      "page is on contagionlive.com, not CDC Health Alert Network",
+      "the page doesn't say this: The page text contains only headlines and no mention of 6,943 cases, 47 jurisdictions, or any figures from the advisory."
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "not supported",
+     "evidence": null,
+     "why": "The page text contains only headlines and no mention of 6,943 cases, 47 jurisdictions, or any figures from the advisory."
+    },
+    "original": null
+   },
+   {
+    "sentence": "ABC reported that \"As 2026 comes to a close, the United States is reckoning with a record-breaking year of measles spread.\"",
+    "link": "https://abcnews.com/Health/spread-measles-us-worse-gets/story?id=138629293",
+    "n": 1,
+    "outlet": "ABC",
+    "headline": null,
+    "date": null,
+    "quote": "As 2026 comes to a close, the United States is reckoning with a record-breaking year of measles spread.",
+    "readBy": "model",
+    "check": {
+     "link": "https://abcnews.com/Health/spread-measles-us-worse-gets/story?id=138629293",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "unknown",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "as 2026 comes to a close, the united states is reckoning with a record-breaking year of measles spread."
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "as 2026 comes to a close, the united states is reckoning with a record-breaking year of measles spread.",
+     "why": "The ABC News article opens with this exact sentence, so the quote is accurate and attributed correctly."
+    },
+    "original": null
+   },
+   {
+    "sentence": "On Tuesday, the Wisconsin health department reported the death of a newborn from congenital measles.",
+    "link": "https://abcnews.com/Health/spread-measles-us-worse-gets/story?id=138629293",
+    "n": 2,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://abcnews.com/Health/spread-measles-us-worse-gets/story?id=138629293",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "on tuesday, the wisconsin health department reported the death of a newborn from congenital measles, one of the first in the u.s. since measles began spreading in western texas in 2025.",
+     "why": "The page states this sentence almost word for word, with the same day, agency, and event."
+    },
+    "original": null
+   },
+   {
+    "sentence": "Paul Offit said: \"those 18 deaths are the deaths we know about\".",
+    "link": "https://abcnews.com/Health/spread-measles-us-worse-gets/story?id=138629293",
+    "n": 3,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": "those 18 deaths are the deaths we know about",
+    "readBy": "model",
+    "check": {
+     "link": "https://abcnews.com/Health/spread-measles-us-worse-gets/story?id=138629293",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "those 18 deaths are the deaths we know about"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "this is much worse than is being reported,\" offit told abc news. \"i mean, those 18 deaths are the deaths we know about, and 18 deaths for a virus that has a mortality rate of one in 1,000 means there's probably at least 18,000, 20,000 cases.",
+     "why": "The page quotes Paul Offit saying exactly \"those 18 deaths are the deaths we know about.\""
+    },
+    "original": null
+   },
+   {
+    "sentence": "The Pan American Health Organization determined in November 2026 that the United States no longer holds measles elimination status.",
+    "link": "https://gsmglobalnews.com/article/d20261205-cdchan1.html",
+    "n": 4,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://gsmglobalnews.com/article/d20261205-cdchan1.html",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "according to the advisory, after reviewing epidemiological and laboratory surveillance data showing sustained transmission for 12 months or more, the pan american health organization (paho) determined in november 2026 that the united states no longer holds measles elimination status.",
+     "why": "The page directly states that PAHO determined in November 2026 that the U.S. no longer holds measles elimination status."
+    },
+    "original": null
+   },
+   {
+    "sentence": "The 6,943 confirmed cases in 2026 are the highest single-year total since 1991.",
+    "link": "https://gsmglobalnews.com/article/d20261205-cdchan1.html",
+    "n": 5,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://gsmglobalnews.com/article/d20261205-cdchan1.html",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "as of december 3, 47 u.s. jurisdictions had reported 6,943 confirmed measles cases in 2026, the highest single-year total since 1991.",
+     "why": "The page states directly that the 6,943 confirmed cases in 2026 are the highest single-year total since 1991."
+    },
+    "original": null
+   }
+  ],
+  "summary": {
+   "holds": 5,
+   "wrong": 1,
+   "unverified": 0
+  }
+ }
+}

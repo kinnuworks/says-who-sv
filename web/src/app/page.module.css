@@ -20,3 +20,5 @@
 .about { margin-top: 40px; }
 .about h2 { font-size: 18px; margin: 0 0 8px; }
 .about li { margin: 4px 0; }
+.chip { font: inherit; font-size: 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: #222; background: #222; color: #fff; }

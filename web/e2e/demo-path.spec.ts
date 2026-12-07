@@ -59,3 +59,13 @@ test("the first page says how it checks, how well it works and its limits", asyn
   const limits = page.getByRole("region", { name: "Limits and responsible use" });
   await expect(limits).toContainText("no real users");
 });
+
+test("other real answers can be picked as examples", async ({ page }) => {
+  await page.goto("/");
+  const picker = page.getByRole("group", { name: "Real answers to try" });
+  await picker.getByRole("button", { name: "COP31 climate talks" }).click();
+  await expect(page.getByText("asked “What have news outlets reported this month about the UN climate talks", { exact: false })).toBeVisible();
+  const result = page.getByRole("region", { name: "Check result" });
+  await expect(result).toContainText(/10 citations: 0 wrong links, 10 right/);
+  await expect(page.getByLabel("AI answer with source links")).toHaveValue(/COP31/);
+});

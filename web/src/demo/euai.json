@@ -1,0 +1,378 @@
+{
+ "question": "What have news outlets reported this month about the European Union's AI Act rules? Quote the articles directly, and name each outlet and the date it published.",
+ "model": "claude-sonnet-5-5",
+ "askedAt": "2026-12-07T01:24:56.454Z",
+ "answer": "I found coverage from specialist and compliance sites, but no mainstream news outlets, such as Reuters or Politico, turned up in my search. Each source below gets one short quote.\n\n**Articles dated in December 2026**\n\n- **CASRAI, 2 December 2026:** \"end the Article 50(2) synthetic-content marking grace period and activate two synthetic-imagery prohibitions\" [1]. The article says the two milestones take effect across all 27 Member States [1].\n\n- **DOC\u00b7EU, 2 December 2026:** \"two binding obligations take effect on 2 December 2026\" [2]. It lists these as bans on non-consensual intimate deepfakes and AI-generated child sexual abuse material, plus the end of the marking transition period for earlier generative AI systems.\n\n- **AI Chamber, 2 December 2026:** \"From today, 2 December 2026, two more parts of the AI Act apply\" [3]. It adds that breaches of Article 5 carry the Act's highest fines: up to EUR 35 million or 7% of global annual turnover [3].\n\n- **Pavitrams, 2 December 2026:** It reports that the new prohibitions cover AI \"nudification\" apps [4]. It also says the transition period for marking duties on older generative AI systems closes the same day [4].\n\n- **Shadow AI Policy, 3 December 2026:** \"The biggest change this month\" [5] is that the EU AI Act's new bans on non-consensual sexual imagery and child sexual abuse material began to apply on December 2.\n\n- **IR Global, 1 December 2026:** The Digital Omnibus \"is not a moratorium, and compliance work should continue now\" [6].\n\n**Articles that are probably from December but have no clear date**\n\n- **Datafloq:** The search result gave no explicit publication date. It appeared about four days before today (7 December), so it was likely published in early December. It says \"Most coverage of the EU AI Act this year said it was delayed.\" [7] It argues that the delay is real but narrow.\n\n- **DEV Community:** The result gave no exact date. It was listed as posted about a day ago. It says Article 50 marking for older generative systems and new Article 5 bans still apply on 2 December 2026 [8].\n\nThese are mostly secondary or compliance-focused publications. Several are blogs or vendor sites, and I haven't checked their accuracy. For the authoritative text, see the AI Act Service Desk and the Official Journal. If you'd like, I can search for mainstream outlets specifically.\n\n[1] https://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026\n[2] https://doc-eu.com/news/eu-ai-act-2-december-2026-milestones/\n[3] https://aichamber.eu/ai-act-what-applies-from-2-december-2026/\n[4] https://pavitrams.com/ai-agents/eu-ai-act-december-2026-bans-and-marking-rules/\n[5] https://shadowaipolicy.com/blog/ai-policy-news-december-3-2026\n[6] https://irglobal.com/article/the-significance-of-the-new-compromise-introduced-by-the-digital-omnibus-on-ai/\n[7] https://datafloq.com/eu-ai-act-why-the-delay-headlines-mislead-companies-running-ai-tools/\n[8] https://dev.to/fathy_shalaby/the-2-december-deadline-the-digital-omnibus-didnt-move-30n2",
+ "result": {
+  "checkedAt": "2026-12-07T01:29:02.560Z",
+  "citations": [
+   {
+    "sentence": "CASRAI, 2 December 2026: \"end the Article 50(2) synthetic-content marking grace period and activate two synthetic-imagery prohibitions\".",
+    "link": "https://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026",
+    "n": 0,
+    "outlet": "CASRAI",
+    "headline": null,
+    "date": "2026-12-02",
+    "quote": "end the Article 50(2) synthetic-content marking grace period and activate two synthetic-imagery prohibitions",
+    "readBy": "model",
+    "check": {
+     "link": "https://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "absent",
+      "similarity": 0.357,
+      "passage": "milestone activates article 50 synthetic-content marking and deepfake bans photo"
+     },
+     "copyOf": null,
+     "verdict": "wrong",
+     "reasons": [
+      "quoted words are not on this page"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "on december 2, 2026, two european union ai act milestones take effect across all 27 member states under the european commission ai act implementation timeline: the grace period ends for article 50(2) machine-readable synthetic-content marking on pre-august 2026 generative ai systems, and two article 5 bans on unlawful synthetic imagery enter force for developers, universities, and publishers.",
+     "why": "The page states that on 2 December 2026 the Article 50(2) marking grace period ends and two Article 5 synthetic-imagery bans enter force, matching the sentence."
+    },
+    "original": null
+   },
+   {
+    "sentence": "The article says the two milestones take effect across all 27 Member States.",
+    "link": "https://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026",
+    "n": 1,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "on december 2, 2026, two european union ai act milestones take effect across all 27 member states under the european commission ai act implementation timeline: the grace period ends for article 50(2) machine-readable synthetic-content marking on pre-august 2026 generative ai systems, and two article 5 bans on unlawful synthetic imagery enter force for developers, universities, and publishers.",
+     "why": "The opening sentence of the article states that the two milestones take effect across all 27 Member States."
+    },
+    "original": null
+   },
+   {
+    "sentence": "DOC\u00b7EU, 2 December 2026: \"two binding obligations take effect on 2 December 2026\".",
+    "link": "https://doc-eu.com/news/eu-ai-act-2-december-2026-milestones/",
+    "n": 2,
+    "outlet": "DOC\u00b7EU",
+    "headline": null,
+    "date": "2026-12-02",
+    "quote": "two binding obligations take effect on 2 December 2026",
+    "readBy": "model",
+    "check": {
+     "link": "https://doc-eu.com/news/eu-ai-act-2-december-2026-milestones",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "two binding obligations take effect on 2 december 2026"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "under the updated eu ai act implementation timeline (incorporating digital omnibus on ai regulation (eu) 2026/1744), two binding obligations take effect on 2 december 2026: new prohibitions on non-consensual intimate deepfakes and csam generation, and the end of the transition period for machine-readable marking of synthetic content under article 50(2) for earlier generative ai systems.",
+     "why": "The page states almost word for word that two binding obligations take effect on 2 December 2026, and it names them."
+    },
+    "original": null
+   },
+   {
+    "sentence": "AI Chamber, 2 December 2026: \"From today, 2 December 2026, two more parts of the AI Act apply\".",
+    "link": "https://aichamber.eu/ai-act-what-applies-from-2-december-2026/",
+    "n": 3,
+    "outlet": "AI Chamber",
+    "headline": null,
+    "date": "2026-12-02",
+    "quote": "From today, 2 December 2026, two more parts of the AI Act apply",
+    "readBy": "model",
+    "check": {
+     "link": "https://aichamber.eu/ai-act-what-applies-from-2-december-2026",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "from today, 2 december 2026, two more parts of the ai act apply"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "from today, 2 december 2026, two more parts of the ai act apply: new bans on ai that generates non-consensual intimate imagery or child sexual abuse material, and the article 50(2) marking duty for generative ai systems that were already on the market before 2 august 2026.",
+     "why": "The page's opening sentence states exactly the quoted claim, and then identifies the two parts that apply."
+    },
+    "original": null
+   },
+   {
+    "sentence": "It adds that breaches of Article 5 carry the Act's highest fines: up to EUR 35 million or 7% of global annual turnover.",
+    "link": "https://aichamber.eu/ai-act-what-applies-from-2-december-2026/",
+    "n": 4,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://aichamber.eu/ai-act-what-applies-from-2-december-2026",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "breaches of article 5 carry the act's highest fines: up to eur 35 million or 7% of global annual turnover.",
+     "why": "The page states exactly that Article 5 breaches carry the Act's highest fines of up to EUR 35 million or 7% of global annual turnover."
+    },
+    "original": null
+   },
+   {
+    "sentence": "Pavitrams, 2 December 2026: It reports that the new prohibitions cover AI \"nudification\" apps.",
+    "link": "https://pavitrams.com/ai-agents/eu-ai-act-december-2026-bans-and-marking-rules/",
+    "n": 5,
+    "outlet": "Pavitrams",
+    "headline": null,
+    "date": "2026-12-02",
+    "quote": "nudification",
+    "readBy": "model",
+    "check": {
+     "link": "https://pavitrams.com/ai-agents/eu-ai-act-december-2026-bans-and-marking-rules",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "nudification"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the commission describes it as covering ai 'nudification' apps, and it applies from 2 december 2026.",
+     "why": "The page, dated 2 December 2026, says the new prohibition is described as covering AI 'nudification' apps."
+    },
+    "original": null
+   },
+   {
+    "sentence": "It also says the transition period for marking duties on older generative AI systems closes the same day.",
+    "link": "https://pavitrams.com/ai-agents/eu-ai-act-december-2026-bans-and-marking-rules/",
+    "n": 6,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://pavitrams.com/ai-agents/eu-ai-act-december-2026-bans-and-marking-rules",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the same date closes the transition period that let generative ai systems placed on the eu market before 2 august 2026 defer their article 50(2) machine-readable marking duty.",
+     "why": "The page states that 2 December 2026, the date the new bans start applying, also ends the transition period for the marking duty on generative AI systems placed on the market before 2 August 2026."
+    },
+    "original": null
+   },
+   {
+    "sentence": "Shadow AI Policy, 3 December 2026: \"The biggest change this month\" is that the EU AI Act's new bans on non-consensual sexual imagery and child sexual abuse material began to apply on December 2.",
+    "link": "https://shadowaipolicy.com/blog/ai-policy-news-december-3-2026",
+    "n": 7,
+    "outlet": "Shadow AI Policy",
+    "headline": null,
+    "date": "2026-12-03",
+    "quote": "The biggest change this month",
+    "readBy": "model",
+    "check": {
+     "link": "https://shadowaipolicy.com/blog/ai-policy-news-december-3-2026",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "the biggest change this month"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the biggest change this month: on december 2, 2026, the eu ai act's new bans on ai that generates nonconsensual sexual imagery or child sexual abuse material started to apply, and providers of generative ai systems already on the eu market before august 2, 2026 hit their deadline to mark ai-generated output under article 50(2).",
+     "why": "The page states that on December 2, 2026 the EU AI Act's new bans on nonconsensual sexual imagery and CSAM started to apply, and calls this the biggest change this month."
+    },
+    "original": null
+   },
+   {
+    "sentence": "IR Global, 1 December 2026: The Digital Omnibus \"is not a moratorium, and compliance work should continue now\".",
+    "link": "https://irglobal.com/article/the-significance-of-the-new-compromise-introduced-by-the-digital-omnibus-on-ai/",
+    "n": 8,
+    "outlet": "IR Global",
+    "headline": null,
+    "date": "2026-12-01",
+    "quote": "is not a moratorium, and compliance work should continue now",
+    "readBy": "model",
+    "check": {
+     "link": "https://irglobal.com/article/the-significance-of-the-new-compromise-introduced-by-the-digital-omnibus-on-ai",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "is not a moratorium, and compliance work should continue now"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "regulation (eu) 2026/1744 postpones certain ai act deadlines without reducing the safeguards for high-risk systems: it is not a moratorium, and compliance work should continue now.",
+     "why": "The page, dated December 1, 2026, states that the measure is not a moratorium and that compliance work should continue now, which matches the quoted words, though the page attributes it to Viganotti of IPG Law Firm and does not name \"IR Global\" on the visible page."
+    },
+    "original": null
+   },
+   {
+    "sentence": "It says \"Most coverage of the EU AI Act this year said it was delayed.\" It argues that the delay is real but narrow.",
+    "link": "https://datafloq.com/eu-ai-act-why-the-delay-headlines-mislead-companies-running-ai-tools/",
+    "n": 9,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": "Most coverage of the EU AI Act this year said it was delayed.",
+    "readBy": "model",
+    "check": {
+     "link": "https://datafloq.com/eu-ai-act-why-the-delay-headlines-mislead-companies-running-ai-tools",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "most coverage of the eu ai act this year said it was delayed."
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "most coverage of the eu ai act this year said it was delayed. for a company that uses ai tools in europe, that framing points at the wrong calendar.",
+     "why": "The page states that most coverage said the Act was delayed, and its section \"What the Omnibus Delayed\" says \"The delay is real, and it is narrow.\""
+    },
+    "original": null
+   },
+   {
+    "sentence": "It says Article 50 marking for older generative systems and new Article 5 bans still apply on 2 December 2026.",
+    "link": "https://dev.to/fathy_shalaby/the-2-december-deadline-the-digital-omnibus-didnt-move-30n2",
+    "n": 10,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://dev.to/fathy_shalaby/the-2-december-deadline-the-digital-omnibus-didnt-move-30n2",
+     "fetched": true,
+     "kind": "copy",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": "https://www.specky.space/blog/eu-ai-act-2-december-2026-deadline-omnibus",
+     "verdict": "wrong",
+     "reasons": [
+      "page is a copy; original: https://www.specky.space/blog/eu-ai-act-2-december-2026-deadline-omnibus"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the digital omnibus delayed high-risk ai rules. article 50 marking for older generative systems and new article 5 bans still apply on 2 december 2026.",
+     "why": "The page states this almost word for word and backs it up in the body with Article 111(4) and Article 113(a)."
+    },
+    "original": null
+   }
+  ],
+  "summary": {
+   "holds": 9,
+   "wrong": 2,
+   "unverified": 0
+  }
+ }
+}

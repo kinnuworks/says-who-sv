@@ -4,7 +4,7 @@ import styles from "./page.module.css";
 import type { AnswerCheck } from "@/lib/check/run";
 import { Result } from "./result";
 import { About } from "./about";
-import example from "@/demo/example.json";
+import { EXAMPLES } from "@/demo/examples";
 
 type State = { kind: "example" } | { kind: "empty" } | { kind: "loading" } | { kind: "error"; message: string } | { kind: "result"; data: AnswerCheck; signature: string };
 
@@ -43,8 +43,16 @@ function Share({ result, signature }: { result: AnswerCheck; signature: string }
 }
 
 export default function Home() {
+  const [pick, setPick] = useState(0);
+  const example = EXAMPLES[pick];
   const [answer, setAnswer] = useState(example.answer);
   const [state, setState] = useState<State>({ kind: "example" });
+
+  function choose(i: number) {
+    setPick(i);
+    setAnswer(EXAMPLES[i].answer);
+    setState({ kind: "example" });
+  }
 
   useEffect(() => {
     const forced = new URLSearchParams(window.location.search).get("state");
@@ -71,6 +79,14 @@ export default function Home() {
     <main className={styles.main}>
       <h1>Says Who</h1>
       <p className={styles.lede}>Paste an answer from an AI search tool, with its source links. Says Who opens every news link it cites and checks four things: is it the outlet the answer names, is it the original article or a copy, does the page load, and are the quoted words on it.</p>
+      <div role="group" aria-label="Real answers to try" className={styles.row}>
+        <span>Real answers to try:</span>
+        {EXAMPLES.map((e, i) => (
+          <button key={e.topic} className={styles.chip} aria-pressed={state.kind === "example" && i === pick} onClick={() => choose(i)}>
+            {e.topic}
+          </button>
+        ))}
+      </div>
       {state.kind === "example" && (
         <p className={styles.lede}>
             Example: the answer below came from {example.model} on {example.askedAt.slice(0, 10)}, asked “{example.question}” Says Who checked it at{" "}
@@ -87,7 +103,7 @@ export default function Home() {
       {state.kind === "example" && (
         <section>
 
-          <Result data={example.result as AnswerCheck} />
+          <Result data={example.result} />
         </section>
       )}
       {state.kind === "result" && (

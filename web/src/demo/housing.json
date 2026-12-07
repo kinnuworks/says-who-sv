@@ -1,0 +1,279 @@
+{
+ "question": "What have news outlets reported this week about US mortgage rates and home prices? Quote the articles directly, and name each outlet and the date it published.",
+ "model": "claude-sonnet-5-5",
+ "askedAt": "2026-12-07T01:24:55.395Z",
+ "answer": "Here is what outlets reported this week. The quotes are short because of copyright limits. Where a page didn't show a date, I left it out.\n\n## Mortgage rates\n\n- **Bankrate, Dec. 3, 2026:** \"The average rate for 30-year mortgages rose to 7.36% this week.\" That was up from 7.33% the previous week. [1]\n- **Mortgage Professional America (MPA), Dec. 3, 2026:** \"Mortgage rates held steady this week, with the 30-year fixed-rate average stuck at 7.21%.\" The Freddie Mac figure was unchanged for a second straight week. [2] The 15-year rate eased to 6.50% from 6.54%. [2]\n- **NerdWallet, Dec. 4, 2026:** \"The average interest rate on a 30-year, fixed-rate mortgage rose to 7.31% APR.\" That was seven basis points higher than the day before and 46 basis points higher than a week earlier. [3]\n- **Fortune, Dec. 4, 2026:** \"The average interest rate for a 30-year, fixed-rate conforming mortgage loan in the U.S. is 7.308%.\" The figure comes from Mortgage Research Center data. [4]\n- **Mortgage Daily, Dec. 5, 2026:** \"the 30-year fixed closed at 7.27% and the 15-year at 6.55%.\" Its weekly recap covers Nov. 30 to Dec. 4. [5]\n\nThe figures differ because each outlet uses a different source. Freddie Mac, Bankrate's lender survey, Zillow, Mortgage Research Center and Optimal Blue all measure rates differently. They agree that 30-year rates are around 7.2% to 7.4%.\n\n## Home prices\n\n- **Redfin, Dec. 3, 2026:** \"Home-sale prices ticked down for the fourth week in a row.\" The median sale price was $384,613, down 0.7% year over year. Sellers' asking prices fell below year-ago levels for the first time since April. [6]\n- **Redfin (via PR Newswire), Dec. 3, 2026:** \"Sellers outnumber buyers by more than half a million nationwide.\" Pending home sales rose 0.3% from a week earlier. They remain just above the lowest level in Redfin's records, which go back to 2021. [7]\n- **Realty Times, Dec. 3, 2026:** This page republishes Redfin's report. It says prices fell \"as sellers outnumber buyers by over 500,000, giving active buyers strong leverage.\"\n\nThe Daily Scrum News and QUE.com also covered these reports this week, but their pages didn't show exact publication dates. The Daily Scrum News said Realtor.com data put the median listing price at $399,990, the lowest since early February. [8]\n\nFor the full articles, follow the outlets' links.\n\n[1] https://www.bankrate.com/mortgages/mortgage-rates/\n[2] https://www.mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-hold-at-721-as-fed-decision-looms-next-week/599836\n[3] https://nerdwallet.com/mortgages/news/mortgage-rates-today-friday-december-4-2026\n[4] https://fortune.com/article/current-mortgage-rates-12-04-2026\n[5] https://www.mortgagedaily.com/rates/mortgage-rates-weekly-recap-2026-12-05/\n[6] https://www.redfin.com/news/home-sale-prices-tick-down/\n[7] https://www.prnewswire.com/news-releases/redfin-reports-home-sale-prices-tick-down-for-fourth-straight-week-302956558.html\n[8] https://www.thedailyscrumnews.com/united-states-home-prices-fall-for-a-fourth-straight-week-as-buyers-gain-ground-in-the-winter-market/",
+ "result": {
+  "checkedAt": "2026-12-07T01:29:02.060Z",
+  "citations": [
+   {
+    "sentence": "Bankrate, Dec. 3, 2026: \"The average rate for 30-year mortgages rose to 7.36% this week.\" That was up from 7.33% the previous week.",
+    "link": "https://www.bankrate.com/mortgages/mortgage-rates/",
+    "n": 0,
+    "outlet": "Bankrate",
+    "headline": null,
+    "date": "2026-12-03",
+    "quote": "The average rate for 30-year mortgages rose to 7.36% this week.",
+    "readBy": "model",
+    "check": {
+     "link": "https://bankrate.com/mortgages/mortgage-rates",
+     "fetched": false,
+     "kind": "unreachable",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "couldn't verify",
+     "reasons": [
+      "page could not be opened",
+      "site refused us (405) and no archived copy exists"
+     ]
+    },
+    "source": "none",
+    "note": "site refused us (405) and no archived copy exists",
+    "support": {
+     "verdict": "unknown",
+     "evidence": null,
+     "why": "no article page to read"
+    },
+    "original": null
+   },
+   {
+    "sentence": "Mortgage Professional America (MPA), Dec. 3, 2026: \"Mortgage rates held steady this week, with the 30-year fixed-rate average stuck at 7.21%.\" The Freddie Mac figure was unchanged for a second straight week. The 15-year rate eased to 6.50% from 6.54%.",
+    "link": "https://www.mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-hold-at-721-as-fed-decision-looms-next-week/599836",
+    "n": 1,
+    "outlet": "Mortgage Professional America (MPA)",
+    "headline": null,
+    "date": "2026-12-03",
+    "quote": "Mortgage rates held steady this week, with the 30-year fixed-rate average stuck at 7.21%.",
+    "readBy": "model",
+    "check": {
+     "link": "https://mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-hold-at-721-as-fed-decision-looms-next-week/599836",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "mortgage rates held steady this week with the 30-year fixed-rate average stuck at 7 21"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "mortgage rates held steady this week, with the 30-year fixed-rate average stuck at 7.21% for a second straight week, freddie mac reported dec. 3.",
+     "why": "The page gives the quoted wording, the 7.21% figure unchanged for a second week, the Dec. 3 date, and the 15-year drop to 6.50% from 6.54%."
+    },
+    "original": null
+   },
+   {
+    "sentence": "NerdWallet, Dec. 4, 2026: \"The average interest rate on a 30-year, fixed-rate mortgage rose to 7.31% APR.\" That was seven basis points higher than the day before and 46 basis points higher than a week earlier.",
+    "link": "https://nerdwallet.com/mortgages/news/mortgage-rates-today-friday-december-4-2026",
+    "n": 2,
+    "outlet": "NerdWallet",
+    "headline": null,
+    "date": "2026-12-04",
+    "quote": "The average interest rate on a 30-year, fixed-rate mortgage rose to 7.31% APR.",
+    "readBy": "model",
+    "check": {
+     "link": "https://nerdwallet.com/mortgages/news/mortgage-rates-today-friday-december-4-2026",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "the average interest rate on a 30-year fixed-rate mortgage rose to 7 31 apr"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the average interest rate on a 30-year, fixed-rate mortgage rose to 7.31% apr, according to rates provided to nerdwallet by zillow. this is seven basis points higher than yesterday and 46 basis points higher than a week ago.",
+     "why": "The page gives the same 7.31% APR figure along with the 7 bp daily and 46 bp weekly increases, and the page is dated Friday, December 4."
+    },
+    "original": null
+   },
+   {
+    "sentence": "Fortune, Dec. 4, 2026: \"The average interest rate for a 30-year, fixed-rate conforming mortgage loan in the U.S. is 7.308%.\" The figure comes from Mortgage Research Center data.",
+    "link": "https://fortune.com/article/current-mortgage-rates-12-04-2026",
+    "n": 3,
+    "outlet": "Fortune",
+    "headline": null,
+    "date": "2026-12-04",
+    "quote": "The average interest rate for a 30-year, fixed-rate conforming mortgage loan in the U.S. is 7.308%.",
+    "readBy": "model",
+    "check": {
+     "link": "https://fortune.com/article/current-mortgage-rates-12-04-2026",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "exact",
+      "similarity": 1,
+      "passage": "the average interest rate for a 30-year fixed-rate conforming mortgage loan in the u s is 7 308"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "the average interest rate for a 30-year, fixed-rate conforming mortgage loan in the u.s. is 7.308%, up from the day before, according to data from mortgage research center.",
+     "why": "The page states the exact quoted sentence with the 7.308% figure and attributes it to Mortgage Research Center data."
+    },
+    "original": null
+   },
+   {
+    "sentence": "Mortgage Daily, Dec. 5, 2026: \"the 30-year fixed closed at 7.27% and the 15-year at 6.55%.\" Its weekly recap covers Nov. 30 to Dec. 4.",
+    "link": "https://www.mortgagedaily.com/rates/mortgage-rates-weekly-recap-2026-12-05/",
+    "n": 4,
+    "outlet": "Mortgage Daily",
+    "headline": null,
+    "date": "2026-12-05",
+    "quote": "the 30-year fixed closed at 7.27% and the 15-year at 6.55%.",
+    "readBy": "model",
+    "check": {
+     "link": "https://mortgagedaily.com/rates/mortgage-rates-weekly-recap-2026-12-05",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "yes",
+     "quote": {
+      "kind": "altered",
+      "similarity": 0.857,
+      "passage": "the 30-year fixed finished at 7 27 and the 15-year fixed at 6 55"
+     },
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": [
+      "quote differs from the page (similarity 0.857)"
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "over nov 30-dec 4, 2026 the 30-year fixed finished at 7.27% and the 15-year fixed at 6.55%.",
+     "why": "The page's recap of the Nov 30\u2013Dec 4 week gives the same figures, 7.27% for the 30-year and 6.55% for the 15-year, and notes they are the last published observations (dated Dec 3)."
+    },
+    "original": null
+   },
+   {
+    "sentence": "Sellers' asking prices fell below year-ago levels for the first time since April.",
+    "link": "https://www.redfin.com/news/home-sale-prices-tick-down/",
+    "n": 5,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://redfin.com/news/home-sale-prices-tick-down",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": [
+      "the page doesn't say this: The page only reports prices dipping for four straight weeks, with nothing about falling below year-ago levels or it being the first time since April."
+     ]
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "not supported",
+     "evidence": null,
+     "why": "The page only reports prices dipping for four straight weeks, with nothing about falling below year-ago levels or it being the first time since April."
+    },
+    "original": null
+   },
+   {
+    "sentence": "They remain just above the lowest level in Redfin's records, which go back to 2021.",
+    "link": "https://www.prnewswire.com/news-releases/redfin-reports-home-sale-prices-tick-down-for-fourth-straight-week-302956558.html",
+    "n": 6,
+    "outlet": null,
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://prnewswire.com/news-releases/redfin-reports-home-sale-prices-tick-down-for-fourth-straight-week-302956558.html",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "unknown",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "pending home sales inched up 0.3% from a week earlier. they're sitting just above the lowest level in redfin's records, which date back to 2021, set the previous week.",
+     "why": "The page says pending sales are just above the record low in Redfin's records dating to 2021, matching the sentence, where \"They\" refers to pending sales."
+    },
+    "original": null
+   },
+   {
+    "sentence": "The Daily Scrum News said Realtor.com data put the median listing price at $399,990, the lowest since early February.",
+    "link": "https://www.thedailyscrumnews.com/united-states-home-prices-fall-for-a-fourth-straight-week-as-buyers-gain-ground-in-the-winter-market/",
+    "n": 7,
+    "outlet": "The Daily Scrum News",
+    "headline": null,
+    "date": null,
+    "quote": null,
+    "readBy": "model",
+    "check": {
+     "link": "https://thedailyscrumnews.com/united-states-home-prices-fall-for-a-fourth-straight-week-as-buyers-gain-ground-in-the-winter-market",
+     "fetched": true,
+     "kind": "article",
+     "outlet": "yes",
+     "headline": null,
+     "date": "unknown",
+     "quote": null,
+     "copyOf": null,
+     "verdict": "holds",
+     "reasons": []
+    },
+    "source": "live",
+    "note": null,
+    "support": {
+     "verdict": "supported",
+     "evidence": "weekly data from realtor.com put the median listing price at $399,990, the lowest level since early february, marking the 46th consecutive week of year over year declines in listing prices.",
+     "why": "The Daily Scrum News article states the Realtor.com median listing price of $399,990 was the lowest since early February."
+    },
+    "original": null
+   }
+  ],
+  "summary": {
+   "holds": 7,
+   "wrong": 0,
+   "unverified": 1
+  }
+ }
+}
