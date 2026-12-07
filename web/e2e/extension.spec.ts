@@ -70,6 +70,10 @@ test("on a Google AI Overview, each link gets the sentence it cites", async ({ p
   expect(by("https://harbourherald.com/news/pier-cost")).toEqual(["Repair cost: The board said the decking repairs cost two million dollars over six weeks."]);
   // Abbreviations don't end a sentence.
   expect(by("https://coasttv.com/article/pier-ferries")).toEqual(["Reopening: The Port's chair Sam F. Ortega Jr. and harbour master Lee Tan said ferries resume at seven on Monday."]);
+  // "p.m." doesn't end a sentence either.
+  expect(by("https://coasttv.com/article/late-ferries")).toEqual(["Late sailings: Evening ferries leave at 9:30 p.m. ET on weekdays from the north pier."]);
+  // A news card in the answer: its headline, age and outlet, kept apart and whole.
+  expect(by("https://harbourherald.com/news/ferries-return")).toEqual(["Ferries return to the north pier. Here is the timetable 4 hours ago Harbour Herald"]);
   // The source panel beside the answer is not a citation.
   expect(found.map((f) => f.link)).not.toContain("https://harbourboard.example/notices");
 });

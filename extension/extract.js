@@ -65,8 +65,17 @@
     return el || a.parentElement;
   }
 
+  /** Text with a space after each block element, so stacked parts ("4 hours ago", "BBC") stay apart. */
+  function spacedText(el) {
+    const c = el.cloneNode(true);
+    c.querySelectorAll("div, p, li, br").forEach((d) => d.after(" "));
+    return (c.textContent || "").replace(/\[Highlight (start|end)\]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
   /** The sentence around the link: the text of its block, narrowed to the sentence it ends or sits in. */
   function sentenceFor(a, root) {
+    // A news card (a link wrapping its own headline, age and outlet): the card is the claim.
+    if (a.querySelector("div")) return spacedText(a);
     const block = blockOf(a, root);
     const clone = block.cloneNode(true);
     // Chip buttons carry their own labels ("Harbour Board | Official site +2"): never sentence text.
@@ -94,8 +103,8 @@
     const at = text.indexOf(marker);
     const sentences = [];
     for (const piece of text.split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(])/)) {
-      // "Kennedy Jr. and" or "Dr. Lee": an abbreviation, not the end of a sentence.
-      if (sentences.length && /\b(Jr|Sr|Dr|Mr|Mrs|Ms|St|Gov|Sen|Rep|Gen|Lt|Col|No|U\.S|U\.K|[A-Z])\.$/.test(sentences[sentences.length - 1])) sentences[sentences.length - 1] += " " + piece;
+      // "Kennedy Jr. and", "Dr. Lee" or "9 p.m. ET": an abbreviation, not the end of a sentence.
+      if (sentences.length && /\b(Jr|Sr|Dr|Mr|Mrs|Ms|St|Gov|Sen|Rep|Gen|Lt|Col|No|U\.S|U\.K|[A-Z]|[ap]\.m|[AP]\.M|etc|vs|e\.g|i\.e)\.$/.test(sentences[sentences.length - 1])) sentences[sentences.length - 1] += " " + piece;
       else if (piece) sentences.push(piece);
     }
     let pos = 0;
