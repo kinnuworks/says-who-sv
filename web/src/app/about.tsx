@@ -27,6 +27,9 @@ export function About() {
           <strong>Back-test on public data (six Google AI Overviews, 7 Dec 2026), not real users.</strong> On six real Google AI Overviews about the news, the extension read 62 citations. Says Who checked 42 and found 3 that credit an outlet the link isn&apos;t from, such as &ldquo;The Guardian reports&rdquo; linking an NPR article. All three were confirmed by hand. It couldn&apos;t verify 20, on sites that block automated visits.
         </p>
         <p>
+          <strong>Back-test on public data (six DuckDuckGo Search Assist answers, 7 Dec 2026), not real users.</strong> On DuckDuckGo&apos;s AI answers to the same six questions, the extension read 21 citations. Says Who found 4 that link a copy, not the original: a Yahoo copy of a Democrat and Chronicle article and NBC Chicago&apos;s copy of an NBC New York story, each cited twice. All four were confirmed by hand.
+        </p>
+        <p>
           <strong>Our own break test (we tried to make it fail), not real users.</strong> From 43 of those articles we built 421 live links: right links written the ways engines pass them around, and wrong links that look like the article (the copy an engine really cited, the homepage, a dead link, another article, the wrong outlet, an archive copy). It called none of the 184 right links it could check wrong, and none of the 204 wrong links it could check right. It couldn&apos;t verify 33, most of them on one site that blocks automated visits.
         </p>
         <p>

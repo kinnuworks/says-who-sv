@@ -74,3 +74,16 @@ Not planned in advance; it describes what the extension finds on today's Google,
 Two checker mistakes showed up on the first pass and were fixed with tests before the numbers above (commit 8858387): a sentence naming two outlets ("Al Jazeera and NPR report") was wrong when the link was one of them, and Yahoo's own article was called a copy. The extractor split "9:00 p.m. ET" into two sentences and glued news cards' headline, age and outlet together; fixed with tests (commit 97b9591) and the two affected pages read again. The Tow test slice is unchanged after these fixes (793 of 829).
 
 Rerun on the saved citations (needs an Anthropic key; live sites change): `cd web && npx tsx --env-file=.env.local scripts/check-aio.mts ../.kit/aio ../.kit/eval/aio-checked.jsonl`. The saved Overview text stays local.
+
+## DuckDuckGo Search Assist, read by the extension's extractor (2026-12-07)
+
+Registered in evidence/EVAL_PLAN.md before any answer was read (commit ce28c0e). A second real engine that answers with no account: DuckDuckGo's Search Assist, asked the same six news questions as the Google sample on 7 Dec 2026 (03:18 to 03:19 UTC), each answer expanded in full ("More"). The extension's extractor read each citation link and its sentence: 21 citations. The same checker then checked each one.
+
+- 4 of 21 link a copy, not the original (95% interval 7.7% to 40.0%). They are two pages, each cited by two sentences: a Yahoo page whose canonical link is a Democrat and Chronicle article, and an NBC Chicago page whose canonical link is NBC New York's version of the story. Checked by hand: both canonical links are as stated.
+- 17 hold; none couldn't be verified. "Holds" means no check failed, not that a person confirmed it.
+- The page doesn't back the sentence for 4 citations, by the checker's reading. Checked by hand for two: the sentence giving Schumer's reason ("friends' and relatives' experiences with retirement") is on neither page it cites (Yahoo, NBC Chicago); the Yahoo page gives other reasons. The other two (a Bossip page the checker read as headline only, a contractor's project page) are not hand-checked.
+- This engine rarely names an outlet in its sentences, so the outlet check barely applies here; copies and support are what it shows.
+
+Changes on the way, all with tests before the numbers above: the first read showed three extractor mistakes (a second chip's label read as sentence text, a heading and table cells glued into the sentence, DuckDuckGo's own "try asking Duck.ai" link counted as a citation), fixed in commit b637cef (test 739cec9) and all six answers read again before any check. The first check called The Independent's second domain (the-independent.com, same path, canonical on independent.co.uk) a copy; fixed in commit 8cd1b75 (test first). After the fix the Tow building slice is 317 of 328 and the test slice 793 of 829, and the Google Overview sample is unchanged (39 hold, 20 couldn't verify, 3 wrong outlet).
+
+Rerun on the saved citations (needs an Anthropic key; live sites change): `cd web && npx tsx --env-file=.env.local scripts/check-aio.mts ../.kit/ddg ../.kit/eval/ddg-checked.jsonl`. The saved answer text stays local.

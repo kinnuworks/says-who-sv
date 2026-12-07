@@ -56,6 +56,12 @@ Evidence, stated plainly: no real users yet; it was built for this hackathon. In
 > Result: 3 of 42 checked citations (95% interval 2.5% to 19.0%), all three confirmed by hand; 20 of 62 couldn't be verified because those sites refuse automated visits.
 > Rerun: `cd web && npx tsx --env-file=.env.local scripts/check-aio.mts ../.kit/aio ../.kit/eval/aio-checked.jsonl` at commit 8858387, after reading Overviews again (the saved Overview text isn't published). Limits: six questions on one day; "holds" there means no check failed, not that a person confirmed it.
 
+> Claim: on six real DuckDuckGo Search Assist answers to the same six questions (7 Dec 2026, read with no account), the Says Who extension read 21 citations and found 4 that link a copy instead of the original: two cite a Yahoo copy of a Democrat and Chronicle article, two cite NBC Chicago's copy of an NBC New York story. Checked by hand, one sentence's claim (Schumer's friends' and relatives' retirements) appears on neither page it cites.
+> Evidence type: Back-test on public data (six DuckDuckGo Search Assist answers, 7 Dec 2026), not real users.
+> Data: the six questions from the Google sample, each answer expanded in full; the extension's extractor read each citation and its sentence. Baseline: none, since there is no known answer; it describes what Says Who finds.
+> Result: 4 of 21 citations (95% interval 7.7% to 40.0%; two pages, each cited twice), all confirmed by hand; none couldn't be verified. The first pass also called The Independent's second domain a copy; that checker mistake was fixed with a test first, and the Tow test slice is unchanged (793 of 829).
+> Rerun: `cd web && npx tsx --env-file=.env.local scripts/check-aio.mts ../.kit/ddg ../.kit/eval/ddg-checked.jsonl` at commit 8cd1b75, after reading the answers again (the saved answer text isn't published). Limits: six questions on one day; this engine rarely names an outlet in its sentences, so here Says Who mostly checks copies and support.
+
 Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward tests are 44 and 45 answers from one engine on one day; the break test is one day's articles. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
 
 ## Check it yourself
@@ -67,6 +73,6 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 ## What doesn't work yet
 
 - Sites that refuse automated visits and have no archived copy come back as "couldn't verify", never as wrong.
-- The extension's Google AI Overviews finder read six real Overviews on 7 Dec 2026 (62 citations) and is tested on that page's structure. The Perplexity, ChatGPT search and Copilot finders are written but untested on real pages, because those engines need an account to answer; the generic finder and text selection work everywhere.
+- The extension's finders for Google AI Overviews and DuckDuckGo's Search Assist read six real answers each on 7 Dec 2026 (62 and 21 citations) and are tested on those pages' structure. The Perplexity, ChatGPT search and Copilot finders are written but untested on real pages, because those engines need an account to answer; the generic finder and text selection work everywhere.
 - Finding the original of a copy follows the link the copy names as its source, then searches the claimed outlet's site. On fresh answers held out from tuning it named the right original for 3 of 4 wrong citations (7 Dec 2026); it misses when the outlet refuses automated visits or the copy doesn't name its source.
 - The rate limit lives in each server instance's memory, so the spend caps on the API keys set the hard limit.
