@@ -34,17 +34,24 @@ export function findCitations(answer: string): { sentence: string; link: string 
     .filter(Boolean);
   const out: { sentence: string; link: string }[] = [];
   const seen = new Set<string>();
+  const recent: string[] = []; // the last few claim sentences, for a link on a line of its own
   for (const s of sentences) {
     const links = new Set<string>();
     for (const u of s.match(URL_RE) ?? []) links.add(u);
     for (const m of s.matchAll(/\[(\d{1,3})\]/g)) if (notes.has(m[1])) links.add(notes.get(m[1])!);
     const clean = s.replace(/\*\*|__/g, "").replace(URL_RE, "").replace(/\[\d{1,3}\]/g, "").replace(/^[-*•]\s+/, "").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
-    if (words(clean).length < 3) continue; // a heading or a stray marker, not a claim
+    // A heading or a stray marker is not a claim. But a link on its own line after a label
+    // ("URL:", "Source:") belongs to what came before it (a publisher line, a headline line),
+    // so it is read with the last few sentences.
+    const short = words(clean).length < 3;
+    if (short && links.size === 0) continue;
+    const sentence = short ? [...recent.slice(-3), clean].join(" ").trim() || "Source:" : clean;
+    if (!short) recent.push(clean);
     for (const l of links) {
-      const key = clean + "|" + normalizeUrl(l);
+      const key = sentence + "|" + normalizeUrl(l);
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ sentence: clean.slice(0, MAX_SENTENCE), link: l });
+      out.push({ sentence: sentence.slice(0, MAX_SENTENCE), link: l });
     }
   }
   return out;

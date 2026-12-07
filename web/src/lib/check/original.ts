@@ -38,6 +38,7 @@ function liveDeps(): OriginalDeps | null {
 
 const SAME_HEADLINE = 0.8;
 const MAX_OPENED = 4;
+const MIN_QUOTE_WORDS = 6;
 const NOT_AN_ARTICLE = /\/(watch|live|livestream|video|videos|tag|tags|topic|topics|section|category|author|authors|search)(\/|$)/i;
 
 /** The same story: the headlines match, or sentences of the copy are on the candidate page. */
@@ -70,10 +71,13 @@ export async function findOriginal(claim: CitationClaim, page: PageFacts | null,
     const c = checkCitation({ ...claim, quote: via === "source" ? null : claim.quote, link }, f.facts);
     if (c.verdict !== "holds" || c.kind !== "article") return null;
     if (claim.outlet && c.outlet !== "yes") return null;
+    // With no outlet named, a search hit must at least be a dated news article.
+    if (via === "search" && !claim.outlet && !f.facts.published) return null;
     const found = f.facts.headline;
     let by: "quote" | "headline" | null = null;
     if (via === "source") by = page && sameStory(page, f.facts) ? "headline" : null;
-    else if (claim.quote) by = c.quote && c.quote.kind !== "absent" ? "quote" : null;
+    // A few words ("28 days ago") are on many pages: a quote picks the original only when long.
+    else if (claim.quote && claim.quote.split(/\s+/).length >= MIN_QUOTE_WORDS) by = c.quote && c.quote.kind !== "absent" ? "quote" : null;
     else if (claim.headline) by = c.headline !== null && c.headline >= SAME_HEADLINE ? "headline" : null;
     else if (page) by = sameStory(page, f.facts) ? "headline" : null;
     if (!by) return null;

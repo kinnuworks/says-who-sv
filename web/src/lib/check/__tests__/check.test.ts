@@ -290,3 +290,15 @@ describe("pageFacts keeps a visible summary line above the article", () => {
     expect(pageFacts(page(false), "https://harbourherald.com/a").text).not.toContain("north pier");
   });
 });
+
+describe("findCitations: a link on a line of its own after a label", () => {
+  it("keeps the link and reads it with the sentence before", () => {
+    const c = findCitations("The council extended night buses to the harbour, the Harbour Herald reported.\n- **URL:** https://harbourherald.example/news/night-buses");
+    expect(c).toEqual([{ sentence: "The council extended night buses to the harbour, the Harbour Herald reported. URL:", link: "https://harbourherald.example/news/night-buses" }]);
+  });
+  it("keeps a labelled link even with nothing before it", () => {
+    const c = findCitations("Source: https://harbourherald.example/news/night-buses");
+    expect(c.map((x) => x.link)).toEqual(["https://harbourherald.example/news/night-buses"]);
+  });
+});
+

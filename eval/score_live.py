@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score the forward test (.kit/live/sample.jsonl): engine accuracy and Says Who's agreement.
+"""Score the forward test (.kit/live/sample.jsonl, or the file given): engine accuracy and Says Who's agreement.
 Rows are re-judged with the rule in web/scripts/live-sample.mts: the original is the outlet's own
 page; a copy on another site is wrong even if its canonical tag points back."""
 import json, sys
@@ -16,7 +16,8 @@ def site(u):
     return ".".join(parts[-3:] if re.search(r"\.(co|com|org|net|gov|ac|edu)\.[a-z]{2}$", h) else parts[-2:])
 
 rows, seen = [], set()
-for l in open(Path(__file__).resolve().parent.parent / ".kit/live/sample.jsonl"):
+SAMPLE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / ".kit/live/sample.jsonl"
+for l in open(SAMPLE):
     r = json.loads(l)
     if r["original"] in seen:
         continue  # an article sampled twice counts once

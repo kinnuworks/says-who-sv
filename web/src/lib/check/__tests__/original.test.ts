@@ -95,6 +95,13 @@ describe("findOriginal", () => {
     expect(o).toBeNull();
   });
 
+  it("doesn't pick an original by a short quote, or an undated page when no outlet is named", async () => {
+    const junk = "https://dates.example/28-days-ago";
+    const d = deps({ [junk]: html({ site: "Dates", title: "28 days ago", body: "What date was 28 days ago? 28 days ago from today was a Sunday in November." }) }, [junk]);
+    expect(await findOriginal({ link: COPY, quote: "28 days ago" }, null, Date.now() + 10_000, d)).toBeNull();
+    expect(await findOriginal({ link: COPY, headline: "28 days ago" }, null, Date.now() + 10_000, d)).toBeNull();
+  });
+
   it("names no original when the quoted words are not on the candidate page", async () => {
     const d = deps({ [ORIGINAL]: html({ site: "Harbour Herald", title: "Council extends night buses to the harbour" }) }, [ORIGINAL]);
     const o = await findOriginal({ link: COPY, outlet: "Harbour Herald", quote: "The mayor promised free parking for every resident next year" }, null, Date.now() + 10_000, d);
