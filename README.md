@@ -4,7 +4,7 @@ Says Who opens every news link an AI search answer cites and checks it against w
 
 AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. Plain code decides whether the link is right; an AI model reads what each sentence claims about its source and whether the page backs it. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
 
-Live app: https://says-who-eta.vercel.app
+Live app: https://says-who-sv.vercel.app
 
 ## Try it in 30 seconds
 
@@ -66,7 +66,7 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 
 ## Check it yourself
 
-- A live check saved as a signed receipt (the LA fires answer, 13 citations, checked 7 Dec 2026 02:16 UTC): https://says-who-eta.vercel.app/r/cVtCFebhRkKI
+- A live check saved as a signed receipt (the LA fires answer, 13 citations, checked 7 Dec 2026 02:16 UTC): https://says-who-sv.vercel.app/r/cVtCFebhRkKI
 - Unit and browser tests: `./check.sh`
 - Back-test results and rerun commands: `evidence/RESULTS.md`
 

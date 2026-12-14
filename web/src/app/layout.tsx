@@ -14,7 +14,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-ref-body" });
 export const metadata: Metadata = {
   title: "Says Who",
   description: "Opens every news link an AI search answer cites and checks the outlet, the quote, the headline and the date.",
-  metadataBase: new URL("https://says-who-eta.vercel.app"),
+  metadataBase: new URL("https://says-who-sv.vercel.app"),
   openGraph: {
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "A Says Who check: 13 citations, 6 wrong links, with a copied article's link struck out and the original shown under it" }],
   },

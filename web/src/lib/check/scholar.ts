@@ -1,0 +1,271 @@
+// Scholarly links: a DOI, arXiv or PubMed link is checked against the paper's public record
+// (the DOI registry, OpenAlex, Crossref), not against the publisher's page, which often refuses
+// automated readers. Code decides every verdict here: does the paper exist, and do the authors,
+// year and title the sentence gives match the record.
+import { normalize, overlap } from "./text";
+
+export type WorkId = { kind: "doi"; doi: string } | { kind: "arxiv"; id: string } | { kind: "pmid"; id: string };
+
+export type Work = {
+  title: string;
+  year: number | null;
+  authors: string[]; // family names, in order
+  venue: string | null;
+  abstract: string | null;
+  doi: string | null;
+  record: string; // the public record we read (OpenAlex or Crossref link)
+};
+
+export type Lookup = { status: "found"; work: Work } | { status: "missing"; how: string } | { status: "error"; how: string };
+
+export type ScholarClaim = { authors: string[]; etAl: boolean; year: number | null; title: string | null; venue: string | null };
+
+export type ScholarCheck = {
+  exists: "yes" | "no" | "unknown";
+  authors: "yes" | "no" | "unknown";
+  year: "yes" | "no" | "unknown";
+  title: number | null; // share of the claimed title's words in the real title
+  venue: "yes" | "no" | "unknown";
+  work: Work | null;
+  verdict: "holds" | "wrong" | "couldn't verify";
+  reasons: string[];
+};
+
+const DOI_RE = /\b(10\.\d{4,9}\/[^\s?#"<>]+)/i;
+
+/** The paper a link points to, if the link names one. */
+export function workIdFromLink(link: string): WorkId | null {
+  let u: URL;
+  try {
+    u = new URL(link);
+  } catch {
+    return null;
+  }
+  const h = u.hostname.replace(/^www\./, "").toLowerCase();
+  const path = decodeURIComponent(u.pathname);
+  if (h === "arxiv.org" || h === "export.arxiv.org") {
+    const m = path.match(/^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5})|(?:[a-z-]+(?:\.[A-Z]{2})?\/\d{7}))(?:v\d+)?(?:\.pdf)?\/?$/i);
+    return m ? { kind: "arxiv", id: m[1] } : null;
+  }
+  if (h === "pubmed.ncbi.nlm.nih.gov") {
+    const m = path.match(/^\/(\d{5,9})\/?$/);
+    return m ? { kind: "pmid", id: m[1] } : null;
+  }
+  if (h === "ncbi.nlm.nih.gov") {
+    const m = path.match(/^\/pubmed\/(\d{5,9})\/?$/);
+    if (m) return { kind: "pmid", id: m[1] };
+  }
+  const m = (h === "doi.org" || h === "dx.doi.org" ? path.slice(1) : path + (u.search ? "" : "")).match(DOI_RE);
+  if (!m) return null;
+  const doi = m[1].replace(/[.,;)\]]+$/, "").replace(/\/(?:full|abstract|pdf|epdf|html|meta)$/i, "").replace(/\.(?:pdf|html?)$/i, "");
+  return { kind: "doi", doi: doi.toLowerCase() };
+}
+
+/** Family name, folded for comparison: "Müller-Lyer" and "muller lyer" match. */
+export function familyKey(name: string): string {
+  return normalize(name.normalize("NFD").replace(/\p{M}/gu, "")).replace(/[^a-z]/g, "");
+}
+
+const NAME = "(?:van |von |de |da |di |le |la |du |van der |van den |de la )?[A-Z][A-Za-z'’À-ž-]+";
+const AUTHOR_YEAR = new RegExp(
+  `(${NAME})(?:\\s+(?:and|&)\\s+(${NAME}))?(\\s+et\\s+al\\.?)?,?\\s*(?:\\(|,\\s*)?((?:19|20)\\d{2})\\)?`,
+);
+const STUDY_BY = new RegExp(`\\b((?:19|20)\\d{2})\\s+(?:study|paper|review|meta-analysis|trial|survey|article|report)\\s+(?:by|from|led by)\\s+(${NAME})(\\s+et\\s+al\\.?)?(?:\\s+(?:and|&)\\s+(${NAME}))?`);
+const AUTHOR_LIST = new RegExp(`(${NAME}(?:,\\s+${NAME})+),?\\s+(?:and|&)\\s+(${NAME}),?\\s*\\(?((?:19|20)\\d{2})\\)?`);
+const STOP = new Set(["The", "A", "An", "In", "On", "This", "That", "These", "Researchers", "Research", "Study", "Studies", "According", "Published", "Since", "By", "From", "As", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Spring", "Summer", "Fall", "Autumn", "Winter"]);
+
+/** What the sentence itself says about the paper: authors, year, title, journal. Patterns only. */
+export function readScholarClaim(sentence: string, modelTitle: string | null = null): ScholarClaim {
+  const s = sentence.slice(0, 600);
+  let authors: string[] = [];
+  let etAl = false;
+  let year: number | null = null;
+  const by = s.match(STUDY_BY);
+  const list = s.match(AUTHOR_LIST);
+  if (list && !STOP.has(list[1].split(",")[0].trim())) {
+    authors = [...list[1].split(",").map((a) => a.trim()), list[2].trim()];
+    year = Number(list[3]);
+  } else if (by) {
+    year = Number(by[1]);
+    authors = [by[2], by[4]].filter(Boolean);
+    etAl = !!by[3];
+  } else {
+    for (const m of s.matchAll(new RegExp(AUTHOR_YEAR, "g"))) {
+      const first = m[1].trim();
+      if (STOP.has(first)) continue;
+      // "Smith (2021)" or "Smith et al., 2021" or "(Smith, 2021)": a name directly before a year.
+      authors = [first, m[2]].filter(Boolean).map((a) => a.trim());
+      etAl = !!m[3];
+      year = Number(m[4]);
+      break;
+    }
+  }
+  if (year === null) {
+    const y = s.match(/\b(?:in|from|a|an|the)\s+((?:19|20)\d{2})\s+(?:study|paper|review|meta-analysis|trial|survey|article|report|analysis)\b/i) ?? s.match(/\bpublished\s+in\s+((?:19|20)\d{2})\b/i);
+    if (y) year = Number(y[1]);
+  }
+  const quoted = s.match(/[“"]([^”"]{12,300})[”"]/)?.[1] ?? null;
+  const title = modelTitle ?? (quoted && quoted.trim().split(/\s+/).length >= 3 ? quoted.trim() : null);
+  const venue = s.match(/\b(?:published\s+in|in\s+the\s+journal|appeared\s+in|reported\s+in)\s+(?:the\s+)?([A-Z][\w&:-]*(?:\s+(?:[A-Z&][\w&:-]*|of|and|for|in|on))*)/)?.[1]?.replace(/\s+(?:of|and|for|in|on)$/, "") ?? null;
+  return { authors, etAl, year, title, venue };
+}
+
+function decodeAbstract(inv: Record<string, number[]> | null | undefined): string | null {
+  if (!inv) return null;
+  const at: string[] = [];
+  for (const [w, ps] of Object.entries(inv)) for (const p of ps) at[p] = w;
+  const text = at.filter(Boolean).join(" ").trim();
+  return text || null;
+}
+
+type OpenAlexWork = {
+  id: string;
+  doi?: string | null;
+  display_name?: string | null;
+  publication_year?: number | null;
+  authorships?: { author?: { display_name?: string } ; raw_author_name?: string }[];
+  primary_location?: { source?: { display_name?: string } | null } | null;
+  abstract_inverted_index?: Record<string, number[]> | null;
+};
+
+/** Family name from a display name: "Jane Q. Smith" -> "Smith", "Smith, Jane" -> "Smith". */
+export function familyOf(display: string): string {
+  const d = display.trim();
+  if (d.includes(",")) return d.split(",")[0].trim();
+  const parts = d.split(/\s+/);
+  // Keep particles: "Ludwig van Beethoven" -> "van Beethoven".
+  for (let i = 1; i < parts.length - 1; i++) if (/^(van|von|de|da|di|le|la|du|der|den)$/i.test(parts[i])) return parts.slice(i).join(" ");
+  return parts[parts.length - 1];
+}
+
+export function fromOpenAlex(w: OpenAlexWork): Work {
+  return {
+    title: w.display_name ?? "",
+    year: w.publication_year ?? null,
+    authors: (w.authorships ?? []).map((a) => familyOf(a.author?.display_name ?? a.raw_author_name ?? "")).filter(Boolean),
+    venue: w.primary_location?.source?.display_name ?? null,
+    abstract: decodeAbstract(w.abstract_inverted_index),
+    doi: w.doi ? w.doi.replace(/^https?:\/\/doi\.org\//, "").toLowerCase() : null,
+    record: w.id,
+  };
+}
+
+type CrossrefWork = {
+  DOI: string;
+  title?: string[];
+  author?: { family?: string; name?: string }[];
+  issued?: { "date-parts"?: (number | null)[][] };
+  "published-print"?: { "date-parts"?: (number | null)[][] };
+  "container-title"?: string[];
+  abstract?: string;
+};
+
+export function fromCrossref(w: CrossrefWork): Work {
+  const year = w.issued?.["date-parts"]?.[0]?.[0] ?? w["published-print"]?.["date-parts"]?.[0]?.[0] ?? null;
+  return {
+    title: (w.title?.[0] ?? "").replace(/<[^>]+>/g, ""),
+    year,
+    authors: (w.author ?? []).map((a) => a.family ?? (a.name ? familyOf(a.name) : "")).filter(Boolean),
+    venue: w["container-title"]?.[0] ?? null,
+    abstract: w.abstract ? w.abstract.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : null,
+    doi: w.DOI.toLowerCase(),
+    record: `https://api.crossref.org/works/${encodeURIComponent(w.DOI)}`,
+  };
+}
+
+export type ScholarDeps = { getJson: (url: string) => Promise<{ status: number; body: unknown }> };
+
+const UA = "SaysWho/1.0 (citation checker; https://says-who-sv.vercel.app)";
+
+export function liveScholarDeps(timeoutMs = 8000): ScholarDeps {
+  return {
+    getJson: async (url) => {
+      const r = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(timeoutMs), redirect: "follow" });
+      let body: unknown = null;
+      try {
+        body = await r.json();
+      } catch {
+        body = null;
+      }
+      return { status: r.status, body };
+    },
+  };
+}
+
+/** Is the DOI registered at all? The DOI registry's own answer, not a publisher page. */
+export async function doiRegistered(doi: string, deps: ScholarDeps): Promise<"yes" | "no" | "unknown"> {
+  try {
+    const r = await deps.getJson(`https://doi.org/api/handles/${encodeURI(doi)}`);
+    const code = (r.body as { responseCode?: number } | null)?.responseCode;
+    if (code === 1) return "yes";
+    if (code === 100 || r.status === 404) return "no";
+    return "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+/** The paper's public record: OpenAlex first (it has abstracts), Crossref for DOIs OpenAlex lacks. */
+export async function lookupWork(id: WorkId, deps: ScholarDeps = liveScholarDeps()): Promise<Lookup> {
+  const key = id.kind === "doi" ? `doi:${id.doi}` : id.kind === "pmid" ? `pmid:${id.id}` : `doi:10.48550/arxiv.${id.id.toLowerCase()}`;
+  let openAlexError = false;
+  try {
+    const r = await deps.getJson(`https://api.openalex.org/works/${encodeURI(key)}`);
+    if (r.status === 200 && r.body) return { status: "found", work: fromOpenAlex(r.body as OpenAlexWork) };
+    if (r.status !== 404) openAlexError = true;
+  } catch {
+    openAlexError = true;
+  }
+  if (id.kind === "pmid") return openAlexError ? { status: "error", how: "OpenAlex did not answer" } : { status: "missing", how: "OpenAlex has no paper with this PubMed ID" };
+  const doi = id.kind === "doi" ? id.doi : `10.48550/arxiv.${id.id.toLowerCase()}`;
+  let crossrefError = false;
+  try {
+    const r = await deps.getJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+    if (r.status === 200 && r.body) return { status: "found", work: fromCrossref((r.body as { message: CrossrefWork }).message) };
+    if (r.status !== 404) crossrefError = true;
+  } catch {
+    crossrefError = true;
+  }
+  const registered = await doiRegistered(doi, deps);
+  if (registered === "no") return { status: "missing", how: "the DOI registry has no such DOI" };
+  if (registered === "yes") return { status: "error", how: "the DOI is registered, but OpenAlex and Crossref have no record of it to compare" };
+  return { status: "error", how: openAlexError || crossrefError ? "the paper records did not answer" : "the DOI registry did not answer" };
+}
+
+function matchAuthors(claim: ScholarClaim, work: Work): "yes" | "no" | "unknown" {
+  if (claim.authors.length === 0 || work.authors.length === 0) return "unknown";
+  const real = work.authors.map(familyKey);
+  const named = claim.authors.map(familyKey);
+  // Citations name the first author ("Smith et al.", "Smith (2021)", "Smith and Jones").
+  if (named[0] !== real[0]) return "no";
+  return named.slice(1).every((n) => real.includes(n)) ? "yes" : "no";
+}
+
+function matchVenue(claimed: string | null, real: string | null): "yes" | "no" | "unknown" {
+  if (!claimed || !real) return "unknown";
+  const a = normalize(claimed).replace(/^the /, "");
+  const b = normalize(real).replace(/^the /, "");
+  return a === b || b.startsWith(a) || a.startsWith(b) || overlap(claimed, real) >= 0.75 ? "yes" : "no";
+}
+
+/** Compare what the sentence says with the paper's record. */
+export function checkScholar(claim: ScholarClaim, lookup: Lookup): ScholarCheck {
+  if (lookup.status === "missing")
+    return { exists: "no", authors: "unknown", year: "unknown", title: null, venue: "unknown", work: null, verdict: "wrong", reasons: [`no such paper: ${lookup.how}`] };
+  if (lookup.status === "error")
+    return { exists: "unknown", authors: "unknown", year: "unknown", title: null, venue: "unknown", work: null, verdict: "couldn't verify", reasons: [lookup.how] };
+  const w = lookup.work;
+  const reasons: string[] = [];
+  const authors = matchAuthors(claim, w);
+  const year: ScholarCheck["year"] = claim.year === null || w.year === null ? "unknown" : Math.abs(claim.year - w.year) <= 1 ? "yes" : "no";
+  const title = claim.title ? overlap(claim.title, w.title) : null;
+  const venue = matchVenue(claim.venue, w.venue);
+  const by = w.authors.length ? `${w.authors[0]}${w.authors.length > 2 ? " et al." : w.authors.length === 2 ? ` and ${w.authors[1]}` : ""}` : "unknown authors";
+  if (authors === "no") reasons.push(`real paper, but it is by ${by}, not ${claim.authors.join(" and ")}${claim.etAl ? " et al." : ""}`);
+  if (year === "no") reasons.push(`real paper, but from ${w.year}, not ${claim.year}`);
+  if (year === "yes" && claim.year !== w.year) reasons.push(`the year differs by one (${w.year} in the record); online and print dates often do`);
+  if (title !== null && title < 0.5) reasons.push(`real paper, but its title is “${w.title}”`);
+  if (venue === "no") reasons.push(`real paper, but published in ${w.venue}, not ${claim.venue}`);
+  const wrong = authors === "no" || year === "no" || (title !== null && title < 0.5) || venue === "no";
+  return { exists: "yes", authors, year, title, venue, work: w, verdict: wrong ? "wrong" : "holds", reasons };
+}

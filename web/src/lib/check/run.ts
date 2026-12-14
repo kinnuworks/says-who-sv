@@ -4,8 +4,9 @@ import { openCited } from "./fetch";
 import { checkCitation, CitationCheck } from "./match";
 import { checkSupport, Support } from "./support";
 import { findOriginal, Original } from "./original";
+import { checkScholar, lookupWork, readScholarClaim, ScholarCheck, workIdFromLink } from "./scholar";
 
-export type CheckedAttribution = Attribution & { check: CitationCheck; source: string; note: string | null; support: Support; original: Original | null };
+export type CheckedAttribution = Attribution & { check: CitationCheck; source: string; note: string | null; support: Support; original: Original | null; scholar?: ScholarCheck };
 export type AnswerCheck = { checkedAt: string; citations: CheckedAttribution[]; summary: { holds: number; wrong: number; unverified: number } };
 
 export const MAX_CITATIONS = 15;
@@ -38,6 +39,8 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
   // One support judgement per (sentence, page): repeating a link can't multiply paid calls.
   const supports = new Map<string, Promise<Support>>();
   const citations = await pool(claims, 6, async (c) => {
+    const paper = workIdFromLink(c.link);
+    if (paper) return checkPaper(c, paper, deadline, supports);
     if (!pages.has(c.link)) pages.set(c.link, openCited(c.link, { budgetMs: Math.max(1000, Math.min(25_000, deadline - Date.now() - 8000)) }));
     const f = await pages.get(c.link)!;
     const check = checkCitation(c, f.facts);
@@ -55,4 +58,32 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
   });
   const count = (v: CitationCheck["verdict"]) => citations.filter((c) => c.check.verdict === v).length;
   return { checkedAt: new Date().toISOString(), citations, summary: { holds: count("holds"), wrong: count("wrong"), unverified: count("couldn't verify") } };
+}
+
+/** A DOI, arXiv or PubMed link: compare the sentence with the paper's public record. */
+async function checkPaper(c: Attribution, id: NonNullable<ReturnType<typeof workIdFromLink>>, deadline: number, supports: Map<string, Promise<Support>>): Promise<CheckedAttribution> {
+  const lookup = await lookupWork(id).catch((e: Error) => ({ status: "error" as const, how: `the paper records did not answer (${e.name === "TimeoutError" ? "timeout" : "error"})` }));
+  const scholar = checkScholar(readScholarClaim(c.sentence, c.headline), lookup);
+  const w = scholar.work;
+  const check: CitationCheck = {
+    link: c.link,
+    fetched: lookup.status !== "error",
+    kind: "paper",
+    outlet: "unknown",
+    headline: scholar.title,
+    date: scholar.year,
+    quote: null,
+    copyOf: null,
+    verdict: scholar.verdict,
+    reasons: [...scholar.reasons],
+  };
+  const text = w ? [w.title, w.abstract].filter(Boolean).join(". ") : "";
+  const key = c.sentence + "\u0000" + c.link;
+  const support: Support =
+    w?.abstract && Date.now() < deadline - 5000
+      ? await (supports.get(key) ?? supports.set(key, checkSupport(c.sentence, text)).get(key)!)
+      : { verdict: "unknown", evidence: null, why: w ? "the record has no abstract to read" : "no paper record to read" };
+  if (support.verdict === "not supported") check.reasons.push(`the abstract doesn't say this${support.why ? `: ${support.why}` : ""}`);
+  if (support.verdict === "partly") check.reasons.push(`the abstract backs only part of this${support.why ? `: ${support.why}` : ""}`);
+  return { ...c, check, source: w ? `record:${w.record}` : "none", note: null, support, original: null, scholar };
 }

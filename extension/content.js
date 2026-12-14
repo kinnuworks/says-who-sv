@@ -19,7 +19,7 @@
   const LABEL = { holds: "holds", wrong: "wrong", "couldn't verify": "couldn't verify" };
   // A wrong badge names its cause, the same words the web app's summary uses.
   const CAUSE = { copy: "copy", error: "dead page", homepage: "homepage", search: "search page" };
-  const cause = (k) => (k.kind !== "article" ? CAUSE[k.kind] || k.kind : k.outlet === "no" ? "other outlet" : k.quote && k.quote.kind === "absent" ? "quote not on page" : "");
+  const cause = (k) => (k.kind === "paper" ? (/^no such paper/.test(k.reasons[0] || "") ? "no such paper" : "wrong paper details") : k.kind !== "article" ? CAUSE[k.kind] || k.kind : k.outlet === "no" ? "other outlet" : k.quote && k.quote.kind === "absent" ? "quote not on page" : "");
   chrome.runtime.sendMessage({ type: "says-who:check", citations: found.map(({ sentence, link }) => ({ sentence, link })) }, (res) => {
     if (!res || !res.ok) {
       say(`Says Who: ${res ? res.error : "no answer from the checker"}`);

@@ -137,7 +137,7 @@ export type CitationClaim = {
 export type CitationCheck = {
   link: string;
   fetched: boolean;
-  kind: "article" | "error" | "homepage" | "search" | "copy" | "unreachable";
+  kind: "article" | "error" | "homepage" | "search" | "copy" | "unreachable" | "paper";
   outlet: "yes" | "no" | "unknown";
   headline: number | null; // share of the claimed headline's words found in the page's headline
   date: "yes" | "no" | "unknown";

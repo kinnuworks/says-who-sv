@@ -21,6 +21,12 @@ const KIND_WORDS: Record<string, string> = {
 /** Says what is wrong with the link, so "wrong" is never read as "the claim is false". */
 function headline(c: CheckedAttribution): string {
   const k = c.check;
+  if (k.kind === "paper") {
+    if (k.verdict === "holds") return "Real paper, and it matches what the answer says";
+    if (k.verdict === "couldn't verify") return "Couldn't verify: the paper records did not answer";
+    if (c.scholar?.exists === "no") return "No such paper: this DOI does not exist";
+    return "Real paper, but the details are wrong";
+  }
   if (k.verdict === "holds") return "Right link: the outlet's own article";
   if (k.verdict === "couldn't verify") return KIND_WORDS.unreachable;
   if (KIND_WORDS[k.kind] && k.kind !== "unreachable") return KIND_WORDS[k.kind];
@@ -55,11 +61,14 @@ export function Citation({ c }: { c: CheckedAttribution }) {
         </ul>
       )}
       <div className="sw-facts">
-        {c.outlet && (<><span>Outlet named</span><span>{c.outlet} · {c.check.outlet === "yes" ? "matches the page" : c.check.outlet === "no" ? "does not match the page" : "not confirmed"}</span></>)}
+        {c.scholar?.work && (<><span>Paper on record</span><span>{c.scholar.work.title}{c.scholar.work.year ? ` (${c.scholar.work.year})` : ""}{c.scholar.work.authors.length ? `, ${c.scholar.work.authors.slice(0, 3).join(", ")}${c.scholar.work.authors.length > 3 ? " et al." : ""}` : ""}{c.scholar.work.venue ? `, ${c.scholar.work.venue}` : ""}</span></>)}
+        {c.scholar && c.scholar.authors !== "unknown" && (<><span>Authors named</span><span>{c.scholar.authors === "yes" ? "match the record" : "do not match the record"}</span></>)}
+        {c.scholar && c.scholar.year !== "unknown" && (<><span>Year given</span><span>{c.scholar.year === "yes" ? "matches the record" : "differs from the record"}</span></>)}
+        {c.check.kind !== "paper" && c.outlet && (<><span>Outlet named</span><span>{c.outlet} · {c.check.outlet === "yes" ? "matches the page" : c.check.outlet === "no" ? "does not match the page" : "not confirmed"}</span></>)}
         {q && (<><span>Quote</span><span>{q.kind === "exact" ? "found word for word" : q.kind === "altered" ? `reworded on the page: “${q.passage}”` : q.passage && q.similarity >= 0.4 ? `not on the page; closest words there: “${q.passage}”` : "not on the page"}</span></>)}
-        {c.date && (<><span>Date given</span><span>{c.date} · {c.check.date === "yes" ? "matches" : c.check.date === "no" ? "differs" : "page has no date"}</span></>)}
-        {c.support && c.support.verdict !== "unknown" && (<><span>Page backs it (AI model)</span><span>{c.support.verdict === "supported" ? "yes" : c.support.verdict === "partly" ? "partly" : "no"}{c.support.evidence ? `: “${c.support.evidence}”` : ""}</span></>)}
-        <span>Page read</span><span>{c.source === "live" ? "live page" : c.source.startsWith("archive:") ? `Internet Archive copy ${c.source.slice(8, 16)}` : "not opened"}</span>
+        {c.check.kind !== "paper" && c.date && (<><span>Date given</span><span>{c.date} · {c.check.date === "yes" ? "matches" : c.check.date === "no" ? "differs" : "page has no date"}</span></>)}
+        {c.support && c.support.verdict !== "unknown" && (<><span>{c.check.kind === "paper" ? "Abstract backs it (AI model)" : "Page backs it (AI model)"}</span><span>{c.support.verdict === "supported" ? "yes" : c.support.verdict === "partly" ? "partly" : "no"}{c.support.evidence ? `: “${c.support.evidence}”` : ""}</span></>)}
+        <span>{c.check.kind === "paper" ? "Record read" : "Page read"}</span><span>{c.source === "live" ? "live page" : c.source.startsWith("archive:") ? `Internet Archive copy ${c.source.slice(8, 16)}` : c.source.startsWith("record:") ? (c.source.includes("openalex") ? "OpenAlex record" : "Crossref record") : "not opened"}</span>
       </div>
     </li>
   );
@@ -72,9 +81,12 @@ const KIND_NAME: Record<string, [string, string]> = {
   search: ["search page", "search pages"],
   outlet: ["different outlet", "different outlets"],
   quote: ["quote not on the page", "quotes not on the page"],
+  missing: ["paper that doesn't exist", "papers that don't exist"],
+  paper: ["paper with wrong details", "papers with wrong details"],
 };
 
 function cause(c: CheckedAttribution): string {
+  if (c.check.kind === "paper") return c.scholar?.exists === "no" ? "missing" : "paper";
   if (c.check.kind !== "article") return c.check.kind;
   return c.check.outlet === "no" ? "outlet" : "quote";
 }
