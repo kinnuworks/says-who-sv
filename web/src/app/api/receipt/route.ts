@@ -32,8 +32,15 @@ export async function POST(req: Request) {
       contentType: "application/json",
     });
   } catch (e) {
+    const msg = (e as Error).message;
+    if (/no blob credentials/i.test(msg)) {
+      return NextResponse.json(
+        { error: "This server has no receipt storage, so checks can't be shared. Set BLOB_READ_WRITE_TOKEN (see .env.example) and restart." },
+        { status: 503 },
+      );
+    }
     // Already shared: the same signed check keeps its one receipt.
-    if (!/already exists/i.test((e as Error).message)) throw e;
+    if (!/already exists/i.test(msg)) throw e;
   }
   return NextResponse.json({ id });
 }
