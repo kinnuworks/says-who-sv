@@ -22,3 +22,6 @@ jobs:
       # No keys: the model calls and live fetches are covered by the browser tests run before each deploy.
       - run: npx vitest run --reporter=dot
       - run: npx tsc --noEmit -p .
+      - run: npm run build
+        env:
+          RECEIPT_SECRET: ci-build-only
