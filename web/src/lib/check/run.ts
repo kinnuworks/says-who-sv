@@ -38,6 +38,8 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
   const pages = new Map<string, ReturnType<typeof openCited>>();
   // One support judgement per (sentence, page): repeating a link can't multiply paid calls.
   const supports = new Map<string, Promise<Support>>();
+  // Finding originals costs search calls: at most 5 per request.
+  let originalsLeft = 5;
   const citations = await pool(claims, 6, async (c) => {
     const paper = workIdFromLink(c.link);
     if (paper) return checkPaper(c, paper, deadline, supports);
@@ -53,7 +55,7 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
     if (support.verdict === "not supported") check.reasons.push(`the page doesn't say this${support.why ? `: ${support.why}` : ""}`);
     if (support.verdict === "partly") check.reasons.push(`the page backs only part of this${support.why ? `: ${support.why}` : ""}`);
     // A wrong citation is more useful with the article it should have pointed to.
-    const original = check.verdict === "wrong" && (c.quote || c.headline || c.outlet || check.kind === "copy") ? await findOriginal(c, f.facts, Math.min(Date.now() + 12_000, deadline - 2000)).catch(() => null) : null;
+    const original = check.verdict === "wrong" && (c.quote || c.headline || c.outlet || check.kind === "copy") && originalsLeft-- > 0 ? await findOriginal(c, f.facts, Math.min(Date.now() + 12_000, deadline - 2000)).catch(() => null) : null;
     return { ...c, check, source: f.source, note: f.note, support, original };
   });
   const count = (v: CitationCheck["verdict"]) => citations.filter((c) => c.check.verdict === v).length;

@@ -135,12 +135,20 @@ export async function readClaims(cites: { sentence: string; link: string }[], ke
     const data = await r.json();
     const use = data.content?.find((b: { type: string }) => b.type === "tool_use");
     if (!use) throw new Error("model gave no attributions");
-    const byN = new Map<number, Omit<CitationClaim, "link">>(use.input.items.map((i: Attribution) => [i.n, i]));
+    // One reading per sentence (the first), and only for sentences that exist.
+    const byN = new Map<number, Omit<CitationClaim, "link">>();
+    for (const i of (use.input.items ?? []) as Attribution[]) if (Number.isInteger(i.n) && i.n >= 0 && i.n < cites.length && !byN.has(i.n)) byN.set(i.n, i);
+    // Text in one sentence must not be able to rewrite another's reading: every outlet, headline
+    // and quote the model gives has to appear in that sentence itself, else the pattern reading stands.
+    const fold = (x: string) => x.toLowerCase().replace(/[“”"‘’']/g, "").replace(/\s+/g, " ").trim();
+    const inSentence = (v: string | null | undefined, sentence: string) => typeof v === "string" && v.trim().length > 0 && fold(sentence).includes(fold(v));
     return plain.map((p) => {
       const m = byN.get(p.n);
-      return m
-        ? { ...p, outlet: m.outlet === undefined ? p.outlet : m.outlet, headline: m.headline ?? p.headline, date: m.date ?? p.date, quote: m.quote ?? p.quote, readBy: "model" as const }
-        : { ...p, readBy: "patterns" as const };
+      if (!m) return { ...p, readBy: "patterns" as const };
+      const outlet = m.outlet === null ? null : inSentence(m.outlet, p.sentence) ? m.outlet : p.outlet;
+      const headline = inSentence(m.headline, p.sentence) ? m.headline : p.headline;
+      const quote = inSentence(m.quote, p.sentence) ? m.quote : p.quote;
+      return { ...p, outlet, headline, date: m.date ?? p.date, quote, readBy: "model" as const };
     });
   } catch (e) {
     // Loud, not silent: the caller shows that pattern reading was used.

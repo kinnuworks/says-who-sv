@@ -109,8 +109,26 @@ function sourceLinksOf(html: string, body: HTMLElement, url: string, headline: s
   return out.slice(0, 3);
 }
 
+const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
+
+/** The HTML parser slows down sharply on deeply nested unclosed tags (a page of 50,000 "<div>"s
+ *  took minutes). Deeply nested pages are flattened to text plus the few tags read below. */
+export function tameHtml(html: string): string {
+  const h = html.slice(0, 1_500_000);
+  let depth = 0;
+  let max = 0;
+  for (const m of h.matchAll(/<(\/?)([a-zA-Z][\w-]*)[^>]*?(\/?)>/g)) {
+    if (VOID.has(m[2].toLowerCase()) || m[3]) continue;
+    depth += m[1] ? -1 : 1;
+    if (depth > max) max = depth;
+    if (max > 1000) break;
+  }
+  if (max <= 1000) return h;
+  return h.replace(/<(?!\/?(?:title|script|meta|link|h1|time|article|main|p)\b)[^>]*>/gi, " ").replace(/<p\b[^>]*>/gi, "<p>");
+}
+
 export function pageFacts(html: string, url: string, status = 200): PageFacts {
-  const root = parse(html, { comment: false, blockTextElements: { script: true, style: false, noscript: false } });
+  const root = parse(tameHtml(html), { comment: false, blockTextElements: { script: true, style: false, noscript: false } });
   const ld = jsonLdArticles(root)[0] ?? {};
   const title = root.querySelector("title")?.text?.trim() ?? null;
 

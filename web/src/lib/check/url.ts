@@ -13,7 +13,7 @@ export function normalizeUrl(raw: string): string {
   for (const k of [...u.searchParams.keys()]) if (TRACKING.test(k)) u.searchParams.delete(k);
   u.hostname = u.hostname.toLowerCase().replace(/^www\./, "");
   // Google redirect links
-  if (u.hostname.endsWith("google.com") && u.pathname === "/url") {
+  if (/(?:^|\.)google\.[a-z]{2,3}(?:\.[a-z]{2})?$/.test(u.hostname) && u.pathname === "/url") {
     const target = u.searchParams.get("q") || u.searchParams.get("url");
     if (target && /^https?:\/\//i.test(target)) return normalizeUrl(target);
   }

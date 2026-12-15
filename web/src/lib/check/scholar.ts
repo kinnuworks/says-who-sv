@@ -68,6 +68,8 @@ export function workIdFromLink(link: string): WorkId | null {
   // A closing bracket that the DOI didn't open belongs to the text around the link.
   while (doi.endsWith(")") && (doi.match(/\(/g) ?? []).length < (doi.match(/\)/g) ?? []).length) doi = doi.slice(0, -1).replace(/[.,;:]+$/, "");
   doi = doi.replace(/\/(?:full|abstract|pdf|epdf|html|meta)$/i, "").replace(/\.(?:pdf|html?)$/i, "");
+  // A DOI never climbs out of its own path: these would rewrite the record lookups' URLs.
+  if (/(?:^|\/)\.\.(?:\/|$)|[?#\\%\s]/.test(doi)) return null;
   // bioRxiv and medRxiv put the version after the DOI: 10.1101/2020.03.22.002386v1.full
   if (/^10\.1101\//.test(doi)) doi = doi.replace(/v\d+(?:\.full)?(?:\.pdf)?$/i, "");
   return { kind: "doi", doi: doi.toLowerCase() };
@@ -224,7 +226,7 @@ const UA = "SaysWho/1.0 (citation checker; https://says-who-sv.vercel.app)";
 export function liveScholarDeps(timeoutMs = 8000): ScholarDeps {
   return {
     getJson: async (url) => {
-      const r = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(timeoutMs), redirect: "follow" });
+      const r = await fetch(url, { headers: { "user-agent": UA, accept: "application/json" }, signal: AbortSignal.timeout(timeoutMs), redirect: "error" }); // record APIs answer directly; a redirect is refused
       let body: unknown = null;
       try {
         body = await r.json();

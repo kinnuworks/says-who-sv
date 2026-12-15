@@ -83,14 +83,20 @@ export function findQuote(quote: string, pageText: string, alteredAt = 0.75): Qu
   }
   const startList = [...starts].slice(0, 200);
   let best = { sim: 0, start: 0, len: qw.length };
+  // A hard ceiling on comparison work (word pairs), whatever the quote and page.
+  let budget = 6_000_000;
   // Long quotes get coarser steps so a 100-word excerpt stays fast.
   const slack = Math.max(2, Math.ceil(qw.length * 0.25));
   const step = Math.max(1, Math.floor(slack / 3));
   for (const base of startList) {
+    if (budget < 0) break;
     for (let shift = -slack; shift <= slack; shift += step) {
+      if (budget < 0) break;
       const start = Math.max(0, base + shift);
       for (let len = Math.max(1, qw.length - slack); len <= qw.length + slack; len += step) {
         const win = pw.slice(start, start + len);
+        budget -= qw.length * win.length;
+        if (budget < 0) break;
         const sim = 1 - wordEdit(qw, win) / Math.max(qw.length, win.length);
         if (sim > best.sim) best = { sim, start, len };
       }

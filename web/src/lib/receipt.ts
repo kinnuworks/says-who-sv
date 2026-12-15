@@ -18,6 +18,11 @@ export function verify(payload: unknown, signature: string): boolean {
   return want.length === got.length && crypto.timingSafeEqual(want, got);
 }
 
+/** A receipt's id comes from its signature, so one signed check is stored once. */
+export function receiptIdFor(signature: string): string {
+  return crypto.createHash("sha256").update(signature).digest("base64url").slice(0, 12);
+}
+
 export function newId(): string {
   return crypto.randomBytes(9).toString("base64url"); // 12 characters, unguessable
 }
