@@ -286,3 +286,11 @@ section[aria-labelledby="well"] > p { background: #e1e1e1; padding: 28px 32px; m
   .sw-hero__copy { padding-top: 32px; }
   .sw-changes { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Live re-check line above the stored example */
+.sw-live { display: flex; gap: 8px; align-items: baseline; font-size: var(--fs-small); color: var(--ink-2); margin: 0 0 12px; max-width: none; }
+.sw-live__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); transform: translateY(-1px); }
+.sw-live--running .sw-live__dot { background: #b45309; animation: sw-live-pulse 1s ease-in-out infinite; }
+.sw-live--failed .sw-live__dot { background: var(--bad); }
+@keyframes sw-live-pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .sw-live--running .sw-live__dot { animation: none; } }

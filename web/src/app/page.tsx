@@ -87,6 +87,45 @@ function Opening() {
 
 const time = (iso: string) => new Date(iso).toISOString().slice(11, 16);
 
+type Recheck =
+  | { kind: "running" }
+  | { kind: "done"; checkedAt: string; same: number; total: number; changed: { n: number; was: string; now: string }[] }
+  | { kind: "failed"; message: string };
+
+function LiveRecheck({ index, links }: { index: number; links: number }) {
+  const [r, setR] = useState<Recheck>({ kind: "running" });
+  useEffect(() => {
+    let gone = false;
+    setR({ kind: "running" });
+    fetch(`/api/recheck?i=${index}`)
+      .then(async (res) => {
+        const d = await res.json();
+        if (gone) return;
+        setR(res.ok ? { kind: "done", ...d } : { kind: "failed", message: d.error ?? `status ${res.status}` });
+      })
+      .catch(() => !gone && setR({ kind: "failed", message: "couldn't reach the server" }));
+    return () => {
+      gone = true;
+    };
+  }, [index]);
+  const mins = r.kind === "done" ? Math.max(0, Math.round((Date.now() - Date.parse(r.checkedAt)) / 60_000)) : 0;
+  return (
+    <p className={`sw-live sw-live--${r.kind}`} role="status" aria-label="Live re-check">
+      <span className="sw-live__dot" aria-hidden="true" />
+      {r.kind === "running" && <>Checking this answer again live now: opening its {links} links…</>}
+      {r.kind === "done" && (
+        <>
+          Checked again live at {time(r.checkedAt)} UTC ({mins < 1 ? "just now" : `${mins} min ago`}): same verdict on {r.same} of {r.total} citations
+          {r.changed.length > 0
+            ? `. Changed since the stored check: ${r.changed.map((c) => `[${c.n}] ${c.was} → ${c.now}`).join("; ")} (live pages change).`
+            : "."}
+        </>
+      )}
+      {r.kind === "failed" && <>The live re-check didn&apos;t finish ({r.message}). Press Check the sources to run it yourself.</>}
+    </p>
+  );
+}
+
 export default function Home() {
   const [pick, setPick] = useState(0);
   const example = EXAMPLES[pick];
@@ -238,6 +277,7 @@ export default function Home() {
               </div>
               <div className="sw-window__body">
                 <div className="sw-window__scroll">
+                  {showingExample && <LiveRecheck index={pick} links={n} />}
                   {showingExample && <Result data={example.result} />}
                   {showingExample && (
                     <p className="sw-note">
