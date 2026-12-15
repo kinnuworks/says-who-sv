@@ -1,6 +1,6 @@
 # Says Who
 
-Says Who opens every news link an AI search answer cites and checks it against what the answer says: is it the outlet named, the original article, a page that loads, and are the quoted words on it?
+Says Who opens every source an AI answer cites and checks it against what the answer says. For a news link: is it the outlet named, the original article, a page that loads, and are the quoted words on it? For a paper (a DOI, arXiv or PubMed link): does the paper exist, and are the authors, year and title the answer gives the real ones?
 
 AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. Plain code decides whether the link is right; an AI model reads what each sentence claims about its source and whether the page backs it. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
 
@@ -30,7 +30,7 @@ Code: `web/src/lib/check/` (checker), `web/src/app/api/check/route.ts` (API), `e
 
 ## Evidence
 
-Evidence, stated plainly: no real users yet; it was built for this hackathon. Instead: a back-test on the Tow Center's AI search citation data against the AI tools' own confidence and an AI model that doesn't open the page, a forward test on today's AI search answers where the right article is known, and our own break test of the main claim on 421 live links. Each one reruns from the repo with one command.
+Evidence, stated plainly: no real users yet; it was built at two student hackathons in December 2026. Instead: a back-test on the Tow Center's AI search citation data against the AI tools' own confidence and an AI model that doesn't open the page, a forward test on today's AI search answers where the right article is known, our own break test of the main claim on 421 live links, and our own break test of the paper check on 290 citations built from real papers. Each one reruns from the repo with one command.
 
 > Claim: Says Who agrees with the Tow Center's human graders on whether an AI answer's citation link is right in 794 of 829 answers it could check.
 > Evidence type: Back-test on public data (Tow Center AI search citation study, 2025), not real users.
@@ -49,6 +49,12 @@ Evidence, stated plainly: no real users yet; it was built for this hackathon. In
 > Data: 43 articles from 9 public news feeds, 7 Dec 2026. Right links: the original, with a tracking parameter, with a text fragment, over http, with the outlet's short name, and a changed link the site redirects to the original. Wrong links: the copy an engine really cited, the homepage, a dead link, another article from the same outlet, the right link credited to another outlet, an Internet Archive copy.
 > Result: right links held 184 of 184 (95% interval 98.0% to 100%); wrong links flagged 204 of 204 (95% interval 98.2% to 100%); 33 of 421 couldn't be verified, 24 of them on one site that blocks automated visits. The first run showed 8 breaks; all 8 were mistakes in building the cases (sites that redirect a changed link to the original, a one-word quote), fixed in the script with the checker unchanged.
 > Rerun: `cd web && npx tsx --env-file=.env.local scripts/break-test.mts ../.kit/live/sample.jsonl ../.kit/eval/break.jsonl` at commit 8cc1e72. Limits: one day's articles, live sites change.
+
+> Claim: in our own break test on paper links (we tried to make it fail), Says Who caught 232 of 232 wrong citations built from 60 real papers held out from all tuning, and kept 57 of 58 right ones.
+> Evidence type: Our own break test (we tried to make it fail), not real users.
+> Data: 60 works drawn from OpenAlex (seed 20261216, journal articles with a DOI), 15 Dec 2026; for each, one right citation and four wrong ones (year off by 2 to 5, another paper's first author, another paper's DOI, a DOI that does not exist); 2 works skipped because their record lacks an author or year; n = 290. Baseline: checking only that the DOI resolves, as most reference tools do.
+> Result: wrong citations caught 232 of 232 (95% interval 98.4% to 100%); right citations kept 57 of 58 (95% interval 90.9% to 99.7%). The DOI-resolves check caught 58 of 232 (25.0%). The first version, on a different draw of 60 papers, caught 215 of 228 and called 3 of 57 right ones wrong; the misses were author names in non-Latin scripts and old DOIs with angle brackets, both fixed before the held-out run.
+> Rerun: `cd web && SEED=20261216 npx tsx --env-file=.env.local scripts/scholar-break.mts ../evidence/scholar-break-v2-heldout.jsonl` at commit 1ec6f6c. Limits: sentences built from the records, not real AI answers; read by the pattern reader.
 
 > Claim: on six real Google AI Overviews about the news (7 Dec 2026), the Says Who extension read 62 citations, checked 42, and found 3 that credit an outlet the linked page isn't from: "The Guardian reports" linking an NPR article, "Yashar and BBC coverage" linking Deutsche Welle, and "the Los Angeles Times or KTLA" linking NBC Los Angeles.
 > Evidence type: Back-test on public data (six Google AI Overviews, 7 Dec 2026), not real users.
@@ -70,7 +76,13 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 - Unit and browser tests: `./check.sh`
 - Back-test results and rerun commands: `evidence/RESULTS.md`
 
+## What we reused and what is new
+
+Says Who was first built from 7 to 8 Dec 2026 for SLAY HACKS (news links, the Chrome extension, the Tow Center back-test, the forward tests and the news break test; commits up to cd68e2c). For the Silicon Valley Buildathon, from 15 Dec 2026, it gained the paper check (DOI, arXiv and PubMed links against the DOI registry, OpenAlex and Crossref), the paper break test, the "What changed after each test" section, and a fix for sentences that cite "et al." (commits from ccb2a46). Libraries: Next.js, @vercel/blob, Playwright and Vitest. Data: the Tow Center's genSearch data, OpenAlex and Crossref records. Solo entry: one person built all of it.
+
 ## What doesn't work yet
+
+- Paper links are checked against the paper's record, not the publisher's page. A paper the DOI registry knows but OpenAlex and Crossref don't comes back as "couldn't verify".
 
 - Sites that refuse automated visits and have no archived copy come back as "couldn't verify", never as wrong.
 - The extension's finders for Google AI Overviews and DuckDuckGo's Search Assist read six real answers each on 7 Dec 2026 (62 and 21 citations) and are tested on those pages' structure. The Perplexity, ChatGPT search and Copilot finders are written but untested on real pages, because those engines need an account to answer; the generic finder and text selection work everywhere.
