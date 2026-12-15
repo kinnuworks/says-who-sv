@@ -4,12 +4,14 @@ Says Who opens every source an AI answer cites and checks it against what the an
 
 AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. Plain code decides whether the link is right; an AI model reads what each sentence claims about its source and whether the page backs it. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in only 350 of 1,600 answers.
 
+![Says Who checking a real AI answer's news links, then a real answer's paper links: three DOIs that don't exist, two real papers that match](docs/core-loop.gif)
+
 Live app: https://says-who-sv.vercel.app
 
 ## Try it in 30 seconds
 
-1. Open the live app. The first screen shows a real AI search answer from 6 Dec 2026, already checked, and four more real answers you can switch to.
-2. Press "Check the sources" to run it again live, or paste your own answer with its links or numbered sources.
+1. Open the live app. The first screen shows a real AI search answer, already checked, and five more real answers you can switch to; "Papers: blue light and sleep" is one with DOI links.
+2. Press "Paste your own", paste an AI answer with its links or numbered sources, and press "Check the sources" to check it live.
 3. Read each card: what the answer claimed, what the page shows, and why the link is right or wrong.
 
 Chrome extension: load the `extension/` folder unpacked (chrome://extensions, Developer mode, Load unpacked), open an AI search answer, and click the Says Who button. Each cited link gets a badge in place.
