@@ -144,46 +144,70 @@ export default function Home() {
 
   return (
     <div className="sw-page">
+      <header className="sw-nav">
+        <div className="sw-nav__inner">
+          <a className="sw-brand" href="/">
+            <span className="sw-brand__mark" aria-hidden="true" />
+            Says Who
+          </a>
+          <nav className="sw-nav__links" aria-label="Sections">
+            <a href="#how">How it checks</a>
+            <a href="#changed">What changed after each test</a>
+            <a href="#well">How well it works</a>
+            <a href="#limits">Limits</a>
+          </nav>
+        </div>
+      </header>
       <main className="sw-main">
         <section className="sw-hero">
-          <div className="sw-hero__band">
-            <div className="sw-hero__backdrop" aria-hidden="true" />
-            <div className="sw-hero__copy">
-              <h1 className="sw-title">
-                <span className="sw-title__name">Says Who</span>{" "}
-                <span className="sw-title__tag">
-                  Every citation in an AI answer, checked.
-                </span>
-              </h1>
-              <p className="sw-lede">
-                Paste an AI answer. Says Who opens every link it cites. A news
-                link must be the named outlet&apos;s original article, with the
-                quoted words on the page. A paper link must lead to a paper that
-                exists, by the authors and from the year the answer gives.
-              </p>
-              <div className="sw-actions">
-                <a
-                  className="sw-btn sw-btn--hero"
-                  href="#answer"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const box = document.getElementById("answer");
-                    box?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "center",
-                    });
-                    box?.focus({ preventScroll: true });
-                  }}
-                >
-                  Paste your own
-                </a>
-              </div>
+          <div className="sw-hero__backdrop" aria-hidden="true" />
+          <div className="sw-hero__copy">
+            <h1 className="sw-title">
+              <span className="sw-title__name">Says Who</span>{" "}
+              <span className="sw-title__tag">
+                Every citation in an AI answer, checked.
+              </span>
+            </h1>
+            <p className="sw-lede">
+              Paste an AI answer. Says Who opens every link it cites and checks
+              that each one is the source the answer says it is.
+            </p>
+            <p className="sw-why">
+              Code decides every link verdict. An AI model only reads the
+              sentence and judges whether the page backs it.
+            </p>
+            <div className="sw-actions">
+              <a
+                className="sw-btn sw-btn--hero"
+                href="#answer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const box = document.getElementById("answer");
+                  box?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  box?.focus({ preventScroll: true });
+                }}
+              >
+                Paste your own
+              </a>
+              <button
+                className="sw-btn sw-btn--ghost"
+                onClick={() => choose((pick + 1) % EXAMPLES.length)}
+              >
+                Try another real answer
+              </button>
             </div>
+            <p className="sw-changed-line">
+              <a href="#changed">
+                After the first test, the outlet reader went from 3 of 48
+                citations to 27 of 48. What changed after each test
+              </a>
+            </p>
           </div>
 
           <div className="sw-stage" id="check">
             <div className="sw-window">
               <div className="sw-window__bar">
+                <span className="sw-window__dots" aria-hidden="true"><i /><i /><i /></span>
                 <span className="sw-picker__label">Real answers to try:</span>
                 <span className="sw-window__end">
                   {showingExample
@@ -193,109 +217,114 @@ export default function Home() {
                       : "Paste an answer"}
                 </span>
               </div>
-
-              <div className="sw-window__main">
-                <div
-                  role="group"
-                  aria-label="Real answers to try"
-                  className="sw-picker"
-                >
-                  <div className="sw-picker__chips">
-                    {EXAMPLES.map((e, i) => (
-                      <button
-                        key={e.topic}
-                        className="sw-chip"
-                        aria-pressed={showingExample && i === pick}
-                        onClick={() => choose(i)}
-                      >
-                        {e.topic}
-                      </button>
-                    ))}
-                  </div>
+              <div
+                role="group"
+                aria-label="Real answers to try"
+                className="sw-picker"
+              >
+                <div className="sw-picker__chips">
+                  {EXAMPLES.map((e, i) => (
+                    <button
+                      key={e.topic}
+                      className="sw-chip"
+                      aria-pressed={showingExample && i === pick}
+                      onClick={() => choose(i)}
+                    >
+                      {e.topic}
+                    </button>
+                  ))}
                 </div>
-                <div className="sw-window__body">
-                  <div className="sw-window__scroll">
-                    {showingExample && (
-                      <p className="sw-note">
-                        Example: the answer below came from {example.model} on{" "}
-                        {example.askedAt.slice(0, 10)}, asked “
-                        {example.question}” Says Who checked it at{" "}
-                        {time(example.result.checkedAt)} UTC. Press the button
-                        to check it again now, or paste your own.
+              </div>
+              <div className="sw-window__body">
+                <div className="sw-window__scroll">
+                  {showingExample && <Result data={example.result} />}
+                  {showingExample && (
+                    <p className="sw-note">
+                      Example: the answer below came from {example.model} on{" "}
+                      {example.askedAt.slice(0, 10)}, asked “{example.question}”
+                      Says Who checked it at {time(example.result.checkedAt)}{" "}
+                      UTC. Press the button to check it again now, or paste your
+                      own.
+                    </p>
+                  )}
+                  {state.kind === "result" && (
+                    <>
+                      <Share result={state.data} signature={state.signature} />
+                      <Result data={state.data} />
+                    </>
+                  )}
+                  {state.kind === "empty" && (
+                    <div className="sw-state sw-state--empty">
+                      <p>
+                        Paste an AI answer with its source links below, or pick
+                        one of the real answers above.
                       </p>
-                    )}
-                    {showingExample && <Result data={example.result} />}
-                    {state.kind === "result" && (
-                      <>
-                        <Share
-                          result={state.data}
-                          signature={state.signature}
-                        />
-                        <Result data={state.data} />
-                      </>
-                    )}
-                    {state.kind === "loading" && <Opening />}
-                    {state.kind === "error" && (
-                      <div className="sw-state sw-state--error" role="alert">
-                        <p className="sw-error">{state.message}</p>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="sw-compose">
-                    <textarea
-                      id="answer"
-                      className="sw-input"
-                      value={answer}
-                      onChange={(e) => setAnswer(e.target.value)}
-                      placeholder="Paste the answer and its sources here"
-                      aria-label="AI answer with source links"
-                    />
-                    <div className="sw-compose__row">
-                      <button
-                        className="sw-btn"
-                        onClick={run}
-                        disabled={state.kind === "loading" || !answer.trim()}
-                      >
-                        {state.kind === "loading"
-                          ? "Opening every link…"
-                          : "Check the sources"}
+                      <button className="sw-btn sw-btn--ghost" onClick={() => choose(0)}>
+                        Show a real checked answer
                       </button>
                     </div>
+                  )}
+                  {state.kind === "loading" && <Opening />}
+                  {state.kind === "error" && (
+                    <div className="sw-state sw-state--error" role="alert">
+                      <p className="sw-error">{state.message}</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="sw-compose">
+                  <textarea
+                    id="answer"
+                    className="sw-input"
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    placeholder="Paste the answer and its sources here"
+                    aria-label="AI answer with source links"
+                  />
+                  <div className="sw-compose__row">
+                    <button
+                      className="sw-btn"
+                      onClick={run}
+                      disabled={state.kind === "loading" || !answer.trim()}
+                    >
+                      {state.kind === "loading"
+                        ? "Opening every link…"
+                        : "Check the sources"}
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <div className="sw-proof">
-            <ul className="sw-stats" aria-label="Measured results">
-              <li>
-                <span className="sw-stats__value">794 of 829</span>
-                <span className="sw-stats__label">
-                  AI search answers where it agreed with the Tow Center&apos;s
-                  human graders on whether the cited link was right
-                </span>
-              </li>
-              <li>
-                <span className="sw-stats__value">3 of 42</span>
-                <span className="sw-stats__label">
-                  citations it checked in six Google AI Overviews credit an
-                  outlet the link isn&apos;t from
-                </span>
-              </li>
-              <li>
-                <span className="sw-stats__value">4 of 21</span>
-                <span className="sw-stats__label">
-                  citations in six DuckDuckGo AI answers link a copy, not the
-                  original
-                </span>
-              </li>
-            </ul>
-            <p className="sw-stats__note">
-              Back-tests on public data, not real users. Details under How well
-              it works.
-            </p>
-          </div>
+        </section>
+        <section className="sw-proof" aria-label="Measured results">
+          <ul className="sw-stats">
+            <li>
+              <span className="sw-stats__value">794 of 829</span>
+              <span className="sw-stats__label">
+                AI search answers where it agreed with the Tow Center&apos;s
+                human graders on whether the cited link was right
+              </span>
+            </li>
+            <li>
+              <span className="sw-stats__value">3 of 42</span>
+              <span className="sw-stats__label">
+                citations it checked in six Google AI Overviews credit an
+                outlet the link isn&apos;t from
+              </span>
+            </li>
+            <li>
+              <span className="sw-stats__value">4 of 21</span>
+              <span className="sw-stats__label">
+                citations in six DuckDuckGo AI answers link a copy, not the
+                original
+              </span>
+            </li>
+          </ul>
+          <p className="sw-stats__note">
+            Back-tests on public data, not real users. Details under How well it
+            works.
+          </p>
         </section>
         <About />
       </main>

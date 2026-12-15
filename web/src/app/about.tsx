@@ -7,6 +7,7 @@ const CHANGES = [
     test: "on the 48 citations in five real AI search answers, which outlet does each sentence credit?",
     showed: "the pattern reader found the outlet in 3 of 48, and once took a quoted person for an outlet. With so few outlets read, the outlet check could hardly run.",
     changed: "an AI model now reads each sentence for the outlet it names and the words it quotes. It only reads; code still makes every verdict.",
+    before: "3 of 48", after: "27 of 48", unit: "outlets found",
     result: "3 of 48 outlets found, then 27 of 48, all correct on a hand check.",
   },
   {
@@ -14,6 +15,7 @@ const CHANGES = [
     test: "an AI model with web search was given excerpts from 44 fresh news articles and asked for the source. It linked 13 Yahoo copies.",
     showed: "Says Who called the copies wrong but could name the original article for 0 of 8 wrong citations.",
     changed: "for a copy, it now follows the link the copy names as its source, or searches the outlet's site, and shows an original only after it passes the same checks.",
+    before: "0 of 8", after: "7 of 8", unit: "originals named",
     result: "0 of 8 originals named, then 7 of 8. On a second sample kept out of the tuning, it named 3 of 4, each the right article.",
   },
   {
@@ -21,6 +23,7 @@ const CHANGES = [
     test: "285 citations built from 60 real papers: right ones, and wrong ones with the year off, another paper's first author, another paper's DOI, or a DOI that doesn't exist.",
     showed: "it caught 215 of 228 wrong citations. 11 of the 13 misses had authors written in Cyrillic, Chinese, Arabic or Vietnamese, which the reader skipped. The link reader also cut two real old DOIs at their angle brackets, so it called 3 of 57 right citations wrong.",
     changed: "author names in any script, and DOIs kept whole. The one false alarm left, a name written with a Unicode hyphen (Ben\u2010David), got its own fix.",
+    before: "215 of 228", after: "232 of 232", unit: "wrong citations caught (the second on new papers held out)",
     result: "215 of 228 wrong citations caught, then 232 of 232 on 60 new papers held out, with 57 of 58 right ones kept.",
   },
   {
@@ -28,6 +31,7 @@ const CHANGES = [
     test: "two open-weight AI models were asked, without web search, for five sources with DOI links on each of 8 student essay topics. Says Who checked all 80 citations, and we then looked up every one it flagged, plus 10 it passed, at doi.org.",
     showed: "every one of its 55 flags was right: 39 DOIs didn't exist and 16 belonged to other papers. But 9 of the 10 it passed were real papers on unrelated topics. Their sentences named no author (one model wrote the prompt's \u201cAuthor et al.\u201d word for word), so only the year could be compared.",
     changed: "when a sentence names no author or title, the paper's title and abstract must now share the sentence's topic words. A card that passes this way says it matched on topic only.",
+    before: "1 of 10", after: "4 of 7", unit: "passes that were the right paper",
     result: "on 8 new topics, 40 of 80 DOIs didn't exist and all 64 flags were right. Passes that were the right paper rose from 1 of 10 to 4 of 7. Topic words alone stay weak; the AI model's reading of the abstract is the real check.",
   },
   {
@@ -35,6 +39,7 @@ const CHANGES = [
     test: "the same AI answers' wrong paper citations: does the card help you find the right paper?",
     showed: "a red card said what was wrong, but a student still had to go hunting for the paper the sentence meant.",
     changed: "a wrong paper card now names a paper by the same first author and year, on the sentence's topic, found in OpenAlex. It says to check it before citing.",
+    before: "", after: "13 of 15", unit: "suggestions right, on answers never used to build it",
     result: "on round 3's answers, 5 of 7 suggestions were the paper the sentence describes. On round 2's answers, never used to build it, 13 of 15.",
   },
 ];
@@ -59,7 +64,13 @@ export function About() {
         <ol className="sw-changes">
           {CHANGES.map((c) => (
             <li key={c.test}>
-              <p><strong>{c.date}. Test:</strong> {c.test}</p>
+              <span className="sw-changes__date">{c.date}</span>
+              <p className="sw-changes__big">
+                {c.before && <><span className="sw-changes__before">{c.before}</span><span className="sw-changes__arrow" aria-label="then">→</span></>}
+                <span className="sw-changes__after">{c.after}</span>
+                <span className="sw-changes__unit">{c.unit}</span>
+              </p>
+              <p><strong>Test:</strong> {c.test}</p>
               <p><strong>It showed:</strong> {c.showed}</p>
               <p><strong>What we changed:</strong> {c.changed}</p>
               <p><strong>Before and after:</strong> {c.result}</p>

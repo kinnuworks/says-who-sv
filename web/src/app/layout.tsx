@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Lora, Inter } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import "@/styles/design/base.css";
 import "@/styles/design/components.css";
 import "@/styles/design/theme.css";
 import "@/styles/design/app.css";
 
-// Kelp's own faces: Lora for headlines and claims, Inter for everything else.
-const display = Lora({ subsets: ["latin"], variable: "--font-ref-display", style: ["normal", "italic"] });
-const body = Inter({ subsets: ["latin"], variable: "--font-ref-body" });
+// Chronicle sets everything in Diatype; Inter Tight is the closest free match.
+const ref = Inter_Tight({ subsets: ["latin"], variable: "--font-ref" });
 
 export const metadata: Metadata = {
   title: "Says Who",
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={ref.variable} suppressHydrationWarning>
       <body>
         <Script src="/design/runtime.js" strategy="beforeInteractive" />
         {children}

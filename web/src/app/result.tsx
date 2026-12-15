@@ -110,7 +110,7 @@ function breakdown(data: AnswerCheck): string {
 
 export function Result({ data }: { data: AnswerCheck }) {
   return (
-    <section aria-label="Check result">
+    <section className="sw-result" aria-label="Check result">
       <p className="sw-summary">
         {data.citations.length} citations: {data.summary.wrong} wrong {data.summary.wrong === 1 ? "link" : "links"}{breakdown(data)}, {data.summary.holds} right, {data.summary.unverified} couldn&apos;t be verified
       </p>
