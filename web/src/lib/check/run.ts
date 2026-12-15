@@ -4,7 +4,7 @@ import { openCited } from "./fetch";
 import { checkCitation, CitationCheck } from "./match";
 import { checkSupport, Support } from "./support";
 import { findOriginal, Original } from "./original";
-import { checkScholar, lookupWork, readScholarClaim, ScholarCheck, workIdFromLink } from "./scholar";
+import { checkScholar, liveScholarDeps, lookupWork, readScholarClaim, ScholarCheck, workIdFromLink } from "./scholar";
 
 export type CheckedAttribution = Attribution & { check: CitationCheck; source: string; note: string | null; support: Support; original: Original | null; scholar?: ScholarCheck };
 export type AnswerCheck = { checkedAt: string; citations: CheckedAttribution[]; summary: { holds: number; wrong: number; unverified: number } };
@@ -62,7 +62,13 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
 
 /** A DOI, arXiv or PubMed link: compare the sentence with the paper's public record. */
 async function checkPaper(c: Attribution, id: NonNullable<ReturnType<typeof workIdFromLink>>, deadline: number, supports: Map<string, Promise<Support>>): Promise<CheckedAttribution> {
-  const lookup = await lookupWork(id).catch((e: Error) => ({ status: "error" as const, how: `the paper records did not answer (${e.name === "TimeoutError" ? "timeout" : "error"})` }));
+  // Each record call gets a share of what is left of the request's time, so slow records come
+  // back as "couldn't verify" instead of losing the whole answer.
+  const left = deadline - Date.now() - 3000;
+  const lookup =
+    left < 1500
+      ? { status: "error" as const, how: "out of time for this check" }
+      : await lookupWork(id, liveScholarDeps(Math.min(8000, Math.max(1500, left / 3)))).catch((e: Error) => ({ status: "error" as const, how: `the paper records did not answer (${e.name === "TimeoutError" ? "timeout" : "error"})` }));
   const scholar = checkScholar(readScholarClaim(c.sentence, c.headline), lookup);
   const w = scholar.work;
   const check: CitationCheck = {

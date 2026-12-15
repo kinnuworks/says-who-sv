@@ -25,7 +25,11 @@ function headline(c: CheckedAttribution): string {
     if (k.verdict === "holds")
       return k.reasons.some((r) => r.includes("matched on the paper's topic"))
         ? "Real paper on the same topic; the sentence names no author or title to check"
-        : "Real paper, and it matches what the answer says";
+        : c.support?.verdict === "not supported"
+          ? "Real paper, but its abstract doesn't back the sentence"
+          : c.support?.verdict === "partly"
+            ? "Real paper; its abstract backs only part of the sentence"
+            : "Real paper, and it matches what the answer says";
     if (k.verdict === "couldn't verify") return c.scholar?.exists === "yes" ? "Couldn't verify: nothing in the sentence identifies this paper" : "Couldn't verify: the paper records did not answer";
     if (c.scholar?.exists === "no") return "No such paper: this DOI does not exist";
     if (k.reasons[0]?.startsWith("real paper, but about something else")) return "Real paper, but on a different topic";
@@ -67,7 +71,7 @@ export function Citation({ c }: { c: CheckedAttribution }) {
       <div className="sw-facts">
         {c.scholar?.work && (<><span>Paper on record</span><span>{c.scholar.work.title}{c.scholar.work.year ? ` (${c.scholar.work.year})` : ""}{c.scholar.work.authors.length ? `, ${c.scholar.work.authors.slice(0, 3).join(", ")}${c.scholar.work.authors.length > 3 ? " et al." : ""}` : ""}{c.scholar.work.venue ? `, ${c.scholar.work.venue}` : ""}</span></>)}
         {c.scholar && c.scholar.authors !== "unknown" && (<><span>Authors named</span><span>{c.scholar.authors === "yes" ? "match the record" : "do not match the record"}</span></>)}
-        {c.scholar && c.scholar.year !== "unknown" && (<><span>Year given</span><span>{c.scholar.year === "yes" ? "matches the record" : "differs from the record"}</span></>)}
+        {c.scholar && c.scholar.year !== "unknown" && (<><span>Year given</span><span>{c.scholar.year === "no" ? "differs from the record" : c.scholar.reasons.some((r) => r.includes("differs by one")) ? `within a year of the record (${c.scholar.work?.year})` : "matches the record"}</span></>)}
         {c.check.kind !== "paper" && c.outlet && (<><span>Outlet named</span><span>{c.outlet} · {c.check.outlet === "yes" ? "matches the page" : c.check.outlet === "no" ? "does not match the page" : "not confirmed"}</span></>)}
         {q && (<><span>Quote</span><span>{q.kind === "exact" ? "found word for word" : q.kind === "altered" ? `reworded on the page: “${q.passage}”` : q.passage && q.similarity >= 0.4 ? `not on the page; closest words there: “${q.passage}”` : "not on the page"}</span></>)}
         {c.check.kind !== "paper" && c.date && (<><span>Date given</span><span>{c.date} · {c.check.date === "yes" ? "matches" : c.check.date === "no" ? "differs" : "page has no date"}</span></>)}

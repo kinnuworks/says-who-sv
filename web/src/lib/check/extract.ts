@@ -10,7 +10,8 @@ import type { CitationClaim } from "./match";
 export type Attribution = CitationClaim & { sentence: string; n: number; readBy?: "model" | "patterns" };
 
 export const MAX_SENTENCE = 600;
-const URL_RE = /https?:\/\/[^\s<>()\[\]"'`]+[^\s<>()\[\]"'`.,;:!?]/g;
+// Balanced brackets stay in a link (Lancet DOIs: 10.1016/S0140-6736(20)30183-5; Wikipedia titles).
+const URL_RE = /https?:\/\/(?:[^\s<>()\[\]"'`]|\([^\s<>()\[\]"'`]*\))+(?:[^\s<>()\[\]"'`.,;:!?*_”’。，]|\([^\s<>()\[\]"'`]*\))/g;
 
 /** Sentences with the links attached to each: inline links, markdown links, and [n] footnotes. */
 export function findCitations(answer: string): { sentence: string; link: string }[] {
@@ -35,12 +36,18 @@ export function findCitations(answer: string): { sentence: string; link: string 
     .filter((_, i) => !noteLines.has(i))
     .map((l) => l.replace(/^\s*\d{1,3}[.)]\s+/, ""))
     .join("\n");
+  // A reference-list line ("Walker, M. P., & Stickgold, R. (2004). Title. Neuron, 44(1)...") is one citation.
+  const REF_LINE = /^\s*(?:[-*•]\s+)?\p{Lu}[\p{L}'’-]+,\s+\p{Lu}\..*\((?:19|20)\d{2}[a-z]?\)\.\s/u;
+  const GLUE = "\u0000";
   const sentences = body
+    .split("\n")
+    .map((l) => (REF_LINE.test(l) ? l.replace(/([.!?])\s+/g, `$1${GLUE}`) : l))
+    .join("\n")
     .replace(/\n\s*((?:\[\d{1,3}\]\s*)+)(?=\n|$)/g, " $1") // a marker alone on its line belongs to the line before
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 $2") // markdown links
+    .replace(/\[([^\]]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/g, "$1 $2") // markdown links
     // "Harris et al. (2014)" and "Fig. 2" are one sentence: no split after common abbreviations.
     .split(/(?<!\bet al\.)(?<!\b(?:e\.g|i\.e|cf|vs|Fig|No|Dr|Mr|Mrs|Ms|Prof|St)\.)(?<!\b\p{Lu}\.)(?<=[.!?…])\s+(?=[A-Z“"‘'(])|\n+/u)
-    .map((s) => s.trim())
+    .map((s) => s.split(GLUE).join(" ").trim())
     .filter(Boolean);
   const out: { sentence: string; link: string }[] = [];
   const seen = new Set<string>();

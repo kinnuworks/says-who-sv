@@ -10,6 +10,7 @@ export type Work = {
   title: string;
   year: number | null;
   authors: string[]; // family names, in order
+  authorsFull?: string[]; // display names as the record gives them, in order
   venue: string | null;
   abstract: string | null;
   doi: string | null;
@@ -18,7 +19,8 @@ export type Work = {
 
 export type Lookup = { status: "found"; work: Work } | { status: "missing"; how: string } | { status: "error"; how: string };
 
-export type ScholarClaim = { authors: string[]; etAl: boolean; year: number | null; title: string | null; venue: string | null; sentence?: string };
+export type Cited = { authors: string[]; etAl: boolean; year: number | null };
+export type ScholarClaim = Cited & { title: string | null; venue: string | null; sentence?: string; others?: Cited[] };
 
 export type ScholarCheck = {
   exists: "yes" | "no" | "unknown";
@@ -42,7 +44,12 @@ export function workIdFromLink(link: string): WorkId | null {
     return null;
   }
   const h = u.hostname.replace(/^www\./, "").toLowerCase();
-  const path = decodeURIComponent(u.pathname);
+  let path = u.pathname;
+  try {
+    path = decodeURIComponent(u.pathname);
+  } catch {
+    // a stray "%" in the link: read the path as written
+  }
   if (h === "arxiv.org" || h === "export.arxiv.org") {
     const m = path.match(/^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5})|(?:[a-z-]+(?:\.[A-Z]{2})?\/\d{7}))(?:v\d+)?(?:\.pdf)?\/?$/i);
     return m ? { kind: "arxiv", id: m[1] } : null;
@@ -57,7 +64,12 @@ export function workIdFromLink(link: string): WorkId | null {
   }
   const m = h === "doi.org" || h === "dx.doi.org" ? path.slice(1).match(/^(10\.\d{4,9}\/\S+)/) : path.match(DOI_RE);
   if (!m) return null;
-  const doi = m[1].replace(/[.,;)\]]+$/, "").replace(/\/(?:full|abstract|pdf|epdf|html|meta)$/i, "").replace(/\.(?:pdf|html?)$/i, "");
+  let doi = m[1].replace(/[.,;:\]*_”’"'。，、|>]+$/u, "");
+  // A closing bracket that the DOI didn't open belongs to the text around the link.
+  while (doi.endsWith(")") && (doi.match(/\(/g) ?? []).length < (doi.match(/\)/g) ?? []).length) doi = doi.slice(0, -1).replace(/[.,;:]+$/, "");
+  doi = doi.replace(/\/(?:full|abstract|pdf|epdf|html|meta)$/i, "").replace(/\.(?:pdf|html?)$/i, "");
+  // bioRxiv and medRxiv put the version after the DOI: 10.1101/2020.03.22.002386v1.full
+  if (/^10\.1101\//.test(doi)) doi = doi.replace(/v\d+(?:\.full)?(?:\.pdf)?$/i, "");
   return { kind: "doi", doi: doi.toLowerCase() };
 }
 
@@ -66,64 +78,79 @@ export function familyKey(name: string): string {
   return normalize(name.normalize("NFD").replace(/\p{M}/gu, "")).replace(/[^\p{L}]/gu, "");
 }
 
-const NAME = "(?:van |von |de |da |di |le |la |du |van der |van den |de la )?[\\p{Lu}\\p{Lo}][\\p{L}\\p{M}'’\\p{Pd}]*";
+const NAME = "(?:[Vv]an [Dd]er |[Vv]an [Dd]en |[Dd]e [Ll]a |[Vv]an |[Vv]on |[Dd]e |[Dd]a |[Dd]i |[Ll]e |[Ll]a |[Dd]u )?[\\p{Lu}\\p{Lo}][\\p{L}\\p{M}'’\\p{Pd}]*";
+// A venue between "et al." and the year: "Smith et al. (Nature, 2019)", "Vaswani et al., NeurIPS 2017".
+const VENUE_SKIP = "(?:[\\p{Lu}][\\p{L}\\d&.-]*(?:\\s+[\\p{L}\\d&.-]+){0,5},?\\s+)?";
 // Vancouver-style initials after a surname: "Shrestha N", "Chau JY".
 const VINIT = "(?:\\s+\\p{Lu}{1,3}(?=[\\s,]))?";
 const AUTHOR_YEAR = new RegExp(
-  `(${NAME})${VINIT}(?:\\s+(?:and|&)\\s+(${NAME})${VINIT})?(\\s+et\\s+al\\.?)?,?\\s*(?:\\(|,\\s*)?((?:19|20)\\d{2})\\)?`,
+  `(${NAME})${VINIT}(?:\\s+(?:and|&)\\s+(${NAME})${VINIT})?(?:(\\s+et\\s+al\\.?),?\\s*(?:\\(\\s*)?${VENUE_SKIP}|,?\\s*(?:\\(|,\\s*)?)((?:19|20)\\d{2})\\)?`,
 );
 const STUDY_BY = new RegExp(`\\b((?:19|20)\\d{2})\\s+(?:study|paper|review|meta-analysis|trial|survey|article|report)\\s+(?:by|from|led by)\\s+(${NAME})(\\s+et\\s+al\\.?)?(?:\\s+(?:and|&)\\s+(${NAME}))?`, "u");
 const AUTHOR_LIST = new RegExp(`(${NAME}(?:,\\s+${NAME})+),?\\s+(?:and|&)\\s+(${NAME}),?\\s*\\(?((?:19|20)\\d{2})\\)?`, "u");
 // APA style: "Walker, M. P., et al. (2004)", "Diekelmann, S., & Born, J. (2010)", "Gaultney, J. F. (2011)".
 const INITIALS = "(?:\\p{Lu}\\.(?:\\s?-?\\p{Lu}\\.)*)";
+// Full reference-style lists: "Vaswani, A., Shazeer, N., Parmar, N., et al. (2017)", "Walker MP, Stickgold R (2004)".
+const APA_LIST = new RegExp(`(${NAME}),\\s+${"(?:\\p{Lu}\\.(?:\\s?-?\\p{Lu}\\.)*)"}(?:,\\s+${NAME},\\s+${"(?:\\p{Lu}\\.(?:\\s?-?\\p{Lu}\\.)*)"})*(?:,?\\s+(?:&|and)\\s+${NAME},\\s+${"(?:\\p{Lu}\\.(?:\\s?-?\\p{Lu}\\.)*)"})?(,?\\s+et\\s+al\\.)?\\s*\\(((?:19|20)\\d{2})[a-z]?\\)`, "gu");
+const APA_NAMES = new RegExp(`(${NAME}),\\s+\\p{Lu}\\.`, "gu");
+const VANC_LIST = new RegExp(`(${NAME})\\s+\\p{Lu}{1,3}(?:,\\s+${NAME}\\s+\\p{Lu}{1,3})+(,?\\s+et\\s+al\\.?)?,?\\s*\\(?((?:19|20)\\d{2})\\)?`, "gu");
+const VANC_NAMES = new RegExp(`(${NAME})\\s+\\p{Lu}{1,3}(?=[\\s,(])`, "gu");
 const APA = new RegExp(`(${NAME}),\\s+${INITIALS}(?:,?\\s+(?:&|and)\\s+(${NAME}),\\s+${INITIALS})?(,?\\s+et\\s+al\\.)?\\s*\\(((?:19|20)\\d{2})\\)`, "u");
 // Words a template or a model puts where a name should be.
 const PLACEHOLDER = new Set(["Author", "Authors", "Researcher", "Researchers", "Anonymous", "Unknown", "Name", "Surname", "Lastname"]);
-const STOP = new Set([...PLACEHOLDER, "The", "A", "An", "In", "On", "This", "That", "These", "Researchers", "Research", "Study", "Studies", "According", "Published", "Since", "By", "From", "As", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Spring", "Summer", "Fall", "Autumn", "Winter"]);
+const STOP = new Set([...PLACEHOLDER, "Between", "During", "After", "Before", "Until", "Over", "Across", "Within", "Around", "Nearly", "About", "Only", "Both", "Each", "Every", "However", "Overall", "Recent", "Recently", "Today", "Last", "Next", "Early", "Late", "Later", "Earlier", "Then", "Also", "Here", "There", "Their", "Its", "Our", "We", "They", "It", "University", "Institute", "College", "School", "Department", "Center", "Centre", "Hospital", "Foundation", "Journal", "Proceedings", "Nature", "Science", "Cell", "Lancet", "NeurIPS", "Neurips", "PNAS", "PLOS", "PLoS", "JAMA", "BMJ", "The", "A", "An", "In", "On", "This", "That", "These", "Researchers", "Research", "Study", "Studies", "According", "Published", "Since", "By", "From", "As", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Spring", "Summer", "Fall", "Autumn", "Winter"]);
 
 /** What the sentence itself says about the paper: authors, year, title, journal. Patterns only. */
 export function readScholarClaim(sentence: string, modelTitle: string | null = null): ScholarClaim {
   const s = sentence.slice(0, 600).replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000]/g, " ");
-  let authors: string[] = [];
-  let etAl = false;
-  let year: number | null = null;
-  const by = s.match(STUDY_BY);
-  const list = s.match(AUTHOR_LIST);
-  const apa = s.match(APA);
-  if (apa && !STOP.has(apa[1])) {
-    authors = [apa[1], apa[2]].filter(Boolean);
-    etAl = !!apa[3];
-    year = Number(apa[4]);
-  } else if (list && !STOP.has(list[1].split(",")[0].trim())) {
-    authors = [...list[1].split(",").map((a) => a.trim()), list[2].trim()];
-    year = Number(list[3]);
-  } else if (by) {
-    year = Number(by[1]);
-    authors = [by[2], by[4]].filter(Boolean);
-    etAl = !!by[3];
-  } else {
-    for (const m of s.matchAll(new RegExp(AUTHOR_YEAR, "gu"))) {
-      const first = m[1].trim();
-      if (PLACEHOLDER.has(first)) {
-        year = Number(m[4]); // "Author et al. (2023)": no name, but the year is given
-        break;
-      }
-      if (STOP.has(first)) continue;
-      // "Smith (2021)" or "Smith et al., 2021" or "(Smith, 2021)": a name directly before a year.
-      authors = [first, m[2]].filter(Boolean).map((a) => a.trim());
-      etAl = !!m[3];
-      year = Number(m[4]);
-      break;
-    }
+  // For names only: no possessives ("Walker's" is Walker) and no quoted titles in the way.
+  const sn = s.replace(/(\p{L})['’]s\b/gu, "$1").replace(/[“"][^”"]{3,300}[”"],?/g, "");
+  const notName = (n: string) => STOP.has(n) || /^\p{Lu}{2,}$/u.test(n);
+  type Cand = Cited & { i: number; end: number; placeholder?: boolean };
+  const cands: Cand[] = [];
+  const add = (i: number, len: number, authors: string[], etAl: boolean, year: number) => {
+    const first = authors[0] ?? "";
+    if (PLACEHOLDER.has(first)) return void cands.push({ i, end: i + len, authors: [], etAl: false, year, placeholder: true });
+    if (!first || notName(first)) return;
+    cands.push({ i, end: i + len, authors: authors.map((a) => a.trim()), etAl, year });
+  };
+  for (const m of sn.matchAll(APA_LIST)) add(m.index!, m[0].length, [...m[0].matchAll(APA_NAMES)].map((x) => x[1]), !!m[2], Number(m[3]));
+  for (const m of sn.matchAll(VANC_LIST)) add(m.index!, m[0].length, [...m[0].matchAll(VANC_NAMES)].map((x) => x[1]), !!m[2], Number(m[3]));
+  for (const m of sn.matchAll(new RegExp(AUTHOR_LIST, "gu"))) add(m.index!, m[0].length, [...m[1].split(",").map((a) => a.trim()), m[2].trim()], false, Number(m[3]));
+  for (const m of sn.matchAll(new RegExp(STUDY_BY, "gu"))) add(m.index!, m[0].length, [m[2], m[4]].filter(Boolean), !!m[3], Number(m[1]));
+  for (const m of sn.matchAll(new RegExp(AUTHOR_YEAR, "gu"))) {
+    // "Smith (2021)", "Smith et al., 2021", "(Smith, 2021)": a name directly before a year.
+    add(m.index!, m[0].length, [m[1], m[2]].filter(Boolean), !!m[3], Number(m[4]));
   }
+  // Earliest first; at the same place the reading with more names wins; overlapping readings are one citation.
+  cands.sort((a, b) => a.i - b.i || b.authors.length - a.authors.length || b.end - a.end);
+  const cites: Cand[] = [];
+  for (const c of cands) if (!cites.some((k) => c.i < k.end && c.end > k.i)) cites.push(c);
+  const [primary, ...rest] = cites;
+  let authors = primary?.authors ?? [];
+  const etAl = primary?.etAl ?? false;
+  let year = primary?.year ?? null;
   if (year === null) {
     const y = s.match(/\b(?:in|from|a|an|the)\s+((?:19|20)\d{2})\s+(?:study|paper|review|meta-analysis|trial|survey|article|report|analysis)\b/i) ?? s.match(/\bpublished\s+in\s+((?:19|20)\d{2})\b/i);
     if (y) year = Number(y[1]);
   }
-  const quoted = s.match(/[“"]([^”"]{12,300})[”"]/)?.[1] ?? null;
-  const title = modelTitle ?? (quoted && quoted.trim().split(/\s+/).length >= 3 ? quoted.trim() : null);
-  const venue = s.match(/\b(?:published\s+in|in\s+the\s+journal|appeared\s+in|reported\s+in)\s+(?:the\s+)?([A-Z][\w&:-]*(?:\s+(?:[A-Z&][\w&:-]*|of|and|for|in|on))*)/)?.[1]?.replace(/\s+(?:of|and|for|in|on)$/, "") ?? null;
-  return { authors, etAl, year, title, venue, sentence: s };
+  if (primary?.placeholder) authors = [];
+  // A quoted passage is a title only where a title goes ("the paper “…”", "et al., “…”"),
+  // never a quoted finding ("concluded that “…”").
+  let quoted: string | null = null;
+  for (const m of s.matchAll(/[“"]([^”"]{12,300})[”"]/g)) {
+    const before = s.slice(Math.max(0, m.index! - 30), m.index!);
+    if (/(?:that|said|says|wrote|writes|concluded|found|noted|stated|argued|reported|explained|warned|:)\s*$/i.test(before)) continue;
+    if (/(?:paper|study|article|review|book|chapter|report|titled|entitled|called|\bin|et al\.,?|\(\d{4}\)\.?|,)\s*$/i.test(before) || m.index === 0) {
+      quoted = m[1].trim().replace(/[,.;:]+$/, "");
+      break;
+    }
+  }
+  const title = modelTitle ?? (quoted && quoted.split(/\s+/).length >= 3 ? quoted : null);
+  let venue = s.match(/\b(?:published\s+in|in\s+the\s+journal|appeared\s+in|reported\s+in)\s+(?:the\s+)?([A-Z][\w&:-]*(?:\s+(?:[A-Z&][\w&:-]*|of|and|for|in|on))*)/)?.[1]?.replace(/\s+(?:of|and|for|in|on)$/, "") ?? null;
+  if (venue && /^(?:January|February|March|April|May|June|July|August|September|October|November|December|Spring|Summer|Fall|Autumn|Winter)\b/.test(venue)) venue = null;
+  const others = rest.filter((c) => !c.placeholder).map(({ authors, etAl, year }) => ({ authors, etAl, year }));
+  return { authors, etAl, year, title, venue, sentence: s, ...(others.length ? { others } : {}) };
 }
 
 function decodeAbstract(inv: Record<string, number[]> | null | undefined): string | null {
@@ -148,7 +175,7 @@ type OpenAlexWork = {
 export function familyOf(display: string): string {
   const d = display.trim();
   if (d.includes(",")) return d.split(",")[0].trim();
-  const parts = d.split(/\s+/);
+  const parts = d.split(/\s+/).filter((p, i, all) => !(i > 0 && i === all.length - 1 && /^(?:Jr|Sr|II|III|IV)\.?$/i.test(p)));
   // Keep particles: "Ludwig van Beethoven" -> "van Beethoven".
   for (let i = 1; i < parts.length - 1; i++) if (/^(van|von|de|da|di|le|la|du|der|den)$/i.test(parts[i])) return parts.slice(i).join(" ");
   return parts[parts.length - 1];
@@ -159,6 +186,7 @@ export function fromOpenAlex(w: OpenAlexWork): Work {
     title: w.display_name ?? "",
     year: w.publication_year ?? null,
     authors: (w.authorships ?? []).map((a) => familyOf(a.author?.display_name ?? a.raw_author_name ?? "")).filter(Boolean),
+    authorsFull: (w.authorships ?? []).map((a) => a.author?.display_name ?? a.raw_author_name ?? "").filter(Boolean),
     venue: w.primary_location?.source?.display_name ?? null,
     abstract: decodeAbstract(w.abstract_inverted_index),
     doi: w.doi ? w.doi.replace(/^https?:\/\/doi\.org\//, "").toLowerCase() : null,
@@ -232,7 +260,8 @@ export async function lookupWork(id: WorkId, deps: ScholarDeps = liveScholarDeps
   } catch {
     openAlexError = true;
   }
-  if (id.kind === "pmid") return openAlexError ? { status: "error", how: "OpenAlex did not answer" } : { status: "missing", how: "OpenAlex has no paper with this PubMed ID" };
+  // OpenAlex lacking a PubMed ID does not prove the paper is missing.
+  if (id.kind === "pmid") return { status: "error", how: openAlexError ? "OpenAlex did not answer" : "OpenAlex has no record of this PubMed ID to compare" };
   const doi = id.kind === "doi" ? id.doi : `10.48550/arxiv.${id.id.toLowerCase()}`;
   let crossrefError = false;
   try {
@@ -248,28 +277,51 @@ export async function lookupWork(id: WorkId, deps: ScholarDeps = liveScholarDeps
   return { status: "error", how: openAlexError || crossrefError ? "the paper records did not answer" : "the DOI registry did not answer" };
 }
 
-function matchAuthors(claim: ScholarClaim, work: Work): "yes" | "no" | "unknown" {
+const PARTICLE = /^(?:van der|van den|de la|van|von|de|da|di|le|la|du|der|den)\s+/i;
+
+/** Does a name from the sentence match an author on record? Particles count either way, and
+ *  any part of a multi-word family name counts ("García" for "Juan Carlos García López"). */
+function sameAuthor(named: string, family: string, full?: string): boolean {
+  const n = familyKey(named), m = familyKey(named.replace(PARTICLE, ""));
+  if (n === familyKey(family) || m === familyKey(family.replace(PARTICLE, ""))) return true;
+  const parts = (full ?? "").split(/\s+/).slice(1).map(familyKey);
+  return parts.includes(n) || parts.includes(m);
+}
+
+function matchAuthors(claim: Cited, work: Work): "yes" | "no" | "unknown" {
   if (claim.authors.length === 0 || work.authors.length === 0) return "unknown";
-  const real = work.authors.map(familyKey);
-  const named = claim.authors.map(familyKey);
   // Citations name the first author ("Smith et al.", "Smith (2021)", "Smith and Jones").
-  if (named[0] !== real[0]) return "no";
-  return named.slice(1).every((n) => real.includes(n)) ? "yes" : "no";
+  if (!sameAuthor(claim.authors[0], work.authors[0], work.authorsFull?.[0])) return "no";
+  return claim.authors.slice(1).every((n) => work.authors.some((a, i) => sameAuthor(n, a, work.authorsFull?.[i]))) ? "yes" : "no";
 }
 
 function matchVenue(claimed: string | null, real: string | null): "yes" | "no" | "unknown" {
   if (!claimed || !real) return "unknown";
+  // A preprint server's record says nothing about where the paper was later published.
+  if (/arxiv|biorxiv|medrxiv|ssrn|research square|preprints|zenodo|\bosf\b/i.test(real)) return "unknown";
+  // An abbreviation ("NEJM") matches the initials of the full name, or can't be told.
+  if (/^\p{Lu}{2,7}$/u.test(claimed.trim())) {
+    const initials = real.split(/[\s:&-]+/).filter((w) => w && !/^(?:of|the|and|for|in|on)$/i.test(w)).map((w) => w[0].toUpperCase()).join("");
+    return initials === claimed.trim() ? "yes" : "unknown";
+  }
   const a = normalize(claimed).replace(/^the /, "");
   const b = normalize(real).replace(/^the /, "");
   return a === b || b.startsWith(a) || a.startsWith(b) || overlap(claimed, real) >= 0.75 ? "yes" : "no";
 }
 
 // Words that say nothing about a paper's topic.
-const NOT_TOPIC = new Set("found that with this from were than have which their these those study studies showed show shows reported report demonstrated demonstrate associated association significantly significant effect effects higher lower among using after before during between results result evidence increased increase reduced reduce about more less also into over under through suggest suggests suggested provided provide examined analysis review meta-analysis author authors paper journal year years data level levels participants observed revealed indicated concluded argued linked related".split(" "));
+const NOT_TOPIC = new Set("the and for are was has but not its can may one two new use many much most some very well than such only also found that with this from were than have which their these those study studies showed show shows reported report demonstrated demonstrate associated association significantly significant effect effects higher lower among using after before during between results result evidence increased increase reduced reduce about more less also into over under through suggest suggests suggested provided provide examined analysis review meta-analysis author authors paper journal year years data level levels participants observed revealed indicated concluded argued linked related".split(" "));
 
 /** Topic words, cut to a six-letter stem so "fractures" and "fracture" meet. */
 export function topicStems(text: string): Set<string> {
-  return new Set(words(text).filter((w) => w.length >= 4 && !/\d/.test(w) && !NOT_TOPIC.has(w)).map((w) => w.slice(0, 6)));
+  const stem = (w: string) =>
+    w
+      .replace(/ies$/, "y")
+      .replace(/(?<=[sxz]|ch|sh)es$/, "")
+      .replace(/(?<!s)s$/, "")
+      .replace(/(?<=..)(?:ing|ed)$/, "")
+      .slice(0, 6);
+  return new Set(words(text).filter((w) => w.length >= 3 && !/\d/.test(w) && !NOT_TOPIC.has(w)).map(stem).filter((w) => w.length >= 3 && !NOT_TOPIC.has(w)));
 }
 
 /** Compare what the sentence says with the paper's record. */
@@ -280,6 +332,9 @@ export function checkScholar(claim: ScholarClaim, lookup: Lookup): ScholarCheck 
     return { exists: "unknown", authors: "unknown", year: "unknown", title: null, venue: "unknown", work: null, verdict: "couldn't verify", reasons: [lookup.how] };
   const w = lookup.work;
   const reasons: string[] = [];
+  // Several citations in one sentence: compare the paper with the one that names its first author.
+  const named = [claim, ...(claim.others ?? [])].find((c) => matchAuthors(c, w) === "yes") ?? claim;
+  if (named !== claim) claim = { ...claim, authors: named.authors, etAl: named.etAl, year: named.year };
   const authors = matchAuthors(claim, w);
   const year: ScholarCheck["year"] = claim.year === null || w.year === null ? "unknown" : Math.abs(claim.year - w.year) <= 1 ? "yes" : "no";
   const title = claim.title ? overlap(claim.title, w.title) : null;
@@ -297,6 +352,11 @@ export function checkScholar(claim: ScholarClaim, lookup: Lookup): ScholarCheck 
     const said = topicStems(claim.sentence);
     const paper = topicStems([w.title, w.abstract ?? ""].join(" "));
     const shared = [...said].filter((t) => paper.has(t)).length;
+    // With no abstract and a title of only a word or two, having no words in common shows little.
+    if (shared === 0 && !w.abstract && topicStems(w.title).size < 3) {
+      reasons.push(`the sentence names no author or title, and the record has only a short title (“${w.title}”) to compare`);
+      return { exists: "yes", authors, year, title, venue, work: w, verdict: "couldn't verify", reasons };
+    }
     if (shared === 0) {
       reasons.push(`real paper, but about something else: “${w.title}”`);
       return { exists: "yes", authors, year, title, venue, work: w, verdict: "wrong", reasons };
