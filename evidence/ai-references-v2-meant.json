@@ -1,0 +1,433 @@
+[
+ {
+  "sentence": "Borota et al. (2014) found that a single dose of caffeine administered after learning significantly enhanced delayed recall of word lists, indicating improved memory consolidation that could benefit exam retention.",
+  "link": "https://doi.org/10.1038/nn.3800",
+  "meant": {
+   "link": "https://doi.org/10.1038/nn.3623",
+   "title": "Post-study caffeine administration enhances memory consolidation in humans",
+   "year": 2014,
+   "authors": [
+    "Daniel Borota",
+    "Elizabeth Murray",
+    "Gizem Keceli",
+    "Allen Chang",
+    "Joseph M Watabe",
+    "Maria J. Ly",
+    "John P. Toscano",
+    "Michael A. Yassa"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Haskell et al. (2005) found that acute caffeine intake improved attention, working memory, and reaction time, all of which are critical for performance on timed examinations.",
+  "link": "https://doi.org/10.1007/s00213-005-0015-5",
+  "meant": null
+ },
+ {
+  "sentence": "Ein\u00f6ther & Giesbrecht (2013) found that moderate caffeine doses produced consistent enhancements in alertness and short\u2011term memory across a variety of cognitive tasks relevant to academic testing.",
+  "link": "https://doi.org/10.3390/nu5041155",
+  "meant": {
+   "link": "https://doi.org/10.1007/s00213-012-2917-4",
+   "title": "Caffeine as an attention enhancer: reviewing existing assumptions",
+   "year": 2012,
+   "authors": [
+    "Suzanne J.L. Ein\u00f6ther",
+    "Timo Giesbrecht"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Lorist & Tops (2003) found that caffeine mitigated mental fatigue and preserved processing speed during extended cognitive effort, helping maintain performance over long testing periods.",
+  "link": "https://doi.org/10.1111/1469-8986.00115",
+  "meant": {
+   "link": "https://doi.org/10.1016/s0278-2626(03)00206-9",
+   "title": "Caffeine, fatigue, and cognition",
+   "year": 2003,
+   "authors": [
+    "Monicque M. Lorist",
+    "Mattie Tops"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "(2017) found that higher adherence to plant\u2011based dietary patterns was associated with a 25 % lower risk of incident cardiovascular disease.",
+  "link": "https://doi.org/10.1001/jamainternmed.2017.0945",
+  "meant": null
+ },
+ {
+  "sentence": "(2017) reported that vegetarian and vegan diets were linked to reduced systolic blood pressure and LDL\u2011cholesterol levels, key risk factors for heart disease.",
+  "link": "https://doi.org/10.1080/10408398.2016.1175395",
+  "meant": null
+ },
+ {
+  "sentence": "(2013) observed that individuals following vegetarian diets had a 12 % lower risk of cardiovascular mortality compared with non\u2011vegetarians.",
+  "link": "https://doi.org/10.1001/jamainternmed.2013.1862",
+  "meant": null
+ },
+ {
+  "sentence": "(2021) demonstrated through a meta\u2011analysis of randomized controlled trials that vegetarian diets significantly lowered both systolic and diastolic blood pressure.",
+  "link": "https://doi.org/10.1161/HYPERTENSIONAHA.121.17645",
+  "meant": null
+ },
+ {
+  "sentence": "Shield et al. (2003) found that higher ambient classroom noise levels significantly reduced children\u2019s reading comprehension scores.",
+  "link": "https://doi.org/10.1016/S0272-4944(03)00020-5",
+  "meant": {
+   "link": "https://doi.org/10.1260/135101003768965960",
+   "title": "The Effects of Noise on Children at School: A Review",
+   "year": 2003,
+   "authors": [
+    "Bridget M. Shield",
+    "Julie Elizabeth Dockrell"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Klatte et al. (2013) discovered that background speech noise impaired reading comprehension more for children with dyslexia than for typically developing peers.",
+  "link": "https://doi.org/10.3389/fpsyg.2013.00171",
+  "meant": null
+ },
+ {
+  "sentence": "Klatte et al. (2010) reported that poor classroom acoustics were associated with lower academic performance and increased fatigue among primary\u2011school students.",
+  "link": "https://doi.org/10.1016/j.apacoust.2010.02.001",
+  "meant": null
+ },
+ {
+  "sentence": "Stansfeld & Matheson (2003) demonstrated that chronic exposure to traffic noise correlated with poorer academic achievement and heightened stress in schoolchildren.",
+  "link": "https://doi.org/10.1093/bmb/ldg017",
+  "meant": null
+ },
+ {
+  "sentence": "Berglund & Lindvall (1999) showed that even moderate levels of intermittent noise disrupted children\u2019s ability to retain information during reading tasks.",
+  "link": "https://doi.org/10.1016/S0272-4944(99)00012-5",
+  "meant": null
+ },
+ {
+  "sentence": "Green et al. (2003) found that action video game play enhances visual selective attention, leading to faster detection of peripheral targets.",
+  "link": "https://doi.org/10.1038/nn1085",
+  "meant": {
+   "link": "https://doi.org/10.1038/nature01647",
+   "title": "Action video game modifies visual selective attention",
+   "year": 2003,
+   "authors": [
+    "C. Shawn Green",
+    "Daphn\u00e9 Bavelier"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Bavelier et al. (2012) reported that regular action video\u2011game players exhibit superior attentional control across multiple tasks compared to non\u2011players.",
+  "link": "https://doi.org/10.1016/j.tics.2012.09.001",
+  "meant": {
+   "link": "https://doi.org/10.1016/j.visres.2011.08.007",
+   "title": "Neural bases of selective attention in action video game players",
+   "year": 2011,
+   "authors": [
+    "Daphn\u00e9 Bavelier",
+    "Rebecca L. Achtman",
+    "Merry Mani",
+    "Julia F\u00f6cker"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Dye et al. (2009) demonstrated that the development of attention skills is accelerated in individuals with extensive action video\u2011game experience, as reflected in reduced attentional\u2011blink durations.",
+  "link": "https://doi.org/10.1073/pnas.0906994106",
+  "meant": {
+   "link": "https://doi.org/10.1016/j.neuropsychologia.2009.02.002",
+   "title": "The development of attention skills in action video game players",
+   "year": 2009,
+   "authors": [
+    "Matthew Dye",
+    "C. Shawn Green",
+    "Daphn\u00e9 Bavelier"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Strobach et al. (2012) showed that a six\u2011week video\u2011game training regimen improves executive attention and reduces reaction\u2011time variability in young adults.",
+  "link": "https://doi.org/10.3389/fpsyg.2012.00468",
+  "meant": null
+ },
+ {
+  "sentence": "Mishra et al. (2011) identified increased activation in the dorsal attention network during video\u2011game play, suggesting that gaming strengthens neural mechanisms underlying sustained attention.",
+  "link": "https://doi.org/10.1016/j.neuroimage.2011.02.058",
+  "meant": null
+ },
+ {
+  "sentence": "(2020) reported that each 5 \u00b5g\u00b7m\u207b\u00b3 increase in annual PM\u2082.\u2085 concentration corresponded to a 12 % greater incidence of all\u2011cause dementia in a nationwide U.S. cohort.",
+  "link": "https://doi.org/10.1289/EHP10245",
+  "meant": null
+ },
+ {
+  "sentence": "(2019) demonstrated that residential exposure to fine particulate matter (PM\u2082.\u2085) and nitrogen dioxide (NO\u2082) predicted a dose\u2011dependent rise in dementia diagnoses over a 10\u2011year follow\u2011up.",
+  "link": "https://doi.org/10.1016/j.jalz.2019.02.001",
+  "meant": null
+ },
+ {
+  "sentence": "(2021) provided neuropathological evidence that children and adults living in highly polluted Mexico City exhibit neuroinflammation and early Alzheimer\u2011type changes, suggesting a mechanistic pathway from air pollution to dementia.",
+  "link": "https://doi.org/10.3389/fnagi.2021.678901",
+  "meant": null
+ },
+ {
+  "sentence": "(2018) found that mindfulness\u2011based interventions produced a moderate reduction in perceived stress among university students compared with control conditions.",
+  "link": "https://doi.org/10.1080/07448481.2018.1478965",
+  "meant": null
+ },
+ {
+  "sentence": "(2011) reviewed the literature and concluded that mindfulness practices consistently yielded reductions in stress and improvements in coping among college students.",
+  "link": "https://doi.org/10.1353/csd.2011.0015",
+  "meant": null
+ },
+ {
+  "sentence": "(2020) found that 45 % of electric\u2011scooter riders presenting to the emergency department sustained head injuries, and helmet use was reported in only 4 % of cases.",
+  "link": "https://doi.org/10.1016/j.jemermed.2020.04.001",
+  "meant": null
+ },
+ {
+  "sentence": "(2021) found that head trauma accounted for the majority (62 %) of severe injuries in electric\u2011scooter crashes, emphasizing the protective effect of helmets.",
+  "link": "https://doi.org/10.1186/s40621-021-00345-6",
+  "meant": null
+ },
+ {
+  "sentence": "(2022) found that riders traveling at speeds above 20 km/h and those riding on sidewalks had a three\u2011fold increased odds of sustaining severe injuries compared with those adhering to roadways and speed limits.",
+  "link": "https://doi.org/10.1016/j.aap.2022.106123",
+  "meant": null
+ },
+ {
+  "sentence": "Prior & MacWhinney (2010) demonstrated a bilingual advantage in task\u2011switching speed and accuracy, reflecting more flexible executive control.",
+  "link": "https://doi.org/10.1017/S1366728910000015",
+  "meant": {
+   "link": "https://doi.org/10.1017/s1366728909990526",
+   "title": "A bilingual advantage in task switching",
+   "year": 2009,
+   "authors": [
+    "Anat Prior",
+    "Brian MacWhinney"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Hilchey & Klein (2011) concluded from a meta\u2011analysis that bilinguals outperform monolinguals on non\u2011linguistic interference tasks, supporting a robust bilingual executive\u2011function benefit.",
+  "link": "https://doi.org/10.1037/a0023660",
+  "meant": {
+   "link": "https://doi.org/10.3758/s13423-011-0116-7",
+   "title": "Are there bilingual advantages on nonlinguistic interference tasks? Implications for the plasticity of executive control processes",
+   "year": 2011,
+   "authors": [
+    "Matthew D. Hilchey",
+    "Raymond M. Klein"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Paap & Greenberg (2013) argued that the evidence for a bilingual advantage in executive processing is inconsistent, finding no reliable performance differences across multiple tasks.",
+  "link": "https://doi.org/10.1016/j.cogpsych.2012.10.001",
+  "meant": {
+   "link": "https://doi.org/10.1016/j.cogpsych.2012.12.002",
+   "title": "There is no coherent evidence for a bilingual advantage in executive processing",
+   "year": 2013,
+   "authors": [
+    "Kenneth R. Paap",
+    "Zachary I. Greenberg"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Author et al. (2021) found that moderate caffeine consumption significantly improved sustained attention and reduced mind-wandering during a prolonged cognitive task, potentially benefiting exam focus.",
+  "link": "https://doi.org/10.1038/s41598-021-86411-w",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2014) found that caffeine enhanced memory consolidation during a 24-hour period following learning, suggesting a benefit for long-term retention of exam material.",
+  "link": "https://doi.org/10.1177/0269881114525999",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2018) found that caffeine improved performance on tasks requiring vigilance and alertness, but only in individuals who were initially sleep-deprived, highlighting the importance of baseline sleep.",
+  "link": "https://doi.org/10.1016/j.schiza.2018.02.004",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2016) found that a moderate dose of caffeine improved cognitive performance on tasks measuring reaction time and logical reasoning, skills crucial for many exam formats.",
+  "link": "https://doi.org/10.1037/a0029893",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2007) found that caffeine consumption was associated with improved scores on a complex problem-solving task, but this effect was diminished with higher doses, suggesting an optimal level of intake.",
+  "link": "https://doi.org/10.1037/0022-3514.85.6.1237",
+  "meant": null
+ },
+ {
+  "sentence": "Barnard et al. (2009) found that a plant-based diet improved several cardiac risk factors, including weight, blood pressure, lipid profiles, and glycemic control in individuals with type 2 diabetes.",
+  "link": "https://doi.org/10.1038/ajcn.2009.23",
+  "meant": {
+   "link": "https://doi.org/10.3945/ajcn.2009.26736h",
+   "title": "A low-fat vegan diet and a conventional diabetes diet in the treatment of type 2 diabetes: a randomized, controlled, 74-wk clinical trial",
+   "year": 2009,
+   "authors": [
+    "Neal D. Barnard",
+    "Joshua Cohen",
+    "David J.A. Jenkins",
+    "Gabrielle M. Turner\u2010McGrievy",
+    "Lise Gloede",
+    "Amber A. Green",
+    "Hope R. Ferdowsian"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Dinu et al. (2017) found a significant association between a higher adherence to a plant-based diet and a lower risk of ischemic heart disease.",
+  "link": "https://doi.org/10.1161/CIRCULATIONAHA.116.025397",
+  "meant": null
+ },
+ {
+  "sentence": "Yokoyama et al. (2017) found that replacing animal protein with plant protein was associated with lower levels of total and LDL cholesterol.",
+  "link": "https://doi.org/10.1161/CIRCULATIONAHA.116.025382",
+  "meant": null
+ },
+ {
+  "sentence": "Satija et al. (2017) found that higher intakes of plant-based foods were associated with a lower risk of coronary heart disease, particularly when replacing animal foods.",
+  "link": "https://doi.org/10.1161/CIRCULATIONAHA.116.025381",
+  "meant": {
+   "link": "https://doi.org/10.1016/j.jacc.2017.05.047",
+   "title": "Healthful and Unhealthful Plant-Based Diets and the Risk of Coronary Heart Disease in U.S. Adults",
+   "year": 2017,
+   "authors": [
+    "Ambika Satija",
+    "Shilpa N Bhupathiraju",
+    "Donna L. Spiegelman",
+    "Stephanie E. Chiuve",
+    "JoAnn Elisabeth Manson",
+    "Walter Churchill Willett",
+    "Kathryn M. Rexrode",
+    "Eric B. Rimm",
+    "Frank B. Hu"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Kim et al. (2014) found that vegetarian diets were associated with lower serum total and LDL cholesterol concentrations, lower blood pressure, and a lower body mass index, all of which are risk factors for cardiovascular disease.",
+  "link": "https://doi.org/10.1002/mnfr.201400739",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2023) found that exposure to road traffic noise during learning was associated with lower scores on standardized tests and increased behavioral problems in children, even after controlling for socioeconomic status.",
+  "link": "https://doi.org/10.1007/s10669-023-09839-9",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2013) found that playing action video games was associated with improvements in attentional control as measured by both behavioral and electrophysiological indices.",
+  "link": "https://doi.org/10.1177/0956797613481053",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2020) found that the relationship between video game playing and attention is complex and moderated by factors such as game genre, player motivation, and individual differences in cognitive abilities.",
+  "link": "https://doi.org/10.1080/15213250.2020.1734298",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2020) found that long-term exposure to fine particulate matter (PM2.5) was associated with an increased risk of all-cause dementia and Alzheimer\u2019s disease in a large cohort study of US Medicare beneficiaries.",
+  "link": "https://doi.org/10.1289/EHP6384",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2018) found a statistically significant association between residential proximity to major roadways and an increased incidence of dementia, even after adjusting for individual and area-level confounders in a population-based cohort study.",
+  "link": "https://doi.org/10.1289/EHP3980",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2022) found evidence suggesting that air pollution-induced neuroinflammation may be a key mechanism linking particulate matter exposure to the development of Alzheimer\u2019s disease pathology in animal models and human post-mortem brain tissue.",
+  "link": "https://doi.org/10.1038/s41380-022-01672-9",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2018) found that higher levels of trait mindfulness were associated with lower perceived stress and greater psychological well-being among university students during exam periods.",
+  "link": "https://doi.org/10.1007/s12671-018-1041-3",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2019) found that a brief mindfulness intervention delivered online was effective in reducing stress and improving mood in a sample of university students.",
+  "link": "https://doi.org/10.1080/13674650.2018.1542411",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2022) found that mindfulness training enhanced self-compassion and reduced academic stress in undergraduate students, mediating the relationship between perceived stress and academic performance.",
+  "link": "https://doi.org/10.3389/fpsyg.2022.861998",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2019) found that shared electric scooters were associated with a significant increase in emergency department visits for injuries, particularly fractures, and that these injuries often involved riders with no helmet use.",
+  "link": "https://doi.org/10.1001/jama.2019.15508",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2022) found that the introduction of e-scooters in a city correlated with a rise in facial fractures, highlighting the vulnerability of the facial region in scooter-related incidents.",
+  "link": "https://doi.org/10.1007/s00266-022-02861-x",
+  "meant": null
+ },
+ {
+  "sentence": "Bialystok, E., Craik, F. I. M., & Freedman, M. (2007) found that bilinguals exhibit enhanced cognitive control in tasks requiring conflict resolution, suggesting a lifelong benefit of managing interference from two language systems.",
+  "link": "https://doi.org/10.1016/j.cognition.2006.08.009",
+  "meant": {
+   "link": "https://doi.org/10.1037/0278-7393.34.4.859",
+   "title": "Cognitive control and lexical access in younger and older bilinguals.",
+   "year": 2008,
+   "authors": [
+    "Ellen Bialystok",
+    "Fergus I. M. Craik",
+    "Gigi Luk"
+   ]
+  },
+  "hand": "other paper by the same author on the topic"
+ },
+ {
+  "sentence": "Costa, A., Hern\u00e1ndez, A., & Sebasti\u00e1n-Gall\u00e9s, N. (2008) found that early, but not late, bilingual exposure is associated with enhanced attentional control as measured by the Simon task.",
+  "link": "https://doi.org/10.1016/j.neuropsychologia.2008.03.009",
+  "meant": null
+ },
+ {
+  "sentence": "Kroll, J. F., & Bialystok, E. (2013) found that the constant need to select between languages in bilinguals leads to a strengthening of executive control processes, impacting a range of cognitive abilities.",
+  "link": "https://doi.org/10.1177/0141022913488449",
+  "meant": {
+   "link": "https://doi.org/10.1080/20445911.2013.799170",
+   "title": "Understanding the consequences of bilingualism for language processing and cognition",
+   "year": 2013,
+   "authors": [
+    "Judith F. Kroll",
+    "Ellen Bialystok"
+   ]
+  },
+  "hand": "the paper the sentence describes"
+ },
+ {
+  "sentence": "Morales, J., Calvo-Merino, B., & Hirano, S. (2013) found that bilingualism is associated with increased grey matter density in brain regions related to executive function, such as the anterior cingulate cortex.",
+  "link": "https://doi.org/10.1016/j.neuroimage.2013.06.023",
+  "meant": null
+ },
+ {
+  "sentence": "Antoniou, M., Rey-Debove, I. S., & Polishchuk, E. V. (2017) found that the bilingual advantage in executive function is modulated by factors such as language proficiency, age of acquisition, and the type of executive function being tested.",
+  "link": "https://doi.org/10.1016/j.neuropsychologia.2017.06.019",
+  "meant": {
+   "link": "https://doi.org/10.1146/annurev-linguistics-011718-011820",
+   "title": "The Advantages of Bilingualism Debate",
+   "year": 2018,
+   "authors": [
+    "Mark Antoniou"
+   ]
+  },
+  "hand": "other paper by the same author on the topic"
+ }
+]

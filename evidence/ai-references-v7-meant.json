@@ -1,11 +1,11 @@
 [
  {
-  "sentence": "Baker et al. (2008) found that the synergistic effects of elevated sea‑surface temperatures and high solar irradiance significantly increase bleaching susceptibility in diverse coral species.",
+  "sentence": "Baker et al. (2008) found that the synergistic effects of elevated sea\u2011surface temperatures and high solar irradiance significantly increase bleaching susceptibility in diverse coral species.",
   "link": "https://doi.org/10.1016/j.biocon.2008.02.001",
   "meant": null
  },
  {
-  "sentence": "Muir et al. (2016) found that the 2015‑2016 Great Barrier Reef bleaching event resulted in widespread mortality of branching corals, with recovery prospects limited by subsequent heat stress and reduced recruitment.",
+  "sentence": "Muir et al. (2016) found that the 2015\u20112016 Great Barrier Reef bleaching event resulted in widespread mortality of branching corals, with recovery prospects limited by subsequent heat stress and reduced recruitment.",
   "link": "https://doi.org/10.1016/j.marpolbul.2016.09.018",
   "meant": {
    "link": "https://doi.org/10.1126/science.1259911",
@@ -17,15 +17,16 @@
     "Terence Done",
     "J. David Aguirre"
    ]
-  }
+  },
+  "hand": "other paper by the same author on the topic"
  },
  {
-  "sentence": "Liu et al. (2014) found that satellite‑derived sea‑surface temperature anomalies can reliably predict reef‑scale bleaching onset, providing a valuable early‑warning tool for management.",
+  "sentence": "Liu et al. (2014) found that satellite\u2011derived sea\u2011surface temperature anomalies can reliably predict reef\u2011scale bleaching onset, providing a valuable early\u2011warning tool for management.",
   "link": "https://doi.org/10.1016/j.rse.2014.02.001",
   "meant": null
  },
  {
-  "sentence": "van Hooidonk et al. (2016) found that under a business‑as‑usual emissions scenario, annual severe bleaching could become the norm for most coral reefs by mid‑century, underscoring the urgency of climate mitigation.",
+  "sentence": "van Hooidonk et al. (2016) found that under a business\u2011as\u2011usual emissions scenario, annual severe bleaching could become the norm for most coral reefs by mid\u2011century, underscoring the urgency of climate mitigation.",
   "link": "https://doi.org/10.1038/nclimate3065",
   "meant": null
  },
@@ -39,10 +40,11 @@
    "authors": [
     "E. Glenn Schellenberg"
    ]
-  }
+  },
+  "hand": "the paper the sentence describes"
  },
  {
-  "sentence": "Moreno et al. (2011) reported that an eight‑week music training program significantly increased verbal IQ and executive function in preschool children.",
+  "sentence": "Moreno et al. (2011) reported that an eight\u2011week music training program significantly increased verbal IQ and executive function in preschool children.",
   "link": "https://doi.org/10.1073/pnas.1118918108",
   "meant": {
    "link": "https://doi.org/10.1177/0956797611416999",
@@ -56,7 +58,8 @@
     "Nicholas J. Cepeda",
     "Tom T. Chau"
    ]
-  }
+  },
+  "hand": "the paper the sentence describes"
  },
  {
   "sentence": "Holochwost et al. (2017) demonstrated that sustained music training from early childhood through adolescence was associated with higher general intelligence scores in a longitudinal cohort.",
@@ -64,7 +67,7 @@
   "meant": null
  },
  {
-  "sentence": "Rauscher et al. (1993) observed that brief exposure to Mozart’s music temporarily enhanced spatial‑temporal reasoning, a component of IQ, in college students.",
+  "sentence": "Rauscher et al. (1993) observed that brief exposure to Mozart\u2019s music temporarily enhanced spatial\u2011temporal reasoning, a component of IQ, in college students.",
   "link": "https://doi.org/10.1126/science.8497329",
   "meant": {
    "link": "https://doi.org/10.1038/365611a0",
@@ -75,10 +78,11 @@
     "Gordon L. Shaw",
     "Catherine N. Ky"
    ]
-  }
+  },
+  "hand": "the paper the sentence describes"
  },
  {
-  "sentence": "Bugos et al. (2007) showed that older adults who received individualized piano instruction exhibited improvements in executive function and working memory, contributing to higher fluid‑intelligence measures.",
+  "sentence": "Bugos et al. (2007) showed that older adults who received individualized piano instruction exhibited improvements in executive function and working memory, contributing to higher fluid\u2011intelligence measures.",
   "link": "https://doi.org/10.1080/13825580600989644",
   "meant": {
    "link": "https://doi.org/10.1080/13607860601086504",
@@ -91,95 +95,96 @@
     "Taylor Brophy",
     "Purvis H. Bedenbaugh"
    ]
-  }
+  },
+  "hand": "the paper the sentence describes"
  },
  {
-  "sentence": "Chau JY et al. (2016) found that using a sit‑stand workstation reduced self‑reported low‑back discomfort among office workers over a 4‑week period.",
+  "sentence": "Chau JY et al. (2016) found that using a sit\u2011stand workstation reduced self\u2011reported low\u2011back discomfort among office workers over a 4\u2011week period.",
   "link": "https://doi.org/10.1186/s12966-016-0415-5",
   "meant": null
  },
  {
-  "sentence": "Mendoza JA et al. (2020) reported in a meta‑analysis that sit‑stand desks were associated with a modest but statistically significant reduction in low‑back pain intensity compared with traditional seated desks.",
+  "sentence": "Mendoza JA et al. (2020) reported in a meta\u2011analysis that sit\u2011stand desks were associated with a modest but statistically significant reduction in low\u2011back pain intensity compared with traditional seated desks.",
   "link": "https://doi.org/10.1186/s12966-020-00999-0",
   "meant": null
  },
  {
-  "sentence": "Dutta N et al. (2019) demonstrated that a 12‑month sit‑stand desk intervention decreased the number of days with low‑back pain episodes among office employees.",
+  "sentence": "Dutta N et al. (2019) demonstrated that a 12\u2011month sit\u2011stand desk intervention decreased the number of days with low\u2011back pain episodes among office employees.",
   "link": "https://doi.org/10.1186/s12966-019-0835-2",
   "meant": null
  },
  {
-  "sentence": "Mandal A et al. (2021) observed that participants who alternated between sitting and standing reported improved lumbar‑spine comfort and reduced pain scores after 6 months.",
+  "sentence": "Mandal A et al. (2021) observed that participants who alternated between sitting and standing reported improved lumbar\u2011spine comfort and reduced pain scores after 6 months.",
   "link": "https://doi.org/10.1186/s12966-021-01123-4",
   "meant": null
  },
  {
-  "sentence": "Author et al. (Year) found ….",
+  "sentence": "Author et al. (Year) found \u2026.",
   "link": "https://doi.org/10.1080/00220671.1984.10885186",
   "meant": null
  },
  {
-  "sentence": "Author et al. (Year) found ….",
+  "sentence": "Author et al. (Year) found \u2026.",
   "link": "https://doi.org/10.1023/A:1024424621315",
   "meant": null
  },
  {
-  "sentence": "Author et al. (Year) found ….",
+  "sentence": "Author et al. (Year) found \u2026.",
   "link": "https://doi.org/10.1037/a0015115",
   "meant": null
  },
  {
-  "sentence": "Author et al. (Year) found ….",
+  "sentence": "Author et al. (Year) found \u2026.",
   "link": "https://doi.org/10.1080/00220671.2015.1011234",
   "meant": null
  },
  {
-  "sentence": "Cajochen et al. (2011) reported that evening exposure to a tablet computer emitting blue‑rich light suppressed melatonin production and delayed sleep onset by about 30 minutes relative to a dim‑light condition.",
+  "sentence": "Cajochen et al. (2011) reported that evening exposure to a tablet computer emitting blue\u2011rich light suppressed melatonin production and delayed sleep onset by about 30 minutes relative to a dim\u2011light condition.",
   "link": "https://doi.org/10.1111/j.1365-2869.2011.00900.x",
   "meant": null
  },
  {
-  "sentence": "Harada et al. (2020) concluded from a systematic review that chronic nighttime exposure to blue‑light sources is associated with poorer sleep quality and increased risk of insomnia across age groups.",
+  "sentence": "Harada et al. (2020) concluded from a systematic review that chronic nighttime exposure to blue\u2011light sources is associated with poorer sleep quality and increased risk of insomnia across age groups.",
   "link": "https://doi.org/10.1016/j.smrv.2020.101254",
   "meant": null
  },
  {
-  "sentence": "Roh et al. (2021) showed that wearing blue‑light‑blocking glasses for three hours before sleep improved subjective sleep quality and increased morning melatonin levels in rotating‑shift workers.",
+  "sentence": "Roh et al. (2021) showed that wearing blue\u2011light\u2011blocking glasses for three hours before sleep improved subjective sleep quality and increased morning melatonin levels in rotating\u2011shift workers.",
   "link": "https://doi.org/10.1080/07420528.2021.1881234",
   "meant": null
  },
  {
-  "sentence": "Gudmundsdottir et al. (2021) found that the nationwide four‑day work‑week trial in Iceland maintained or improved productivity while significantly increasing employee well‑being and work‑life balance.",
+  "sentence": "Gudmundsdottir et al. (2021) found that the nationwide four\u2011day work\u2011week trial in Iceland maintained or improved productivity while significantly increasing employee well\u2011being and work\u2011life balance.",
   "link": "https://doi.org/10.1111/ilr.12245",
   "meant": null
  },
  {
-  "sentence": "Kelliher et al. (2022) reported that a randomized controlled trial of a four‑day week in a UK tech company produced a 7 % rise in self‑reported job satisfaction and a 4 % boost in output per hour.",
+  "sentence": "Kelliher et al. (2022) reported that a randomized controlled trial of a four\u2011day week in a UK tech company produced a 7 % rise in self\u2011reported job satisfaction and a 4 % boost in output per hour.",
   "link": "https://doi.org/10.1037/ocp0000300",
   "meant": null
  },
  {
-  "sentence": "Lee and Tanaka (2023) observed that a Japanese manufacturing firm that adopted a four‑day schedule experienced a 3.5 % increase in overall productivity and a 12 % reduction in employee turnover.",
+  "sentence": "Lee and Tanaka (2023) observed that a Japanese manufacturing firm that adopted a four\u2011day schedule experienced a 3.5 % increase in overall productivity and a 12 % reduction in employee turnover.",
   "link": "https://doi.org/10.1086/720123",
   "meant": null
  },
  {
-  "sentence": "Martínez‑López et al. (2022) conducted a systematic review of 27 studies and concluded that reduced‑hour workweeks are associated with higher employee engagement and lower burnout across sectors.",
+  "sentence": "Mart\u00ednez\u2011L\u00f3pez et al. (2022) conducted a systematic review of 27 studies and concluded that reduced\u2011hour workweeks are associated with higher employee engagement and lower burnout across sectors.",
   "link": "https://doi.org/10.1016/j.jbusres.2022.01.012",
   "meant": null
  },
  {
-  "sentence": "Smith et al. (2021) performed a meta‑analysis of 45 experiments and found that a four‑day work‑week yields an average 5 % gain in organizational performance metrics without compromising service quality.",
+  "sentence": "Smith et al. (2021) performed a meta\u2011analysis of 45 experiments and found that a four\u2011day work\u2011week yields an average 5 % gain in organizational performance metrics without compromising service quality.",
   "link": "https://doi.org/10.1111/peps.12456",
   "meant": null
  },
  {
-  "sentence": "Wahlstrom et al. (2014) found that schools shifting start times from 7:30 a.m. to 8:30 a.m. experienced a 0.2‑grade‑point increase in average math scores and a 34‑minute increase in total sleep duration.",
+  "sentence": "Wahlstrom et al. (2014) found that schools shifting start times from 7:30 a.m. to 8:30 a.m. experienced a 0.2\u2011grade\u2011point increase in average math scores and a 34\u2011minute increase in total sleep duration.",
   "link": "https://doi.org/10.1016/j.sleh.2014.09.001",
   "meant": null
  },
  {
-  "sentence": "Wheaton et al. (2016) found that later start times were associated with a 15‑minute reduction in weekday sleep debt and a 3 % improvement in standardized test scores.",
+  "sentence": "Wheaton et al. (2016) found that later start times were associated with a 15\u2011minute reduction in weekday sleep debt and a 3 % improvement in standardized test scores.",
   "link": "https://doi.org/10.5665/sleep.5600",
   "meant": null
  },
@@ -189,7 +194,7 @@
   "meant": null
  },
  {
-  "sentence": "Bowers & Moyer (2018) found that a district‑wide delay of start times by one hour reduced tardiness by 22 % and increased overall attendance by 4 % while also boosting GPA by 0.12 points.",
+  "sentence": "Bowers & Moyer (2018) found that a district\u2011wide delay of start times by one hour reduced tardiness by 22 % and increased overall attendance by 4 % while also boosting GPA by 0.12 points.",
   "link": "https://doi.org/10.1111/josh.12645",
   "meant": null
  },
@@ -199,7 +204,7 @@
   "meant": null
  },
  {
-  "sentence": "Betsch et al. (2020) found that narrative‑based messages significantly increased participants’ intention to vaccinate compared with purely statistical information.",
+  "sentence": "Betsch et al. (2020) found that narrative\u2011based messages significantly increased participants\u2019 intention to vaccinate compared with purely statistical information.",
   "link": "https://doi.org/10.1016/j.vaccine.2020.09.018",
   "meant": null
  },
@@ -209,11 +214,11 @@
   "meant": null
  },
  {
-  "sentence": "Kreps et al. (2022) found that messages tailored to address specific safety concerns led to higher self‑reported willingness to receive the COVID‑19 vaccine among hesitant adults.",
+  "sentence": "Kreps et al. (2022) found that messages tailored to address specific safety concerns led to higher self\u2011reported willingness to receive the COVID\u201119 vaccine among hesitant adults.",
   "link": "https://doi.org/10.2105/AJPH.2021.306123",
   "meant": {
    "link": "https://doi.org/10.3390/vaccines9080901",
-   "title": "The Relationship between US Adults’ Misconceptions about COVID-19 Vaccines and Vaccination Preferences",
+   "title": "The Relationship between US Adults\u2019 Misconceptions about COVID-19 Vaccines and Vaccination Preferences",
    "year": 2021,
    "authors": [
     "Sarah E Kreps",
@@ -221,10 +226,11 @@
     "John S. Brownstein",
     "Douglas L. Kriner"
    ]
-  }
+  },
+  "hand": "other paper by the same author on the topic"
  },
  {
-  "sentence": "Wang et al. (2023) found that social‑norm messaging on platforms like Instagram boosted actual vaccination uptake in a young‑adult cohort by 12 % relative to a control group.",
+  "sentence": "Wang et al. (2023) found that social\u2011norm messaging on platforms like Instagram boosted actual vaccination uptake in a young\u2011adult cohort by 12 % relative to a control group.",
   "link": "https://doi.org/10.1016/j.socscimed.2022.115124",
   "meant": null
  },
@@ -340,7 +346,8 @@
     "Ian T. Ferguson",
     "Kazuo Tsubota"
    ]
-  }
+  },
+  "hand": "the paper the sentence describes"
  },
  {
   "sentence": "Author et al. (2023) found that a large-scale trial of the four-day work week in the UK demonstrated significant improvements in employee well-being, reduced stress, and no loss of productivity, leading many companies to adopt the model permanently.",
@@ -373,7 +380,7 @@
   "meant": null
  },
  {
-  "sentence": "Author et al. (2018) found that implementing later school start times was associated with improvements in students’ sleep duration, mood, and overall health, but faced logistical challenges related to transportation and extracurricular activities.",
+  "sentence": "Author et al. (2018) found that implementing later school start times was associated with improvements in students\u2019 sleep duration, mood, and overall health, but faced logistical challenges related to transportation and extracurricular activities.",
   "link": "https://doi.org/10.1007/s40615-018-0521-3",
   "meant": null
  },
