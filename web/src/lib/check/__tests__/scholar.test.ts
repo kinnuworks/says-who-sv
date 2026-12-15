@@ -264,3 +264,45 @@ describe("review 15 Dec: lookups", () => {
     expect(await lookupWork({ kind: "pmid", id: "41234567" }, d)).toMatchObject({ status: "error" });
   });
 });
+
+import { findMeantPaper } from "../scholar";
+
+describe("a wrong paper citation names the paper it probably meant", () => {
+  const oa = (title: string, year: number, doi: string, authors: string[]) => ({
+    display_name: title,
+    publication_year: year,
+    doi: `https://doi.org/${doi}`,
+    authorships: authors.map((a) => ({ author: { display_name: a } })),
+  });
+  const deps = (results: unknown[], seen: string[] = []): ScholarDeps => ({
+    getJson: async (url) => {
+      seen.push(url);
+      return { status: 200, body: { results } };
+    },
+  });
+  const sentence = "Schellenberg et al. (2004) found that children who received one year of instrumental music lessons showed greater gains in IQ scores compared to peers.";
+
+  it("finds the real paper by its first author, year and topic", async () => {
+    const seen: string[] = [];
+    const m = await findMeantPaper(readScholarClaim(sentence), sentence, "10.9999/wrong", deps([oa("Mozart in the classroom", 2004, "10.1/x", ["Jane Other", "E. Glenn Schellenberg"]), oa("Music Lessons Enhance IQ", 2004, "10.1111/j.0956-7976.2004.00711.x", ["E. Glenn Schellenberg"])], seen));
+    expect(m?.link).toBe("https://doi.org/10.1111/j.0956-7976.2004.00711.x");
+    expect(m?.title).toBe("Music Lessons Enhance IQ");
+    expect(seen[0]).toContain("raw_author_name.search:Schellenberg");
+    expect(seen[0]).toContain("publication_year:2003-2005");
+  });
+  it("does not offer a paper on another topic, from another year, or the one already cited", async () => {
+    expect(await findMeantPaper(readScholarClaim(sentence), sentence, "10.9999/wrong", deps([oa("Soil nitrogen in alpine meadows", 2004, "10.1/y", ["E. Schellenberg"])]))).toBeNull();
+    expect(await findMeantPaper(readScholarClaim(sentence), sentence, "10.9999/wrong", deps([oa("Music lessons and IQ", 2010, "10.1/z", ["E. Glenn Schellenberg"])]))).toBeNull();
+    expect(await findMeantPaper(readScholarClaim(sentence), sentence, "10.1/z", deps([oa("Music lessons and IQ", 2004, "10.1/z", ["E. Glenn Schellenberg"])]))).toBeNull();
+  });
+  it("needs a real author name and a year to search", async () => {
+    const seen: string[] = [];
+    const s = "Author et al. (Year) found that music lessons raise IQ.";
+    expect(await findMeantPaper(readScholarClaim(s), s, null, deps([], seen))).toBeNull();
+    expect(seen).toHaveLength(0);
+  });
+  it("comes back empty, not broken, when the records fail", async () => {
+    const broken: ScholarDeps = { getJson: async () => { throw new Error("timeout"); } };
+    expect(await findMeantPaper(readScholarClaim(sentence), sentence, null, broken)).toBeNull();
+  });
+});
