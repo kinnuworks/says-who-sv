@@ -301,30 +301,31 @@ export default function Home() {
         <section className="sw-proof" aria-label="Measured results">
           <ul className="sw-stats">
             <li>
+              <span className="sw-stats__value">79 of 160</span>
+              <span className="sw-stats__label">
+                DOIs that two AI models gave for essay sources don&apos;t
+                exist. Says Who flagged all 79.
+              </span>
+            </li>
+            <li>
+              <span className="sw-stats__value">42 of 44</span>
+              <span className="sw-stats__label">
+                fresh AI search citations where it agreed with the known right
+                answer, in a test planned before the run
+              </span>
+            </li>
+            <li>
               <span className="sw-stats__value">794 of 829</span>
               <span className="sw-stats__label">
                 AI search answers where it agreed with the Tow Center&apos;s
                 human graders on whether the cited link was right
               </span>
             </li>
-            <li>
-              <span className="sw-stats__value">3 of 42</span>
-              <span className="sw-stats__label">
-                citations it checked in six Google AI Overviews credit an
-                outlet the link isn&apos;t from
-              </span>
-            </li>
-            <li>
-              <span className="sw-stats__value">4 of 21</span>
-              <span className="sw-stats__label">
-                citations in six DuckDuckGo AI answers link a copy, not the
-                original
-              </span>
-            </li>
           </ul>
           <p className="sw-stats__note">
-            Back-tests on public data, not real users. Details under How well it
-            works.
+            79 of 160: two AI models we called on 15 Dec 2026. The others:
+            back-tests on public data. All are tests, not real users. Details
+            under How well it works.
           </p>
         </section>
         <About />
