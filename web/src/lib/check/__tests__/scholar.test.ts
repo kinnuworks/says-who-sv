@@ -246,6 +246,13 @@ describe("review 15 Dec: verdicts", () => {
   it("matches plurals in the topic check", () => {
     expect(checkScholar(readScholarClaim("Bats carry many viruses."), rec({ title: "Bat virus diversity", abstract: null, year: 2019 })).verdict).not.toBe("wrong");
   });
+  it("a topic match needs a shared word in the paper's title, not only in its abstract", () => {
+    const r = checkScholar(
+      readScholarClaim("Author et al. (2013) found that evening exposure to blue light from light-emitting diode (LED) screens suppresses melatonin."),
+      rec({ title: "Upregulated expression of FGF13/FHF2 mediates resistance to platinum drugs in cervical cancer cells", abstract: "Loss of FHF2 led to suppressed growth of tumour cells treated with cisplatin.", year: 2013 }),
+    );
+    expect(r.verdict).not.toBe("holds");
+  });
   it("with no abstract and a short title, a topic mismatch can't be told", () => {
     expect(checkScholar(readScholarClaim("(2019) found that e-scooter riders break wrists."), rec({ title: "Editorial", abstract: null })).verdict).toBe("couldn't verify");
   });
