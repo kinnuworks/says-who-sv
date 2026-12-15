@@ -30,6 +30,13 @@ const CHANGES = [
     changed: "when a sentence names no author or title, the paper's title and abstract must now share the sentence's topic words. A card that passes this way says it matched on topic only.",
     result: "on 8 new topics, 40 of 80 DOIs didn't exist and all 64 flags were right. Passes that were the right paper rose from 1 of 10 to 4 of 7. Topic words alone stay weak; the AI model's reading of the abstract is the real check.",
   },
+  {
+    date: "15 Dec",
+    test: "the same AI answers' wrong paper citations: does the card help you find the right paper?",
+    showed: "a red card said what was wrong, but a student still had to go hunting for the paper the sentence meant.",
+    changed: "a wrong paper card now names a paper by the same first author and year, on the sentence's topic, found in OpenAlex. It says to check it before citing.",
+    result: "on round 3's answers, 5 of 7 suggestions were the paper the sentence describes. On round 2's answers, never used to build it, 13 of 15.",
+  },
 ];
 
 export function About() {
