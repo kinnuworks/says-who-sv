@@ -67,6 +67,16 @@ test("a live check can be shared as a receipt, and a forged one is refused", asy
   expect(forged.status()).toBe(403);
 });
 
+test("the receipt linked from the submission text shows its result in the page itself, with no loading step", async ({ request }) => {
+  const r = await request.get("/r/cVtCFebhRkKI");
+  expect(r.status()).toBe(200);
+  const html = await r.text();
+  expect(html).toContain("13 citations:");
+  expect(html).not.toContain("Loading the receipt");
+  const missing = await request.get("/r/AAAAAAAAAAAA");
+  expect(await missing.text()).toContain("No such receipt");
+});
+
 test("the first screen's measured results lead with the real AI references and the planned forward test", async ({ page }) => {
   await page.goto("/");
   const stats = page.getByRole("region", { name: "Measured results" });
