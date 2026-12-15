@@ -381,18 +381,17 @@ export function checkScholar(claim: ScholarClaim, lookup: Lookup): ScholarCheck 
 export type MeantPaper = { link: string; title: string; year: number | null; authors: string[] };
 
 /** For a wrong citation that names a real first author and a year: the paper it most likely meant,
- *  from OpenAlex, kept only when the first author, the year (within one) and at least two topic
- *  words of the title all agree with the sentence. Never the paper already cited. */
+ *  from OpenAlex, kept only when the first author, the year (within one) and most of the title's
+ *  topic words agree with the sentence. Never the paper already cited. */
 export async function findMeantPaper(claim: ScholarClaim, sentence: string, citedDoi: string | null, deps: ScholarDeps = liveScholarDeps()): Promise<MeantPaper | null> {
   const first = claim.authors[0];
   if (!first || !claim.year || PLACEHOLDER.has(first) || !/^\p{L}[\p{L}' -]*$/u.test(first)) return null;
   const said = topicStems(sentence);
-  // The search words: the sentence's own content words, citation removed.
-  const body = sentence.replace(/^[^)]*\)\s*/, "").replace(/\[\d+\]/g, " ");
-  const words = [...new Set(body.toLowerCase().match(/\p{L}{4,}/gu) ?? [])].filter((w) => !NOT_TOPIC.has(w)).slice(0, 8);
-  if (words.length < 2) return null;
+  if (said.size < 2) return null;
+  // OpenAlex's search wants every word, so ask only by first author and year (most cited first)
+  // and judge the titles here.
   const family = first.replace(/[,|()]/g, "");
-  const url = `https://api.openalex.org/works?search=${encodeURIComponent(words.join(" "))}&filter=${encodeURIComponent(`publication_year:${claim.year - 1}-${claim.year + 1},raw_author_name.search:${family}`).replace(/%3A/g, ":").replace(/%2C/g, ",")}&per_page=8&select=display_name,publication_year,doi,authorships`;
+  const url = `https://api.openalex.org/works?filter=${encodeURIComponent(`publication_year:${claim.year - 1}-${claim.year + 1},raw_author_name.search:${family}`).replace(/%3A/g, ":").replace(/%2C/g, ",")}&sort=cited_by_count:desc&per_page=50&select=display_name,publication_year,doi,authorships`;
   try {
     const r = await deps.getJson(url);
     if (r.status !== 200) return null;
@@ -402,8 +401,10 @@ export async function findMeantPaper(claim: ScholarClaim, sentence: string, cite
       if (!doi || !w.title || (citedDoi && doi === citedDoi.toLowerCase())) continue;
       if (!w.year || Math.abs(w.year - claim.year) > 1) continue;
       if (!w.authors[0] || !sameAuthor(first, w.authors[0], w.authorsFull?.[0])) continue;
-      const shared = [...topicStems(w.title)].filter((t) => said.has(t)).length;
-      if (shared < 2) continue;
+      // Most of the title's topic must be in the sentence: two shared words from a long title is chance.
+      const titleStems = topicStems(w.title);
+      const shared = [...titleStems].filter((t) => said.has(t)).length;
+      if (shared < 2 || (shared < 4 && shared / titleStems.size < 0.4)) continue;
       return { link: `https://doi.org/${doi}`, title: w.title, year: w.year, authors: w.authorsFull ?? w.authors };
     }
   } catch {

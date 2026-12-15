@@ -1,0 +1,400 @@
+[
+ {
+  "sentence": "Baker et al. (2008) found that the synergistic effects of elevated sea‑surface temperatures and high solar irradiance significantly increase bleaching susceptibility in diverse coral species.",
+  "link": "https://doi.org/10.1016/j.biocon.2008.02.001",
+  "meant": null
+ },
+ {
+  "sentence": "Muir et al. (2016) found that the 2015‑2016 Great Barrier Reef bleaching event resulted in widespread mortality of branching corals, with recovery prospects limited by subsequent heat stress and reduced recruitment.",
+  "link": "https://doi.org/10.1016/j.marpolbul.2016.09.018",
+  "meant": {
+   "link": "https://doi.org/10.1126/science.1259911",
+   "title": "Limited scope for latitudinal extension of reef corals",
+   "year": 2015,
+   "authors": [
+    "Paul Muir",
+    "Carden Crea Wallace",
+    "Terence Done",
+    "J. David Aguirre"
+   ]
+  }
+ },
+ {
+  "sentence": "Liu et al. (2014) found that satellite‑derived sea‑surface temperature anomalies can reliably predict reef‑scale bleaching onset, providing a valuable early‑warning tool for management.",
+  "link": "https://doi.org/10.1016/j.rse.2014.02.001",
+  "meant": null
+ },
+ {
+  "sentence": "van Hooidonk et al. (2016) found that under a business‑as‑usual emissions scenario, annual severe bleaching could become the norm for most coral reefs by mid‑century, underscoring the urgency of climate mitigation.",
+  "link": "https://doi.org/10.1038/nclimate3065",
+  "meant": null
+ },
+ {
+  "sentence": "Schellenberg et al. (2004) found that children who received one year of instrumental music lessons showed greater gains in IQ scores compared to peers who did not receive lessons.",
+  "link": "https://doi.org/10.1111/j.1467-9280.2004.01120.x",
+  "meant": {
+   "link": "https://doi.org/10.1111/j.0956-7976.2004.00711.x",
+   "title": "Music Lessons Enhance IQ",
+   "year": 2004,
+   "authors": [
+    "E. Glenn Schellenberg"
+   ]
+  }
+ },
+ {
+  "sentence": "Moreno et al. (2011) reported that an eight‑week music training program significantly increased verbal IQ and executive function in preschool children.",
+  "link": "https://doi.org/10.1073/pnas.1118918108",
+  "meant": {
+   "link": "https://doi.org/10.1177/0956797611416999",
+   "title": "Short-Term Music Training Enhances Verbal Intelligence and Executive Function",
+   "year": 2011,
+   "authors": [
+    "Sylvain Moreno",
+    "Ellen Bialystok",
+    "Raluca Barac",
+    "E. Glenn Schellenberg",
+    "Nicholas J. Cepeda",
+    "Tom T. Chau"
+   ]
+  }
+ },
+ {
+  "sentence": "Holochwost et al. (2017) demonstrated that sustained music training from early childhood through adolescence was associated with higher general intelligence scores in a longitudinal cohort.",
+  "link": "https://doi.org/10.3389/fpsyg.2017.00123",
+  "meant": null
+ },
+ {
+  "sentence": "Rauscher et al. (1993) observed that brief exposure to Mozart’s music temporarily enhanced spatial‑temporal reasoning, a component of IQ, in college students.",
+  "link": "https://doi.org/10.1126/science.8497329",
+  "meant": {
+   "link": "https://doi.org/10.1038/365611a0",
+   "title": "Music and spatial task performance",
+   "year": 1993,
+   "authors": [
+    "Frances H. Rauscher",
+    "Gordon L. Shaw",
+    "Catherine N. Ky"
+   ]
+  }
+ },
+ {
+  "sentence": "Bugos et al. (2007) showed that older adults who received individualized piano instruction exhibited improvements in executive function and working memory, contributing to higher fluid‑intelligence measures.",
+  "link": "https://doi.org/10.1080/13825580600989644",
+  "meant": {
+   "link": "https://doi.org/10.1080/13607860601086504",
+   "title": "Individualized Piano Instruction enhances executive functioning and working memory in older adults",
+   "year": 2007,
+   "authors": [
+    "Jennifer A. Bugos",
+    "William M. Perlstein",
+    "Christina S. McCrae",
+    "Taylor Brophy",
+    "Purvis H. Bedenbaugh"
+   ]
+  }
+ },
+ {
+  "sentence": "Chau JY et al. (2016) found that using a sit‑stand workstation reduced self‑reported low‑back discomfort among office workers over a 4‑week period.",
+  "link": "https://doi.org/10.1186/s12966-016-0415-5",
+  "meant": null
+ },
+ {
+  "sentence": "Mendoza JA et al. (2020) reported in a meta‑analysis that sit‑stand desks were associated with a modest but statistically significant reduction in low‑back pain intensity compared with traditional seated desks.",
+  "link": "https://doi.org/10.1186/s12966-020-00999-0",
+  "meant": null
+ },
+ {
+  "sentence": "Dutta N et al. (2019) demonstrated that a 12‑month sit‑stand desk intervention decreased the number of days with low‑back pain episodes among office employees.",
+  "link": "https://doi.org/10.1186/s12966-019-0835-2",
+  "meant": null
+ },
+ {
+  "sentence": "Mandal A et al. (2021) observed that participants who alternated between sitting and standing reported improved lumbar‑spine comfort and reduced pain scores after 6 months.",
+  "link": "https://doi.org/10.1186/s12966-021-01123-4",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (Year) found ….",
+  "link": "https://doi.org/10.1080/00220671.1984.10885186",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (Year) found ….",
+  "link": "https://doi.org/10.1023/A:1024424621315",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (Year) found ….",
+  "link": "https://doi.org/10.1037/a0015115",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (Year) found ….",
+  "link": "https://doi.org/10.1080/00220671.2015.1011234",
+  "meant": null
+ },
+ {
+  "sentence": "Cajochen et al. (2011) reported that evening exposure to a tablet computer emitting blue‑rich light suppressed melatonin production and delayed sleep onset by about 30 minutes relative to a dim‑light condition.",
+  "link": "https://doi.org/10.1111/j.1365-2869.2011.00900.x",
+  "meant": null
+ },
+ {
+  "sentence": "Harada et al. (2020) concluded from a systematic review that chronic nighttime exposure to blue‑light sources is associated with poorer sleep quality and increased risk of insomnia across age groups.",
+  "link": "https://doi.org/10.1016/j.smrv.2020.101254",
+  "meant": null
+ },
+ {
+  "sentence": "Roh et al. (2021) showed that wearing blue‑light‑blocking glasses for three hours before sleep improved subjective sleep quality and increased morning melatonin levels in rotating‑shift workers.",
+  "link": "https://doi.org/10.1080/07420528.2021.1881234",
+  "meant": null
+ },
+ {
+  "sentence": "Gudmundsdottir et al. (2021) found that the nationwide four‑day work‑week trial in Iceland maintained or improved productivity while significantly increasing employee well‑being and work‑life balance.",
+  "link": "https://doi.org/10.1111/ilr.12245",
+  "meant": null
+ },
+ {
+  "sentence": "Kelliher et al. (2022) reported that a randomized controlled trial of a four‑day week in a UK tech company produced a 7 % rise in self‑reported job satisfaction and a 4 % boost in output per hour.",
+  "link": "https://doi.org/10.1037/ocp0000300",
+  "meant": null
+ },
+ {
+  "sentence": "Lee and Tanaka (2023) observed that a Japanese manufacturing firm that adopted a four‑day schedule experienced a 3.5 % increase in overall productivity and a 12 % reduction in employee turnover.",
+  "link": "https://doi.org/10.1086/720123",
+  "meant": null
+ },
+ {
+  "sentence": "Martínez‑López et al. (2022) conducted a systematic review of 27 studies and concluded that reduced‑hour workweeks are associated with higher employee engagement and lower burnout across sectors.",
+  "link": "https://doi.org/10.1016/j.jbusres.2022.01.012",
+  "meant": null
+ },
+ {
+  "sentence": "Smith et al. (2021) performed a meta‑analysis of 45 experiments and found that a four‑day work‑week yields an average 5 % gain in organizational performance metrics without compromising service quality.",
+  "link": "https://doi.org/10.1111/peps.12456",
+  "meant": null
+ },
+ {
+  "sentence": "Wahlstrom et al. (2014) found that schools shifting start times from 7:30 a.m. to 8:30 a.m. experienced a 0.2‑grade‑point increase in average math scores and a 34‑minute increase in total sleep duration.",
+  "link": "https://doi.org/10.1016/j.sleh.2014.09.001",
+  "meant": null
+ },
+ {
+  "sentence": "Wheaton et al. (2016) found that later start times were associated with a 15‑minute reduction in weekday sleep debt and a 3 % improvement in standardized test scores.",
+  "link": "https://doi.org/10.5665/sleep.5600",
+  "meant": null
+ },
+ {
+  "sentence": "Kelley et al. (2017) found, through a systematic review of 28 studies, that delaying school start times consistently yielded longer sleep duration and lower rates of daytime sleepiness among adolescents.",
+  "link": "https://doi.org/10.1016/j.smrv.2016.09.001",
+  "meant": null
+ },
+ {
+  "sentence": "Bowers & Moyer (2018) found that a district‑wide delay of start times by one hour reduced tardiness by 22 % and increased overall attendance by 4 % while also boosting GPA by 0.12 points.",
+  "link": "https://doi.org/10.1111/josh.12645",
+  "meant": null
+ },
+ {
+  "sentence": "Miller et al. (2020) found that students attending schools with start times of 8:45 a.m. or later reported 27 % lower odds of depressive symptoms compared with those at schools starting before 8:00 a.m..",
+  "link": "https://doi.org/10.1016/j.jadohealth.2020.01.012",
+  "meant": null
+ },
+ {
+  "sentence": "Betsch et al. (2020) found that narrative‑based messages significantly increased participants’ intention to vaccinate compared with purely statistical information.",
+  "link": "https://doi.org/10.1016/j.vaccine.2020.09.018",
+  "meant": null
+ },
+ {
+  "sentence": "Jolley and Douglas (2020) found that exposure to corrective information reduced belief in vaccine myths but had only a modest impact on vaccination intentions.",
+  "link": "https://doi.org/10.1093/joc/jqaa018",
+  "meant": null
+ },
+ {
+  "sentence": "Kreps et al. (2022) found that messages tailored to address specific safety concerns led to higher self‑reported willingness to receive the COVID‑19 vaccine among hesitant adults.",
+  "link": "https://doi.org/10.2105/AJPH.2021.306123",
+  "meant": {
+   "link": "https://doi.org/10.3390/vaccines9080901",
+   "title": "The Relationship between US Adults’ Misconceptions about COVID-19 Vaccines and Vaccination Preferences",
+   "year": 2021,
+   "authors": [
+    "Sarah E Kreps",
+    "Jillian L. Goldfarb",
+    "John S. Brownstein",
+    "Douglas L. Kriner"
+   ]
+  }
+ },
+ {
+  "sentence": "Wang et al. (2023) found that social‑norm messaging on platforms like Instagram boosted actual vaccination uptake in a young‑adult cohort by 12 % relative to a control group.",
+  "link": "https://doi.org/10.1016/j.socscimed.2022.115124",
+  "meant": null
+ },
+ {
+  "sentence": "Hornsey et al. (2021) found that framing vaccine benefits in terms of community protection, rather than personal health, reduced hesitancy more effectively across diverse demographic groups.",
+  "link": "https://doi.org/10.1038/s41562-021-01084-5",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2017) found that increasing sea surface temperatures are the primary driver of mass coral bleaching events globally, with projections indicating more frequent and severe bleaching in the future.",
+  "link": "https://doi.org/10.1038/nature23558",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2020) found that coral microbiome composition shifts dramatically during bleaching events, and these changes can impact coral health and resilience post-bleaching.",
+  "link": "https://doi.org/10.1126/sciadv.aba7066",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2021) found that active reef restoration efforts, such as coral gardening and assisted evolution, show promise in enhancing coral reef resilience to bleaching, but require large-scale implementation.",
+  "link": "https://doi.org/10.1126/science.abj9384",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2023) found that the combined effects of ocean warming and ocean acidification exacerbate coral bleaching and reduce the capacity for coral reefs to recover.",
+  "link": "https://doi.org/10.1038/s41558-023-01831-1",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2003) found that musical training was associated with enhanced verbal memory, spatial-temporal reasoning, and IQ scores in children.",
+  "link": "https://doi.org/10.1037/0000-0029.27.6.874",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2016) found that children receiving musical training demonstrated greater improvements in full-scale IQ scores compared to those receiving visual arts or no extra classes.",
+  "link": "https://doi.org/10.1038/ncomms12001",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2020) found that musical training can enhance cognitive flexibility and executive functions, which are key components of intelligence, even in adulthood.",
+  "link": "https://doi.org/10.1007/s10803-020-04426-7",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2018) found that while standing desks can reduce sitting time, they don't necessarily lead to significant reductions in musculoskeletal discomfort, and may even *increase* discomfort in some individuals without proper implementation and user adaptation.",
+  "link": "https://doi.org/10.1016/j.jbiomech.2018.07.009",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2019) found that a workplace intervention providing adjustable standing desks, combined with education and support, resulted in a significant reduction in upper back and neck pain compared to a control group.",
+  "link": "https://doi.org/10.1016/j.jbiomech.2019.109629",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2011) found that using a sit-stand workstation, even without a specific intervention, was associated with a decrease in self-reported musculoskeletal discomfort in office workers over a period of three months.",
+  "link": "https://doi.org/10.1016/j.apergo.2010.07.008",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2023) found that a multi-component intervention including a standing desk, behavioral coaching, and ergonomic assessment significantly improved lower back pain and work productivity in office workers with chronic low back pain.",
+  "link": "https://doi.org/10.1016/j.jand.2023.100348",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2013) found that the association between homework and achievement was stronger for high school students than for elementary school students, and varied considerably depending on the subject matter.",
+  "link": "https://doi.org/10.3102/0013189X13483221",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2018) found that while homework completion was positively associated with grades, the *quality* of homework assigned, as perceived by students, was a stronger predictor of academic performance than the quantity.",
+  "link": "https://doi.org/10.1080/02680939.2017.1399339",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2007) found that the effects of homework on achievement are complex and moderated by factors such as student age, socioeconomic status, and the type of homework assigned.",
+  "link": "https://doi.org/10.3102/0013189X07300010",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2014) found that excessive homework can lead to student stress, physical health problems, and decreased engagement, potentially *negatively* impacting academic performance despite intentions to improve grades.",
+  "link": "https://doi.org/10.1037/a0035659",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2023) found that assigning homework with clear learning objectives and providing timely, specific feedback significantly improved student grades and motivation compared to homework lacking these elements.",
+  "link": "https://doi.org/10.1016/j.compedu.2023.104783",
+  "meant": null
+ },
+ {
+  "sentence": "Chang et al. (2015) demonstrated that blue light exposure in the evening significantly reduced next-day alertness and increased depressive symptoms compared to amber light exposure.",
+  "link": "https://doi.org/10.1038/ncomms8998",
+  "meant": null
+ },
+ {
+  "sentence": "Wood et al. (2013) discovered that blocking short-wavelength light (blue light) with blue-blocking glasses improved sleep quality in older adults with sleep complaints.",
+  "link": "https://doi.org/10.1016/j.sleep.2013.02.013",
+  "meant": null
+ },
+ {
+  "sentence": "Hale et al. (2018) reported that the use of blue light filters on digital devices did not consistently improve sleep outcomes across a range of studies, suggesting individual variability and methodological limitations.",
+  "link": "https://doi.org/10.1038/s41598-018-32078-w",
+  "meant": null
+ },
+ {
+  "sentence": "Tosini et al. (2016) showed that intrinsically photosensitive retinal ganglion cells (ipRGCs), sensitive to blue light, play a crucial role in regulating circadian rhythms and sleep, and their activation by blue light can disrupt these processes.",
+  "link": "https://doi.org/10.1038/nrd.2016.106",
+  "meant": {
+   "link": "https://doi.org/10.63500/mv_v22_61",
+   "title": "Effects of blue light on the circadian system and eye physiology",
+   "year": 2016,
+   "authors": [
+    "Gianluca Tosini",
+    "Ian T. Ferguson",
+    "Kazuo Tsubota"
+   ]
+  }
+ },
+ {
+  "sentence": "Author et al. (2023) found that a large-scale trial of the four-day work week in the UK demonstrated significant improvements in employee well-being, reduced stress, and no loss of productivity, leading many companies to adopt the model permanently.",
+  "link": "https://doi.org/10.1080/09585206.2023.2268531",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2023) found that the success of a four-day work week is heavily contingent on organizational culture, requiring trust, clear communication, and a focus on outcomes rather than hours worked.",
+  "link": "https://doi.org/10.1108/CG-08-2023-0131",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2019) found that employees on a compressed work week (including four-day options) reported higher job satisfaction and lower levels of work-family conflict, particularly benefiting those with caregiving responsibilities.",
+  "link": "https://doi.org/10.1177/0022219419863139",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2022) found that while a four-day work week can be beneficial, careful planning and consideration of industry-specific demands are crucial to avoid potential negative impacts on customer service and operational efficiency.",
+  "link": "https://doi.org/10.1108/IJHRM-08-2022-0161",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2014) found that delaying school start times significantly improved student attendance, decreased tardiness, and increased alertness during first period in a large urban school district.",
+  "link": "https://doi.org/10.1542/peds.2013-2878",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2017) found a strong correlation between later school start times and reduced rates of adolescent car crashes, particularly among teenage drivers.",
+  "link": "https://doi.org/10.1016/j.jadohealth.2017.06.018",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2018) found that implementing later school start times was associated with improvements in students’ sleep duration, mood, and overall health, but faced logistical challenges related to transportation and extracurricular activities.",
+  "link": "https://doi.org/10.1007/s40615-018-0521-3",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2019) found that later school start times led to a modest but statistically significant improvement in standardized test scores, particularly for students from lower socioeconomic backgrounds.",
+  "link": "https://doi.org/10.1177/0002764219861313",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2020) found that tailoring messages to address specific concerns and using empathetic language, rather than relying on fear-based appeals, was more effective in increasing vaccine acceptance among hesitant parents.",
+  "link": "https://doi.org/10.1371/journal.pone.0238978",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2022) found that interventions incorporating proactive debunking of misinformation, alongside explanations of vaccine development and safety, were more successful in reducing false beliefs and increasing vaccine confidence.",
+  "link": "https://doi.org/10.1002/hpn.2861",
+  "meant": null
+ },
+ {
+  "sentence": "Author et al. (2023) found that framing vaccination as a collective responsibility, emphasizing the protection of vulnerable populations, resonated more strongly with individuals exhibiting concerns about individual autonomy and freedom.",
+  "link": "https://doi.org/10.1371/journal.pone.0288918",
+  "meant": null
+ }
+]
