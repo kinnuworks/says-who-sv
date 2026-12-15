@@ -72,7 +72,12 @@ const AUTHOR_YEAR = new RegExp(
 );
 const STUDY_BY = new RegExp(`\\b((?:19|20)\\d{2})\\s+(?:study|paper|review|meta-analysis|trial|survey|article|report)\\s+(?:by|from|led by)\\s+(${NAME})(\\s+et\\s+al\\.?)?(?:\\s+(?:and|&)\\s+(${NAME}))?`, "u");
 const AUTHOR_LIST = new RegExp(`(${NAME}(?:,\\s+${NAME})+),?\\s+(?:and|&)\\s+(${NAME}),?\\s*\\(?((?:19|20)\\d{2})\\)?`, "u");
-const STOP = new Set(["The", "A", "An", "In", "On", "This", "That", "These", "Researchers", "Research", "Study", "Studies", "According", "Published", "Since", "By", "From", "As", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Spring", "Summer", "Fall", "Autumn", "Winter"]);
+// APA style: "Walker, M. P., et al. (2004)", "Diekelmann, S., & Born, J. (2010)", "Gaultney, J. F. (2011)".
+const INITIALS = "(?:\\p{Lu}\\.(?:\\s?-?\\p{Lu}\\.)*)";
+const APA = new RegExp(`(${NAME}),\\s+${INITIALS}(?:,?\\s+(?:&|and)\\s+(${NAME}),\\s+${INITIALS})?(,?\\s+et\\s+al\\.)?\\s*\\(((?:19|20)\\d{2})\\)`, "u");
+// Words a template or a model puts where a name should be.
+const PLACEHOLDER = new Set(["Author", "Authors", "Researcher", "Researchers", "Anonymous", "Unknown", "Name", "Surname", "Lastname"]);
+const STOP = new Set([...PLACEHOLDER, "The", "A", "An", "In", "On", "This", "That", "These", "Researchers", "Research", "Study", "Studies", "According", "Published", "Since", "By", "From", "As", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Spring", "Summer", "Fall", "Autumn", "Winter"]);
 
 /** What the sentence itself says about the paper: authors, year, title, journal. Patterns only. */
 export function readScholarClaim(sentence: string, modelTitle: string | null = null): ScholarClaim {
@@ -82,7 +87,12 @@ export function readScholarClaim(sentence: string, modelTitle: string | null = n
   let year: number | null = null;
   const by = s.match(STUDY_BY);
   const list = s.match(AUTHOR_LIST);
-  if (list && !STOP.has(list[1].split(",")[0].trim())) {
+  const apa = s.match(APA);
+  if (apa && !STOP.has(apa[1])) {
+    authors = [apa[1], apa[2]].filter(Boolean);
+    etAl = !!apa[3];
+    year = Number(apa[4]);
+  } else if (list && !STOP.has(list[1].split(",")[0].trim())) {
     authors = [...list[1].split(",").map((a) => a.trim()), list[2].trim()];
     year = Number(list[3]);
   } else if (by) {
@@ -92,6 +102,10 @@ export function readScholarClaim(sentence: string, modelTitle: string | null = n
   } else {
     for (const m of s.matchAll(new RegExp(AUTHOR_YEAR, "gu"))) {
       const first = m[1].trim();
+      if (PLACEHOLDER.has(first)) {
+        year = Number(m[4]); // "Author et al. (2023)": no name, but the year is given
+        break;
+      }
       if (STOP.has(first)) continue;
       // "Smith (2021)" or "Smith et al., 2021" or "(Smith, 2021)": a name directly before a year.
       authors = [first, m[2]].filter(Boolean).map((a) => a.trim());

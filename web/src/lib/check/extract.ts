@@ -16,21 +16,29 @@ const URL_RE = /https?:\/\/[^\s<>()\[\]"'`]+[^\s<>()\[\]"'`.,;:!?]/g;
 export function findCitations(answer: string): { sentence: string; link: string }[] {
   const text = answer.replace(/\r/g, "");
   // Footnote list: lines like "[1] https://..." or "1. Title - https://...".
+  // A numbered line with a link is a footnote only when the text elsewhere points to its number
+  // ("... [1]."); otherwise it is a claim that carries its own link ("1. Walker et al. (2004) found ... https://...").
   const notes = new Map<string, string>();
-  for (const line of text.split("\n")) {
-    if (line.length > 2000 || !line.includes("http")) continue;
+  const lines = text.split("\n");
+  const noteLines = new Set<number>();
+  lines.forEach((line, i) => {
+    if (line.length > 2000 || !line.includes("http")) return;
     const m = line.match(/^\s*\[?(\d{1,3})[\].:)]\s+(?:\S.*?)?(https?:\/\/\S+)/);
-    if (m) notes.set(m[1], m[2].replace(/[).,;]+$/, ""));
-  }
-  const body = text
-    .split("\n")
-    .filter((l) => !(l.length <= 2000 && l.includes("http") && /^\s*\[?\d{1,3}[\].:)]\s+(?:\S.*)?https?:\/\//.test(l)))
+    if (!m) return;
+    const marker = `[${m[1]}]`;
+    if (!lines.some((other, j) => j !== i && other.includes(marker))) return;
+    notes.set(m[1], m[2].replace(/[).,;]+$/, ""));
+    noteLines.add(i);
+  });
+  const body = lines
+    .filter((_, i) => !noteLines.has(i))
+    .map((l) => l.replace(/^\s*\d{1,3}[.)]\s+/, ""))
     .join("\n");
   const sentences = body
     .replace(/\n\s*((?:\[\d{1,3}\]\s*)+)(?=\n|$)/g, " $1") // a marker alone on its line belongs to the line before
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 $2") // markdown links
     // "Harris et al. (2014)" and "Fig. 2" are one sentence: no split after common abbreviations.
-    .split(/(?<!\bet al\.)(?<!\b(?:e\.g|i\.e|cf|vs|Fig|No|Dr|Mr|Mrs|Ms|Prof|St)\.)(?<=[.!?…])\s+(?=[A-Z“"‘'(])|\n+/)
+    .split(/(?<!\bet al\.)(?<!\b(?:e\.g|i\.e|cf|vs|Fig|No|Dr|Mr|Mrs|Ms|Prof|St)\.)(?<!\b\p{Lu}\.)(?<=[.!?…])\s+(?=[A-Z“"‘'(])|\n+/u)
     .map((s) => s.trim())
     .filter(Boolean);
   const out: { sentence: string; link: string }[] = [];
