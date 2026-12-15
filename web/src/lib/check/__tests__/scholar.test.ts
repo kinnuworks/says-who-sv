@@ -182,3 +182,74 @@ describe("lookupWork", () => {
     expect(await lookupWork({ kind: "arxiv", id: "2304.09848" }, d)).toMatchObject({ status: "found" });
   });
 });
+
+// From the spec review of 15 Dec: correctly cited real papers must not be called wrong.
+describe("review 15 Dec: links", () => {
+  it("strips bioRxiv and medRxiv version suffixes", () => {
+    for (const p of ["v1", "v1.full", "v2.full.pdf"])
+      expect(workIdFromLink(`https://www.biorxiv.org/content/10.1101/2020.03.22.002386${p}`)).toEqual({ kind: "doi", doi: "10.1101/2020.03.22.002386" });
+  });
+  it("drops trailing markdown and non-ASCII punctuation", () => {
+    for (const tail of ["**", "”", "。", "_", "’"]) expect(workIdFromLink(`https://doi.org/10.1038/nature02846${tail}`)).toEqual({ kind: "doi", doi: "10.1038/nature02846" });
+  });
+  it("does not throw on a malformed percent sign", () => {
+    expect(() => workIdFromLink("https://example.com/discount-50%-off")).not.toThrow();
+  });
+});
+
+describe("review 15 Dec: reading the claim", () => {
+  it("takes the first author of a full author list", () => {
+    expect(readScholarClaim("Vaswani, A., Shazeer, N., Parmar, N., et al. (2017) introduced the Transformer.").authors[0]).toBe("Vaswani");
+    expect(readScholarClaim("Zhang, Y., Li, X., & Wang, Z. (2020) found it.").authors[0]).toBe("Zhang");
+    expect(readScholarClaim("Walker MP, Stickgold R (2004) reviewed it.").authors[0]).toBe("Walker");
+  });
+  it("reads possessives as the surname", () => {
+    expect(readScholarClaim("In Walker's (2004) study, sleep helped.")).toMatchObject({ authors: ["Walker"], year: 2004 });
+    expect(readScholarClaim("Diekelmann and Born’s 2010 review found it.").authors).toEqual(["Diekelmann", "Born"]);
+  });
+  it("does not take ordinary capitalised words or venues for authors", () => {
+    expect(readScholarClaim("Between 2010 and 2019, rates rose.").authors).toEqual([]);
+    expect(readScholarClaim("Smith et al. (Nature, 2019) found it.")).toMatchObject({ authors: ["Smith"], year: 2019 });
+    expect(readScholarClaim('Vaswani et al., "Attention Is All You Need," NeurIPS 2017, introduced it.')).toMatchObject({ authors: ["Vaswani"], year: 2017, title: "Attention Is All You Need" });
+  });
+  it("keeps capitalised name particles", () => {
+    expect(readScholarClaim("Van der Berg et al. (2019) found it.").authors[0]).toMatch(/^van der Berg$/i);
+    expect(readScholarClaim("De Vries et al. (2019) found it.").authors[0]).toMatch(/^de Vries$/i);
+  });
+  it("does not take a quoted finding for the title", () => {
+    expect(readScholarClaim('Walker et al. (2004) concluded that "sleep loss impairs the consolidation of new memories".').title).toBeNull();
+  });
+  it("does not read a month as a journal", () => {
+    expect(readScholarClaim("Walker et al. published in March 2004 that sleep helps.").venue).toBeNull();
+  });
+});
+
+describe("review 15 Dec: verdicts", () => {
+  const rec = (w: Partial<Work>) => ({ status: "found" as const, work: { ...WORK, ...w } });
+  it("with two citations in one sentence, matches the one that names this paper", () => {
+    const r = checkScholar(readScholarClaim("Sleep consolidates memory (Walker et al., 2004; Diekelmann & Born, 2010)."), rec({ authors: ["Diekelmann", "Born"], year: 2010 }));
+    expect(r.verdict).toBe("holds");
+  });
+  it("matches particles either way, suffixes and double surnames", () => {
+    expect(checkScholar(readScholarClaim("Van der Berg et al. (2019) found it."), rec({ authors: ["van der Berg", "Tan"] })).verdict).toBe("holds");
+    expect(familyOf("John Smith Jr.")).toBe("Smith");
+    expect(checkScholar(readScholarClaim("García et al. (2019) found it."), rec({ authors: ["López"], authorsFull: ["Juan Carlos García López"] })).verdict).toBe("holds");
+  });
+  it("treats an abbreviated journal or a preprint record as unknown, not wrong", () => {
+    expect(checkScholar(readScholarClaim("Okafor et al. (2019), published in NEJM, found it."), rec({ venue: "New England Journal of Medicine" })).venue).not.toBe("no");
+    expect(checkScholar(readScholarClaim("Okafor et al. (2019), published in Nature, found it."), rec({ venue: "arXiv (Cornell University)" })).venue).toBe("unknown");
+  });
+  it("matches plurals in the topic check", () => {
+    expect(checkScholar(readScholarClaim("Bats carry many viruses."), rec({ title: "Bat virus diversity", abstract: null, year: 2019 })).verdict).not.toBe("wrong");
+  });
+  it("with no abstract and a short title, a topic mismatch can't be told", () => {
+    expect(checkScholar(readScholarClaim("(2019) found that e-scooter riders break wrists."), rec({ title: "Editorial", abstract: null })).verdict).toBe("couldn't verify");
+  });
+});
+
+describe("review 15 Dec: lookups", () => {
+  it("a PubMed ID OpenAlex lacks is unverified, not a missing DOI", async () => {
+    const d: ScholarDeps = { getJson: async () => ({ status: 404, body: null }) };
+    expect(await lookupWork({ kind: "pmid", id: "41234567" }, d)).toMatchObject({ status: "error" });
+  });
+});

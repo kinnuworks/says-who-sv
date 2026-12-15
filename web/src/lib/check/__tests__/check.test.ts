@@ -243,6 +243,15 @@ describe("findCitations reads numbered claims that carry their own link", () => 
       "Cajochen et al. (2011) reported that tablets suppress melatonin.",
     ]);
   });
+  it("keeps DOIs with parentheses whole, inline and in markdown links", () => {
+    expect(findCitations("Huang et al. (2020) described the outbreak https://doi.org/10.1016/S0140-6736(20)30183-5.")[0].link).toBe("https://doi.org/10.1016/S0140-6736(20)30183-5");
+    expect(findCitations("Huang et al. (2020) described the outbreak [Lancet](https://doi.org/10.1016/S0140-6736(20)30183-5).")[0].link).toBe("https://doi.org/10.1016/S0140-6736(20)30183-5");
+  });
+  it("keeps a reference-list line whole", () => {
+    const c = findCitations("Walker, M. P., & Stickgold, R. (2004). Sleep-dependent learning and memory consolidation. Neuron, 44(1), 121-133. https://doi.org/10.1016/j.neuron.2004.09.012");
+    expect(c).toHaveLength(1);
+    expect(c[0].sentence).toMatch(/^Walker, M\. P\., & Stickgold, R\. \(2004\)\. Sleep-dependent learning/);
+  });
   it("still treats a numbered list as footnotes when the text points to it", () => {
     const c = findCitations("NPR covered it [1].\n\n1. NPR story https://www.npr.org/2025/01/01/story");
     expect(c).toEqual([{ sentence: "NPR covered it.", link: "https://www.npr.org/2025/01/01/story" }]);
