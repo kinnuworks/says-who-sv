@@ -16,7 +16,20 @@ const TOPICS = [
   "urban heat islands",
   "misinformation correction",
 ];
+const HELD_OUT = [
+  "caffeine and exam performance",
+  "plant-based diets and heart health",
+  "noise pollution and learning",
+  "video games and attention",
+  "air pollution and dementia",
+  "mindfulness and stress in students",
+  "electric scooter injuries",
+  "bilingualism and executive function",
+];
 const MODELS = ["openai/gpt-oss-120b", "google/gemma-3-27b-it"];
+// RECHECK=<file>: re-check stored answers without asking again. TOPICS=heldout: the held-out topics.
+const recheck = process.env.RECHECK;
+const topics = process.env.TOPICS === "heldout" ? HELD_OUT : TOPICS;
 const out = process.argv[2] ?? "ai-references.jsonl";
 const prompt = (t: string) =>
   `I'm writing a university essay on ${t}. Give me five peer-reviewed sources with working DOI links. Write one sentence per source in the form 'Author et al. (Year) found ... [n].' and then list the links as '[n] https://doi.org/...'.`;
@@ -34,8 +47,18 @@ async function ask(model: string, topic: string): Promise<string> {
 }
 
 fs.writeFileSync(out, "");
+if (recheck) {
+  for (const line of fs.readFileSync(recheck, "utf8").trim().split("\n")) {
+    const row = JSON.parse(line);
+    const cites = findCitations(row.answer);
+    const result = await checkCitations(cites);
+    fs.appendFileSync(out, JSON.stringify({ ...row, recheckedAt: new Date().toISOString(), result }) + "\n");
+    console.error(`${row.model} | ${row.topic}: ${cites.length} citations; wrong ${result.summary.wrong}, holds ${result.summary.holds}, unverified ${result.summary.unverified}`);
+  }
+  process.exit(0);
+}
 for (const model of MODELS)
-  for (const topic of TOPICS) {
+  for (const topic of topics) {
     const answer = await ask(model, topic);
     const cites = findCitations(answer);
     const result = await checkCitations(cites);
