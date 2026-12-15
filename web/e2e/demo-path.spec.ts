@@ -70,7 +70,7 @@ test("a live check can be shared as a receipt, and a forged one is refused", asy
 test("the receipt linked from the submission text shows its result in the page itself, with no loading step", async ({ request }) => {
   const r = await request.get("/r/cVtCFebhRkKI");
   expect(r.status()).toBe(200);
-  const html = await r.text();
+  const html = (await r.text()).replace(/<!-- -->/g, ""); // React marks text-node boundaries with empty comments
   expect(html).toContain("13 citations:");
   expect(html).not.toContain("Loading the receipt");
   const missing = await request.get("/r/AAAAAAAAAAAA");
