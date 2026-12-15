@@ -192,6 +192,10 @@ describe("review 15 Dec: links", () => {
   it("drops trailing markdown and non-ASCII punctuation", () => {
     for (const tail of ["**", "”", "。", "_", "’"]) expect(workIdFromLink(`https://doi.org/10.1038/nature02846${tail}`)).toEqual({ kind: "doi", doi: "10.1038/nature02846" });
   });
+  it("refuses a DOI that climbs out of its path", () => {
+    expect(workIdFromLink("https://example.com/10.1234/a%2F..%2F..%2F..%2Fhandle%3Fx=1")).toBeNull();
+    expect(workIdFromLink("https://doi.org/10.1234/a/../../api")).toBeNull();
+  });
   it("does not throw on a malformed percent sign", () => {
     expect(() => workIdFromLink("https://example.com/discount-50%-off")).not.toThrow();
   });

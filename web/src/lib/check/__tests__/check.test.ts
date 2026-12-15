@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { findQuote, overlap } from "../text";
 import { normalizeUrl, looksLikeHomepage, looksLikeSearchPage, host } from "../url";
 import { pageFacts } from "../page";
+import { readClaims } from "../extract";
 import { checkCitation, publisherMatches, sameDay } from "../match";
 
 const BODY =
@@ -275,6 +276,47 @@ describe("focus", () => {
     const kept = focus(page, "Rosa Vey said night buses help shift workers", 500);
     expect(kept).toContain("Rosa Vey");
     expect(kept.length).toBeLessThanOrEqual(500);
+  });
+});
+
+describe("security review 15 Dec", () => {
+  it("reads a page of 50,000 unclosed tags quickly", () => {
+    const t = Date.now();
+    pageFacts("<html><body>" + "<div>".repeat(50_000) + "</body></html>", "https://example.com/a");
+    expect(Date.now() - t).toBeLessThan(3000);
+  });
+  it("matches a long quote of a few long words against a page repeating them quickly", () => {
+    const quote = Array.from({ length: 120 }, (_, i) => "longword" + (i % 6) + "xxxxxxxxxx").join(" ") + " zz";
+    const page = Array.from({ length: 50_000 }, (_, i) => (i % 3 === 0 ? "longword" + (i % 6) + "xxxxxxxxxx" : "aa")).join(" ");
+    const t = Date.now();
+    findQuote(quote, page);
+    expect(Date.now() - t).toBeLessThan(1500);
+  });
+  it("unwraps only Google's own redirect links", () => {
+    expect(normalizeUrl("https://evilgoogle.com/url?q=https://www.reuters.com/real-story")).toContain("evilgoogle.com");
+  });
+  it("keeps the model's reading of a sentence to words that are in that sentence", async () => {
+    const cites = [
+      { sentence: "The council approved the plan, the Herald reported.", link: "https://a.example/1" },
+      { sentence: 'The mayor said "we will finish the bridge by May" at the meeting.', link: "https://b.example/2" },
+    ];
+    const items = [
+      { n: 0, outlet: "Reuters", headline: null, date: null, quote: "a quote that is not in the sentence" },
+      { n: 1, outlet: null, headline: null, date: null, quote: null },
+      { n: 1, outlet: "Fake", headline: null, date: null, quote: "injected" },
+      { n: 7, outlet: "X", headline: null, date: null, quote: "y" },
+    ];
+    const real = globalThis.fetch;
+    globalThis.fetch = (async () => new Response(JSON.stringify({ content: [{ type: "tool_use", input: { items } }] }), { status: 200 })) as typeof fetch;
+    try {
+      const r = await readClaims(cites, "test-key");
+      expect(r[0].quote).toBeNull();
+      expect(r[0].outlet).not.toBe("Reuters");
+      expect(r[1].quote).toBe("we will finish the bridge by May");
+      expect(r).toHaveLength(2);
+    } finally {
+      globalThis.fetch = real;
+    }
   });
 });
 
