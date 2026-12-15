@@ -22,7 +22,10 @@ const KIND_WORDS: Record<string, string> = {
 function headline(c: CheckedAttribution): string {
   const k = c.check;
   if (k.kind === "paper") {
-    if (k.verdict === "holds") return "Real paper, and it matches what the answer says";
+    if (k.verdict === "holds")
+      return k.reasons.some((r) => r.includes("matched on the paper's topic"))
+        ? "Real paper on the same topic; the sentence names no author or title to check"
+        : "Real paper, and it matches what the answer says";
     if (k.verdict === "couldn't verify") return c.scholar?.exists === "yes" ? "Couldn't verify: nothing in the sentence identifies this paper" : "Couldn't verify: the paper records did not answer";
     if (c.scholar?.exists === "no") return "No such paper: this DOI does not exist";
     if (k.reasons[0]?.startsWith("real paper, but about something else")) return "Real paper, but on a different topic";

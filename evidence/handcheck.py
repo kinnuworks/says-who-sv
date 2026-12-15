@@ -1,5 +1,5 @@
 import json, random, urllib.request, urllib.error, sys, re
-rows=[json.loads(l) for l in open("evidence/ai-references-v2-heldout.jsonl")]
+rows=[json.loads(l) for l in open(sys.argv[1] if len(sys.argv)>1 else "evidence/ai-references-v2-heldout.jsonl")]
 items=[]
 for r in rows:
     for c in r["result"]["citations"]:
@@ -23,5 +23,5 @@ for model,topic,c in wrong+others:
         y=(d.get("issued",{}).get("date-parts") or [[None]])[0][0]
         rec={"title":(d.get("title") or "")[:90],"first":(d.get("author") or [{}])[0].get("family"),"year":y}
     out.append({"model":model,"topic":topic,"verdict":c["check"]["verdict"],"reason":(c["check"]["reasons"] or [""])[0][:110],"sentence":c["sentence"][:150],"link":c["link"],"doi_status":st,"record":rec,"in_sample":"wrong" if c["check"]["verdict"]=="wrong" else "random10"})
-json.dump(out,open("evidence/ai-references-handcheck.json","w"),indent=1)
+json.dump(out,open(sys.argv[2] if len(sys.argv)>2 else "evidence/ai-references-handcheck.json","w"),indent=1)
 print(len(out),"items")

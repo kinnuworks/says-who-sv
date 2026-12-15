@@ -20,15 +20,15 @@ const CHANGES = [
     date: "15 Dec",
     test: "285 citations built from 60 real papers: right ones, and wrong ones with the year off, another paper's first author, another paper's DOI, or a DOI that doesn't exist.",
     showed: "it caught 215 of 228 wrong citations. 11 of the 13 misses had authors written in Cyrillic, Chinese, Arabic or Vietnamese, which the reader skipped. The link reader also cut two real old DOIs at their angle brackets, so it called 3 of 57 right citations wrong.",
-    changed: "author names in any script, and DOIs kept whole.",
+    changed: "author names in any script, and DOIs kept whole. The one false alarm left, a name written with a Unicode hyphen (Ben\u2010David), got its own fix.",
     result: "215 of 228 wrong citations caught, then 232 of 232 on 60 new papers held out, with 57 of 58 right ones kept.",
   },
   {
     date: "15 Dec",
-    test: "the one false alarm in that held-out run.",
-    showed: "a first author written Ben\u2010David, with a Unicode hyphen the name reader didn't accept.",
-    changed: "names may contain any dash character.",
-    result: "the unit test for that name fails before the change and passes after. No rerun on the held-out set yet.",
+    test: "two open-weight AI models were asked, without web search, for five sources with DOI links on each of 8 student essay topics. Says Who checked all 80 citations, and we then looked up every one it flagged, plus 10 it passed, at doi.org.",
+    showed: "every one of its 55 flags was right: 39 DOIs didn't exist and 16 belonged to other papers. But 9 of the 10 it passed were real papers on unrelated topics. Their sentences named no author (one model wrote the prompt's \u201cAuthor et al.\u201d word for word), so only the year could be compared.",
+    changed: "when a sentence names no author or title, the paper's title and abstract must now share the sentence's topic words. A card that passes this way says it matched on topic only.",
+    result: "on 8 new topics, 40 of 80 DOIs didn't exist and all 64 flags were right. Passes that were the right paper rose from 1 of 10 to 4 of 7. Topic words alone stay weak; the AI model's reading of the abstract is the real check.",
   },
 ];
 
@@ -76,6 +76,9 @@ export function About() {
         </p>
         <p>
           <strong>Our own break test on paper links (we tried to make it fail), not real users.</strong> From 60 real papers drawn at random from OpenAlex, set aside before the last change, we built 290 citations: right ones, and wrong ones with the year off, another paper&apos;s first author, another paper&apos;s DOI, or a DOI that doesn&apos;t exist. Says Who caught 232 of 232 wrong citations (95% interval 98.4% to 100%) and kept 57 of 58 right ones. Checking only that the DOI resolves catches 58 of 232.
+        </p>
+        <p>
+          <strong>Real AI models we called, 15 Dec 2026, not real users.</strong> We asked two open-weight AI models, without web search, for five sources with DOI links on each of 16 student essay topics. Of the 160 citations, 79 had a DOI that doesn&apos;t exist (39 of 80 in the first round, 40 of 80 in the second). Says Who flagged all of them, and every flag we looked up at doi.org was right.
         </p>
         <p>
           <strong>Our own break test (we tried to make it fail), not real users.</strong> From 43 of those articles we built 421 live links: right links written the ways engines pass them around, and wrong links that look like the article (the copy an engine really cited, the homepage, a dead link, another article, the wrong outlet, an archive copy). It called none of the 184 right links it could check wrong, and none of the 204 wrong links it could check right. It couldn&apos;t verify 33, most of them on one site that blocks automated visits.
