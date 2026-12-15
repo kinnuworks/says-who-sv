@@ -198,8 +198,9 @@ export default function Home() {
             </div>
             <p className="sw-changed-line">
               <a href="#changed">
-                After the first test, the outlet reader went from 3 of 48
-                citations to 27 of 48. What changed after each test
+                At first it found the outlet a sentence credits in 3 of 48
+                citations; after the first fix, 27 of 48. What changed after
+                each test
               </a>
             </p>
           </div>
