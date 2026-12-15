@@ -236,6 +236,13 @@ describe("findCitations reads numbered claims that carry their own link", () => 
       { sentence: "Gaultney, J. F. (2011) found better grades with better sleep.", link: "https://doi.org/10.1080/02626958.2011.564839" },
     ]);
   });
+  it("keeps the author when 'et al.' is written with a no-break space", () => {
+    const c = findCitations("1. Chang et\u202fal. (2015) found that e-readers delay melatonin onset [1].\n2. Cajochen et\u00a0al. (2011) reported that tablets suppress melatonin [2].\n\n[1] https://doi.org/10.1073/pnas.1418490112\n[2] https://doi.org/10.1111/j.1365-2869.2011.00900.x");
+    expect(c.map((x) => x.sentence)).toEqual([
+      "Chang et al. (2015) found that e-readers delay melatonin onset.",
+      "Cajochen et al. (2011) reported that tablets suppress melatonin.",
+    ]);
+  });
   it("still treats a numbered list as footnotes when the text points to it", () => {
     const c = findCitations("NPR covered it [1].\n\n1. NPR story https://www.npr.org/2025/01/01/story");
     expect(c).toEqual([{ sentence: "NPR covered it.", link: "https://www.npr.org/2025/01/01/story" }]);
