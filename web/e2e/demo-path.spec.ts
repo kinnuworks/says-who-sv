@@ -87,6 +87,7 @@ test("the first page shows what changed after each test, with before and after n
 test("a paper link is checked against the paper's record", async ({ page }) => {
   await page.goto("/?state=empty");
   const box = page.getByLabel("AI answer with source links");
+  await expect(box).toHaveValue("");
   await box.fill("Harris et al. (2014) described array programming with NumPy [1].\n\n[1] https://doi.org/10.1038/s41586-020-2649-2");
   await page.getByRole("button", { name: "Check the sources" }).click();
   const result = page.getByRole("region", { name: "Check result" });

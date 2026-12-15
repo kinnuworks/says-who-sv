@@ -221,6 +221,13 @@ describe("findCitations", () => {
   });
 });
 
+describe("findCitations keeps scholarly sentences whole", () => {
+  it("does not split after et al. or common abbreviations", () => {
+    const c = findCitations("Harris et al. (2014) described array programming with NumPy [1]. Smith et al. found a small effect, e.g. in mice [2].\n\n[1] https://doi.org/10.1038/s41586-020-2649-2\n[2] https://doi.org/10.1000/xyz");
+    expect(c.map((x) => x.sentence)).toEqual(["Harris et al. (2014) described array programming with NumPy.", "Smith et al. found a small effect, e.g. in mice."]);
+  });
+});
+
 describe("readClaimPlain", () => {
   it("pulls the quoted words and the credited outlet", () => {
     const r = readClaimPlain('According to the Harbour Herald, Rosa Vey said "the change would help shift workers who finish late".');
