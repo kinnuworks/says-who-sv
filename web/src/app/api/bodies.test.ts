@@ -17,3 +17,17 @@ describe("API routes refuse JSON that is not an object", () => {
     });
   }
 });
+
+describe("a server without RECEIPT_SECRET says so before it checks anything", () => {
+  it("/api/check answers 503 with a message that names the setting", async () => {
+    const saved = process.env.RECEIPT_SECRET;
+    delete process.env.RECEIPT_SECRET;
+    try {
+      const res = await check(post(JSON.stringify({ citations: [{ sentence: "x", link: "https://example.com/" }] }), "10.9.2.1"));
+      expect(res.status).toBe(503);
+      expect((await res.json()).error).toMatch(/RECEIPT_SECRET/);
+    } finally {
+      process.env.RECEIPT_SECRET = saved;
+    }
+  });
+});
