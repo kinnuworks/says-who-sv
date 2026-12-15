@@ -74,12 +74,13 @@ test("the first page says how it checks, how well it works and its limits", asyn
 test("the first page shows what changed after each test, with before and after numbers", async ({ page }) => {
   await page.goto("/");
   const changes = page.getByRole("region", { name: "What changed after each test" });
-  await expect(changes.getByRole("listitem")).toHaveCount(4);
+  await expect(changes.getByRole("listitem")).toHaveCount(5);
   await expect(changes).toContainText("3 of 48");
   await expect(changes).toContainText("27 of 48");
   await expect(changes).toContainText("0 of 8");
   await expect(changes).toContainText("215 of 228");
   await expect(changes).toContainText("232 of 232");
+  await expect(changes).toContainText("13 of 15");
   const well = page.getByRole("region", { name: "How well it works" });
   await expect(well).toContainText("232 of 232");
 });
