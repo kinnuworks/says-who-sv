@@ -279,6 +279,17 @@ describe("focus", () => {
   });
 });
 
+describe("bug check 15 Dec", () => {
+  it("checks every link on a footnote line, not only the last", () => {
+    const c = findCitations("Rates rose [1].\n\n[1] https://a.example/x https://b.example/y");
+    expect(c.map((x) => x.link).sort()).toEqual(["https://a.example/x", "https://b.example/y"]);
+  });
+  it("still reads a titled footnote with one link", () => {
+    const c = findCitations("Rates rose [2].\n\n2. Reuters - Rates rise again https://reuters.example/rates");
+    expect(c.map((x) => x.link)).toEqual(["https://reuters.example/rates"]);
+  });
+});
+
 describe("security review 15 Dec", () => {
   it("reads a page of 50,000 unclosed tags quickly", () => {
     const t = Date.now();
