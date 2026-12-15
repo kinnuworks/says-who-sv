@@ -109,7 +109,7 @@ export function Result({ data }: { data: AnswerCheck }) {
         {data.citations.length} citations: {data.summary.wrong} wrong {data.summary.wrong === 1 ? "link" : "links"}{breakdown(data)}, {data.summary.holds} right, {data.summary.unverified} couldn&apos;t be verified
       </p>
       <p className="sw-key">
-        Each card answers two questions. <strong>Right link?</strong> The page is the named outlet&apos;s own article, it loads, and any quoted words are on it. <strong>Page backs it?</strong> Whether that page supports the sentence: an AI model answers, and the words it quotes from the page must really be there.
+        Each card answers two questions. <strong>Right link?</strong> The page is the named outlet&apos;s own article, it loads, and any quoted words are on it. <strong>Page backs it?</strong> Whether that page supports the sentence: an AI model answers, and the words it quotes from the page must really be there. A paper link is checked against the paper&apos;s record instead: does it exist, and are the authors, year and title right? <em>Couldn&apos;t be verified</em> means the page refused automated visits and has no archived copy, or the records didn&apos;t answer, so Says Who says so instead of guessing.
       </p>
       {data.citations.some((c) => c.readBy === "patterns") && (
         <p className="sw-key">

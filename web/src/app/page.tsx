@@ -152,13 +152,14 @@ export default function Home() {
               <h1 className="sw-title">
                 <span className="sw-title__name">Says Who</span>{" "}
                 <span className="sw-title__tag">
-                  Every news citation in an AI answer, checked.
+                  Every citation in an AI answer, checked.
                 </span>
               </h1>
               <p className="sw-lede">
-                Paste an AI search answer. Says Who opens every news link it
-                cites and checks that it&apos;s the named outlet&apos;s original
-                article, not a copy, with the quoted words on the page.
+                Paste an AI answer. Says Who opens every link it cites. A news
+                link must be the named outlet&apos;s original article, with the
+                quoted words on the page. A paper link must lead to a paper that
+                exists, by the authors and from the year the answer gives.
               </p>
               <div className="sw-actions">
                 <a

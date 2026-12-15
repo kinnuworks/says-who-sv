@@ -2,7 +2,7 @@
 
 Says Who opens every source an AI answer cites and checks it against what the answer says. For a news link: is it the outlet named, the original article, a page that loads, and are the quoted words on it? For a paper (a DOI, arXiv or PubMed link): does the paper exist, and are the authors, year and title the answer gives the real ones?
 
-AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. Plain code decides whether the link is right; an AI model reads what each sentence claims about its source and whether the page backs it. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in 350 of 1,600 answers.
+AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. Plain code decides whether the link is right; an AI model reads what each sentence claims about its source and whether the page backs it. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in only 350 of 1,600 answers.
 
 Live app: https://says-who-sv.vercel.app
 
