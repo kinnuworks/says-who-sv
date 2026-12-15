@@ -81,7 +81,7 @@ const STOP = new Set([...PLACEHOLDER, "The", "A", "An", "In", "On", "This", "Tha
 
 /** What the sentence itself says about the paper: authors, year, title, journal. Patterns only. */
 export function readScholarClaim(sentence: string, modelTitle: string | null = null): ScholarClaim {
-  const s = sentence.slice(0, 600);
+  const s = sentence.slice(0, 600).replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000]/g, " ");
   let authors: string[] = [];
   let etAl = false;
   let year: number | null = null;

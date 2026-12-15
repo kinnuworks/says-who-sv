@@ -14,7 +14,8 @@ const URL_RE = /https?:\/\/[^\s<>()\[\]"'`]+[^\s<>()\[\]"'`.,;:!?]/g;
 
 /** Sentences with the links attached to each: inline links, markdown links, and [n] footnotes. */
 export function findCitations(answer: string): { sentence: string; link: string }[] {
-  const text = answer.replace(/\r/g, "");
+  // Models write no-break and thin spaces ("et\u202fal."); read them as plain spaces.
+  const text = answer.replace(/\r/g, "").replace(/[\u00a0\u2000-\u200a\u202f\u205f\u3000]/g, " ");
   // Footnote list: lines like "[1] https://..." or "1. Title - https://...".
   // A numbered line with a link is a footnote only when the text elsewhere points to its number
   // ("... [1]."); otherwise it is a claim that carries its own link ("1. Walker et al. (2004) found ... https://...").
