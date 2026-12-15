@@ -25,16 +25,25 @@ export function words(s: string): string[] {
 }
 
 /** Token-level edit distance between two word arrays (Levenshtein on words). */
-function wordEdit(a: string[], b: string[]): number {
+function wordEdit(a: ArrayLike<number>, b: ArrayLike<number>): number {
+  // Word-level edit distance on word ids, with two reused rows (no per-cell allocation).
   const m = a.length;
   const n = b.length;
-  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  let prev = new Int32Array(n + 1);
+  let cur = new Int32Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
+    cur[0] = i;
+    const ai = a[i - 1];
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const sub = prev[j - 1] + (ai === b[j - 1] ? 0 : 1);
+      const del = prev[j] + 1;
+      const ins = cur[j - 1] + 1;
+      cur[j] = sub < del ? (sub < ins ? sub : ins) : del < ins ? del : ins;
     }
+    const t = prev;
     prev = cur;
+    cur = t;
   }
   return prev[n];
 }
@@ -82,6 +91,14 @@ export function findQuote(quote: string, pageText: string, alteredAt = 0.75): Qu
     if (starts.size >= 200) break;
   }
   const startList = [...starts].slice(0, 200);
+  const ids = new Map<string, number>();
+  const id = (w: string) => {
+    let v = ids.get(w);
+    if (v === undefined) ids.set(w, (v = ids.size));
+    return v;
+  };
+  const qi = Int32Array.from(qw, id);
+  const pi = Int32Array.from(pw, id);
   let best = { sim: 0, start: 0, len: qw.length };
   // A hard ceiling on comparison work (word pairs), whatever the quote and page.
   let budget = 6_000_000;
@@ -94,10 +111,10 @@ export function findQuote(quote: string, pageText: string, alteredAt = 0.75): Qu
       if (budget < 0) break;
       const start = Math.max(0, base + shift);
       for (let len = Math.max(1, qw.length - slack); len <= qw.length + slack; len += step) {
-        const win = pw.slice(start, start + len);
+        const win = pi.subarray(start, start + len);
         budget -= qw.length * win.length;
         if (budget < 0) break;
-        const sim = 1 - wordEdit(qw, win) / Math.max(qw.length, win.length);
+        const sim = 1 - wordEdit(qi, win) / Math.max(qw.length, win.length);
         if (sim > best.sim) best = { sim, start, len };
       }
     }
