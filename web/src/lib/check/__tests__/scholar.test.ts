@@ -22,6 +22,10 @@ describe("workIdFromLink", () => {
     expect(workIdFromLink("https://link.springer.com/article/10.1007/s11136-019-02123-x")).toEqual({ kind: "doi", doi: "10.1007/s11136-019-02123-x" });
     expect(workIdFromLink("https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0123456")).toBeNull(); // DOI in the query: not read
   });
+  it("keeps old SICI DOIs whole, angle brackets included", () => {
+    expect(workIdFromLink("https://doi.org/10.1002/(sici)1099-1344(199612)38:12<1121::aid-jlcr948>3.0.co;2-v")).toEqual({ kind: "doi", doi: "10.1002/(sici)1099-1344(199612)38:12<1121::aid-jlcr948>3.0.co;2-v" });
+    expect(workIdFromLink("https://doi.org/10.1002/1097-0142%28197508%2936%3A2%3C616%3A%3Aaid-cncr2820360244%3E3.0.co%3B2-r")).toEqual({ kind: "doi", doi: "10.1002/1097-0142(197508)36:2<616::aid-cncr2820360244>3.0.co;2-r" });
+  });
   it("reads arXiv and PubMed ids", () => {
     expect(workIdFromLink("https://arxiv.org/abs/2304.09848")).toEqual({ kind: "arxiv", id: "2304.09848" });
     expect(workIdFromLink("https://arxiv.org/pdf/2304.09848v2.pdf")).toEqual({ kind: "arxiv", id: "2304.09848" });
@@ -43,6 +47,12 @@ describe("readScholarClaim", () => {
   it("reads a list of three or more authors", () => {
     expect(readScholarClaim("Liu, Zhang and Liang (2023) found that only 74.5% of citations support their sentence.")).toMatchObject({ authors: ["Liu", "Zhang", "Liang"], year: 2023 });
     expect(readScholarClaim("Sleep loss hurts recall (Okafor, Lindqvist, & Tan, 2019).")).toMatchObject({ authors: ["Okafor", "Lindqvist", "Tan"], year: 2019 });
+  });
+  it("reads authors written in any script", () => {
+    expect(readScholarClaim("Радић et al. (2023) published it.")).toMatchObject({ authors: ["Радић"], etAl: true, year: 2023 });
+    expect(readScholarClaim("刘 (2020) published it.")).toMatchObject({ authors: ["刘"], year: 2020 });
+    expect(readScholarClaim("Việt et al. (2024) published it.")).toMatchObject({ authors: ["Việt"], year: 2024 });
+    expect(readScholarClaim("حمود and الدواؤدی (2009) published it.")).toMatchObject({ authors: ["حمود", "الدواؤدی"], year: 2009 });
   });
   it("does not take sentence words for authors", () => {
     expect(readScholarClaim("In 2019 researchers found that sleep loss hurts recall.").authors).toEqual([]);
@@ -85,6 +95,11 @@ describe("checkScholar", () => {
   });
   it("holds with nothing claimed beyond the link, since the paper exists", () => {
     expect(checkScholar(readScholarClaim("Sleep loss hurts recall."), found)).toMatchObject({ verdict: "holds", authors: "unknown", year: "unknown" });
+  });
+  it("tells non-Latin names apart", () => {
+    const w = { ...WORK, authors: ["Радић", "Tan"] };
+    expect(checkScholar(readScholarClaim("Радић et al. (2019) found it."), { status: "found", work: w }).authors).toBe("yes");
+    expect(checkScholar(readScholarClaim("Ключевский et al. (2019) found it."), { status: "found", work: w }).authors).toBe("no");
   });
   it("folds accents and particles in names", () => {
     const w = { ...WORK, authors: ["Müller", "van der Berg"] };
