@@ -63,6 +63,21 @@ Rerun (needs an Anthropic and a Tavily key; live sites change):
     cd web && npx tsx --env-file=.env.local scripts/original-hit.mts ../.kit/live/sample-2.jsonl
     python3 eval/score_live.py .kit/live/sample-2.jsonl
 
+## Third forward sample, 15 Dec 2026 (planned before the run)
+
+Measurement 3 in evidence/EVAL_PLAN.md, with its run note written and committed (d6f0cff) before the run. Fresh articles from the same 9 public feeds, published on or after 2026-12-14 00:00 UTC by their RSS date, none in the first two samples, 6 per feed, asked the same way of an AI model with web search (claude-sonnet-5-5), with the checker frozen at ccb2a46 (the commit that planned it). 46 answers, all with a link.
+
+- The engine cited the original article in 26 of 46 answers (0.57, 95% 0.42 to 0.70).
+- Says Who checked 44 of 46 links and agreed with the known answer on 42 of 44 (0.95, 95% 0.85 to 0.99). The planned pass line was a low end above 0.80: it passes. It flagged 17 of 18 wrong citations (0.94, 95% 0.74 to 0.99).
+- The two disagreements: a right BBC News link called wrong because words the answer put in quotes were not on the page; and a CBS News link to another story from the same outlet that also carries the excerpt's words, the same kind of miss as in the second sample.
+
+Rerun (needs an Anthropic key; live sites change, and excerpts stay local):
+
+    git worktree add /tmp/fwd3 ccb2a46 && cd /tmp/fwd3 && git apply <this repo>/web/scripts/live-sample-3.patch
+    # copy samples 1 and 2 into /tmp/fwd3/.kit/live so their articles are skipped, then
+    cd web && npm ci && SAYS_WHO_LIVE_OUT=sample-3.jsonl npx tsx --env-file=.env.local scripts/live-sample.mts 6
+    python3 <this repo>/eval/score_live.py ../.kit/live/sample-3.jsonl
+
 ## Real Google AI Overviews, read by the extension's extractor (2026-12-07)
 
 Not planned in advance; it describes what the extension finds on today's Google, with no known answer. Six news questions typed into Google Search in a signed-in Chrome on 7 Dec 2026 (02:55 to 02:59 UTC), each showing an AI Overview: Roscoe's House of Chicken and Waffles closing, the LAX Skylink opening, Gadi Eisenkot forming a government, Chuck Schumer retiring, overnight stock trading hours, the Chagai mine attack. The extension's extractor (extension/extract.js) read each citation link and the sentence it sits in (62 in all; one YouTube link left out); the same checker the extension calls then checked each one.

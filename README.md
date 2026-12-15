@@ -61,7 +61,7 @@ Evidence, stated plainly: no real users yet; it was built at two student hackath
 > Claim: on 44 fresh news excerpts, today's AI search model cited the original article in 22, and Says Who agreed with the known right answer in 38 of the 40 it could check.
 > Evidence type: Back-test on public data (fresh articles from public news feeds, 7 Dec 2026), not real users.
 > Data: 45 articles from 9 public RSS feeds, 7 Dec 2026, the Tow Center's question asked of an AI model with web search. Baseline: the article's own canonical link.
-> Result: engine 22 of 44 (0.50, 95% interval 0.36 to 0.64); Says Who 38 of 40 (0.95, 95% interval 0.83 to 0.99). A second sample of 46 fresh articles, held out from all tuning: engine 26 of 45; Says Who 40 of 42 (0.95, 95% interval 0.84 to 0.99).
+> Result: engine 22 of 44 (0.50, 95% interval 0.36 to 0.64); Says Who 38 of 40 (0.95, 95% interval 0.83 to 0.99). A second sample of 46 fresh articles, held out from all tuning: engine 26 of 45; Says Who 40 of 42 (0.95, 95% interval 0.84 to 0.99). A third sample on 15 Dec 2026, planned before the run with a pass line set in advance (the interval's low end above 0.80), of 46 articles published after 14 Dec and none in the first two, checker frozen at ccb2a46: engine 26 of 46; Says Who 42 of 44 (0.95, 95% interval 0.85 to 0.99), and it flagged 17 of 18 wrong citations.
 > Rerun: `cd web && npx tsx --env-file=.env.local scripts/live-sample.mts 6 && python3 ../eval/score_live.py` at commit 3555c79. Limits: one engine, one day, 44 answers.
 
 > Claim: in our own break test (we tried to make it fail) on 421 live links built from 43 fresh articles, Says Who called none of the 184 right links it could check wrong and none of the 204 wrong links it could check right.
@@ -88,7 +88,7 @@ Evidence, stated plainly: no real users yet; it was built at two student hackath
 > Result: 4 of 21 citations (95% interval 7.7% to 40.0%; two pages, each cited twice), all confirmed by hand; none couldn't be verified. The first pass also called The Independent's second domain a copy; that checker mistake was fixed with a test first, and the Tow test slice is unchanged (793 of 829).
 > Rerun: `cd web && npx tsx --env-file=.env.local scripts/check-aio.mts ../.kit/ddg ../.kit/eval/ddg-checked.jsonl` at commit 8cd1b75, after reading the answers again (the saved answer text isn't published). Limits: six questions on one day; this engine rarely names an outlet in its sentences, so here Says Who mostly checks copies and support.
 
-Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward tests are 44 and 45 answers from one engine on one day; the break test is one day's articles. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
+Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on answers from early 2025; the forward tests are 44, 45 and 46 answers from one engine, on 7 and 15 Dec; the break test is one day's articles. The next real test is a larger forward run across several engines; if Says Who's agreement with the known answer fell below 0.85 there, the claim above would not hold for today's engines.
 
 ## Check it yourself
 
