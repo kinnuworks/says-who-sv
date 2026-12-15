@@ -113,7 +113,7 @@ Only `RECEIPT_SECRET` is required. Without an AI model key the pattern reader is
 
 ## What we reused and what is new
 
-Says Who was first built from 7 to 8 Dec 2026 for SLAY HACKS (news links, the Chrome extension, the Tow Center back-test, the forward tests and the news break test; commits up to cd68e2c). For the Silicon Valley Buildathon, from 15 Dec 2026, it gained the paper check (DOI, arXiv and PubMed links against the DOI registry, OpenAlex and Crossref), the paper break test, the "What changed after each test" section, and a fix for sentences that cite "et al." (commits from ccb2a46). Libraries: Next.js, @vercel/blob, Playwright and Vitest. Data: the Tow Center's genSearch data, OpenAlex and Crossref records. Solo entry: one person built all of it.
+Says Who was first built from 7 to 8 Dec 2026 for SLAY HACKS (news links, the Chrome extension, the Tow Center back-test, the forward tests and the news break test; commits up to cd68e2c). For the Silicon Valley Buildathon, from 15 Dec 2026, it gained the paper check (DOI, arXiv and PubMed links against the DOI registry, OpenAlex and Crossref), the paper break test, the real AI references test, the suggested paper for a wrong paper citation, a third forward test planned before its run, the "What changed after each test" section, the live re-check of each example on the first screen, CI on every push, and a fix for sentences that cite "et al." (commits from ccb2a46). Libraries: Next.js, @vercel/blob, Playwright and Vitest. Data: the Tow Center's genSearch data, OpenAlex and Crossref records. Solo entry: one person built all of it.
 
 ## What doesn't work yet
 
