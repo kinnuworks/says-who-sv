@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      # Unit tests for every verdict (quotes, outlets, copies, originals, DOIs) and the API routes.
+      # No keys: the model calls and live fetches are covered by the browser tests run before each deploy.
+      - run: npx vitest run --reporter=dot
+      - run: npx tsc --noEmit -p .
