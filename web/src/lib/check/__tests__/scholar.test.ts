@@ -58,6 +58,14 @@ describe("readScholarClaim", () => {
     expect(readScholarClaim("Ben\u2010David et al. (2015) published it.").authors).toEqual(["Ben\u2010David"]);
     expect(readScholarClaim("Ben-David et al. (2015) published it.").authors).toEqual(["Ben-David"]);
   });
+  it("reads APA-style names with initials", () => {
+    expect(readScholarClaim("Walker, M. P., et al. (2004) demonstrated it.")).toMatchObject({ authors: ["Walker"], etAl: true, year: 2004 });
+    expect(readScholarClaim("Diekelmann, S., & Born, J. (2010) showed it.")).toMatchObject({ authors: ["Diekelmann", "Born"], year: 2010 });
+    expect(readScholarClaim("Gaultney, J. F. (2011) found it.")).toMatchObject({ authors: ["Gaultney"], year: 2011 });
+  });
+  it("treats a template placeholder as no name", () => {
+    expect(readScholarClaim("Author et al. (2023) found that tap water holds microplastics.")).toMatchObject({ authors: [], year: 2023 });
+  });
   it("does not take sentence words for authors", () => {
     expect(readScholarClaim("In 2019 researchers found that sleep loss hurts recall.").authors).toEqual([]);
     expect(readScholarClaim("A 2021 meta-analysis found a small effect.")).toMatchObject({ authors: [], year: 2021 });

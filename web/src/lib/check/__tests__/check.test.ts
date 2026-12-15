@@ -228,6 +228,20 @@ describe("findCitations keeps scholarly sentences whole", () => {
   });
 });
 
+describe("findCitations reads numbered claims that carry their own link", () => {
+  it("keeps a numbered line as a claim when nothing else points to its number", () => {
+    const c = findCitations("Here are sources:\n\n1.  Walker, M. P., et al. (2004) demonstrated that sleep loss impairs memory. [1] https://doi.org/10.1038/nature02846\n2.  Gaultney, J. F. (2011) found better grades with better sleep. [2] https://doi.org/10.1080/02626958.2011.564839");
+    expect(c).toEqual([
+      { sentence: "Walker, M. P., et al. (2004) demonstrated that sleep loss impairs memory.", link: "https://doi.org/10.1038/nature02846" },
+      { sentence: "Gaultney, J. F. (2011) found better grades with better sleep.", link: "https://doi.org/10.1080/02626958.2011.564839" },
+    ]);
+  });
+  it("still treats a numbered list as footnotes when the text points to it", () => {
+    const c = findCitations("NPR covered it [1].\n\n1. NPR story https://www.npr.org/2025/01/01/story");
+    expect(c).toEqual([{ sentence: "NPR covered it.", link: "https://www.npr.org/2025/01/01/story" }]);
+  });
+});
+
 describe("readClaimPlain", () => {
   it("pulls the quoted words and the credited outlet", () => {
     const r = readClaimPlain('According to the Harbour Herald, Rosa Vey said "the change would help shift workers who finish late".');
