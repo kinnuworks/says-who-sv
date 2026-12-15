@@ -105,3 +105,14 @@ test("other real answers can be picked as examples", async ({ page }) => {
   await expect(result).toContainText(/10 citations: 0 wrong links, 10 right/);
   await expect(page.getByLabel("AI answer with source links")).toHaveValue(/COP31/);
 });
+
+test("the first screen says it checks papers too, and a real paper answer is one of the examples", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Every citation in an AI answer, checked.");
+  const picker = page.getByRole("group", { name: "Real answers to try" });
+  await picker.getByRole("button", { name: "Papers: blue light and sleep" }).click();
+  const result = page.getByRole("region", { name: "Check result" });
+  await expect(result).toContainText(/5 citations: 3 wrong/);
+  await expect(result).toContainText("No such paper: this DOI does not exist");
+  await expect(page.getByText("couldn't be verified means", { exact: false })).toBeVisible();
+});
