@@ -64,6 +64,8 @@ test("the first page says how it checks, how well it works and its limits", asyn
   const well = page.getByRole("region", { name: "How well it works" });
   await expect(well).toContainText("794 of 829");
   await expect(well).toContainText("38 of the 40");
+  // Forward test 3 (15 Dec, planned before the run): its result is on the first page.
+  await expect(well).toContainText("42 of 44");
   await expect(well).toContainText("none of the 204 wrong links");
   await expect(well).toContainText("Says Who checked 42 and found 3 that credit an outlet the link isn't from");
   await expect(well).toContainText("found the outlet a sentence credits in 27");
