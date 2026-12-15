@@ -29,7 +29,8 @@ export function findCitations(answer: string): { sentence: string; link: string 
   const sentences = body
     .replace(/\n\s*((?:\[\d{1,3}\]\s*)+)(?=\n|$)/g, " $1") // a marker alone on its line belongs to the line before
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 $2") // markdown links
-    .split(/(?<=[.!?…])\s+(?=[A-Z“"‘'(])|\n+/)
+    // "Harris et al. (2014)" and "Fig. 2" are one sentence: no split after common abbreviations.
+    .split(/(?<!\bet al\.)(?<!\b(?:e\.g|i\.e|cf|vs|Fig|No|Dr|Mr|Mrs|Ms|Prof|St)\.)(?<=[.!?…])\s+(?=[A-Z“"‘'(])|\n+/)
     .map((s) => s.trim())
     .filter(Boolean);
   const out: { sentence: string; link: string }[] = [];

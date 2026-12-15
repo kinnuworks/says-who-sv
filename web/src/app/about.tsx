@@ -1,5 +1,37 @@
 
-// What a judge needs to trust a verdict: the method, the measured results (Evidence ledger, STATE.md) and the limits.
+// What a judge needs to trust a verdict: the method, what each test changed, the measured results
+// (Evidence ledger, STATE.md) and the limits.
+const CHANGES = [
+  {
+    date: "7 Dec",
+    test: "on the 48 citations in five real AI search answers, which outlet does each sentence credit?",
+    showed: "the pattern reader found the outlet in 3 of 48, and once took a quoted person for an outlet. With so few outlets read, the outlet check could hardly run.",
+    changed: "an AI model now reads each sentence for the outlet it names and the words it quotes. It only reads; code still makes every verdict.",
+    result: "3 of 48 outlets found, then 27 of 48, all correct on a hand check.",
+  },
+  {
+    date: "7 Dec",
+    test: "an AI model with web search was given excerpts from 44 fresh news articles and asked for the source. It linked 13 Yahoo copies.",
+    showed: "Says Who called the copies wrong but could name the original article for 0 of 8 wrong citations.",
+    changed: "for a copy, it now follows the link the copy names as its source, or searches the outlet's site, and shows an original only after it passes the same checks.",
+    result: "0 of 8 originals named, then 7 of 8. On a second sample kept out of the tuning, it named 3 of 4, each the right article.",
+  },
+  {
+    date: "15 Dec",
+    test: "285 citations built from 60 real papers: right ones, and wrong ones with the year off, another paper's first author, another paper's DOI, or a DOI that doesn't exist.",
+    showed: "it caught 215 of 228 wrong citations. 11 of the 13 misses had authors written in Cyrillic, Chinese, Arabic or Vietnamese, which the reader skipped. The link reader also cut two real old DOIs at their angle brackets, so it called 3 of 57 right citations wrong.",
+    changed: "author names in any script, and DOIs kept whole.",
+    result: "215 of 228 wrong citations caught, then 232 of 232 on 60 new papers held out, with 57 of 58 right ones kept.",
+  },
+  {
+    date: "15 Dec",
+    test: "the one false alarm in that held-out run.",
+    showed: "a first author written Ben\u2010David, with a Unicode hyphen the name reader didn't accept.",
+    changed: "names may contain any dash character.",
+    result: "the unit test for that name fails before the change and passes after. No rerun on the held-out set yet.",
+  },
+];
+
 export function About() {
   return (
     <>
@@ -12,6 +44,20 @@ export function About() {
           <li>It looks for any quoted words on the page and says whether they are there exactly, altered or missing, with the closest passage.</li>
           <li>An AI model reads the page and says whether it backs the sentence. Its evidence has to be found word for word on the page, or the verdict is dropped and shown as unknown.</li>
           <li>For a link to a copy, it follows the link the copy names as its source, or searches the outlet's site, and shows an original only after running the same checks on it.</li>
+          <li>For a link to a paper (a DOI, arXiv or PubMed link), it reads the paper&apos;s public record in the DOI registry, OpenAlex and Crossref, and checks that the paper exists and that the authors, year, title and journal the sentence gives match it.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="changed" className="sw-about">
+        <h2 id="changed">What changed after each test</h2>
+        <ol className="sw-changes">
+          {CHANGES.map((c) => (
+            <li key={c.test}>
+              <p><strong>{c.date}. Test:</strong> {c.test}</p>
+              <p><strong>It showed:</strong> {c.showed}</p>
+              <p><strong>What we changed:</strong> {c.changed}</p>
+              <p><strong>Before and after:</strong> {c.result}</p>
+            </li>
+          ))}
         </ol>
       </section>
       <section aria-labelledby="well" className="sw-about">
@@ -27,6 +73,9 @@ export function About() {
         </p>
         <p>
           <strong>Back-test on public data (six DuckDuckGo Search Assist answers, 7 Dec 2026), not real users.</strong> On DuckDuckGo&apos;s AI answers to the same six questions, the extension read 21 citations. Says Who found 4 that link a copy, not the original: a Yahoo copy of a Democrat and Chronicle article and NBC Chicago&apos;s copy of an NBC New York story, each cited twice. All four were confirmed by hand.
+        </p>
+        <p>
+          <strong>Our own break test on paper links (we tried to make it fail), not real users.</strong> From 60 real papers drawn at random from OpenAlex, set aside before the last change, we built 290 citations: right ones, and wrong ones with the year off, another paper&apos;s first author, another paper&apos;s DOI, or a DOI that doesn&apos;t exist. Says Who caught 232 of 232 wrong citations (95% interval 98.4% to 100%) and kept 57 of 58 right ones. Checking only that the DOI resolves catches 58 of 232.
         </p>
         <p>
           <strong>Our own break test (we tried to make it fail), not real users.</strong> From 43 of those articles we built 421 live links: right links written the ways engines pass them around, and wrong links that look like the article (the copy an engine really cited, the homepage, a dead link, another article, the wrong outlet, an archive copy). It called none of the 184 right links it could check wrong, and none of the 204 wrong links it could check right. It couldn&apos;t verify 33, most of them on one site that blocks automated visits.
