@@ -9,6 +9,16 @@ test("first screen shows a real checked answer", async ({ page }) => {
   await expect(result.getByText("Wrong", { exact: false }).first()).toBeVisible();
 });
 
+test("the first screen's example is checked again live by the server, and says how the live run compares", async ({ page }) => {
+  await page.goto("/");
+  const live = page.getByRole("status", { name: "Live re-check" });
+  await expect(live).toContainText(/live/i);
+  await expect(live).toContainText(/Checked again live at \d\d:\d\d UTC.*same verdict on \d+ of \d+ citations/, { timeout: 90_000 });
+  // The paper answer comes back from live registry lookups too.
+  await page.getByRole("button", { name: /Papers/ }).click();
+  await expect(live).toContainText(/Checked again live at \d\d:\d\d UTC.*same verdict on \d+ of 5 citations/, { timeout: 90_000 });
+});
+
 test("a wrong copy on the first screen names the outlet's own article", async ({ page }) => {
   await page.goto("/");
   const result = page.getByRole("region", { name: "Check result" });
