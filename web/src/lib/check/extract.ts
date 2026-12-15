@@ -20,16 +20,19 @@ export function findCitations(answer: string): { sentence: string; link: string 
   // Footnote list: lines like "[1] https://..." or "1. Title - https://...".
   // A numbered line with a link is a footnote only when the text elsewhere points to its number
   // ("... [1]."); otherwise it is a claim that carries its own link ("1. Walker et al. (2004) found ... https://...").
-  const notes = new Map<string, string>();
+  const notes = new Map<string, string[]>();
   const lines = text.split("\n");
   const noteLines = new Set<number>();
   lines.forEach((line, i) => {
     if (line.length > 2000 || !line.includes("http")) return;
-    const m = line.match(/^\s*\[?(\d{1,3})[\].:)]\s+(?:\S.*?)?(https?:\/\/\S+)/);
+    const m = line.match(/^\s*\[?(\d{1,3})[\].:)]\s+(.*)$/);
     if (!m) return;
+    // Every link on the line, not only the last.
+    const links = (m[2].match(URL_RE) ?? []).map((u) => u.replace(/[).,;]+$/, ""));
+    if (links.length === 0) return;
     const marker = `[${m[1]}]`;
     if (!lines.some((other, j) => j !== i && other.includes(marker))) return;
-    notes.set(m[1], m[2].replace(/[).,;]+$/, ""));
+    notes.set(m[1], links);
     noteLines.add(i);
   });
   const body = lines
@@ -55,7 +58,7 @@ export function findCitations(answer: string): { sentence: string; link: string 
   for (const s of sentences) {
     const links = new Set<string>();
     for (const u of s.match(URL_RE) ?? []) links.add(u);
-    for (const m of s.matchAll(/\[(\d{1,3})\]/g)) if (notes.has(m[1])) links.add(notes.get(m[1])!);
+    for (const m of s.matchAll(/\[(\d{1,3})\]/g)) for (const l of notes.get(m[1]) ?? []) links.add(l);
     const clean = s.replace(/\*\*|__/g, "").replace(URL_RE, "").replace(/\[\d{1,3}\]/g, "").replace(/^[-*•]\s+/, "").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
     // A heading or a stray marker is not a claim. But a link on its own line after a label
     // ("URL:", "Source:") belongs to what came before it (a publisher line, a headline line),
