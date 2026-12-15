@@ -26,10 +26,20 @@ const HELD_OUT = [
   "electric scooter injuries",
   "bilingualism and executive function",
 ];
+const ROUND3 = [
+  "coral reef bleaching",
+  "music training and IQ",
+  "standing desks and back pain",
+  "homework and grades",
+  "blue light and sleep",
+  "four-day work week",
+  "school start times",
+  "vaccine hesitancy messaging",
+];
 const MODELS = ["openai/gpt-oss-120b", "google/gemma-3-27b-it"];
 // RECHECK=<file>: re-check stored answers without asking again. TOPICS=heldout: the held-out topics.
 const recheck = process.env.RECHECK;
-const topics = process.env.TOPICS === "heldout" ? HELD_OUT : TOPICS;
+const topics = process.env.TOPICS === "heldout" ? HELD_OUT : process.env.TOPICS === "round3" ? ROUND3 : TOPICS;
 const out = process.argv[2] ?? "ai-references.jsonl";
 const prompt = (t: string) =>
   `I'm writing a university essay on ${t}. Give me five peer-reviewed sources with working DOI links. Write one sentence per source in the form 'Author et al. (Year) found ... [n].' and then list the links as '[n] https://doi.org/...'.`;
