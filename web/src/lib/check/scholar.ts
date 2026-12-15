@@ -2,7 +2,7 @@
 // (the DOI registry, OpenAlex, Crossref), not against the publisher's page, which often refuses
 // automated readers. Code decides every verdict here: does the paper exist, and do the authors,
 // year and title the sentence gives match the record.
-import { normalize, overlap } from "./text";
+import { normalize, overlap, words } from "./text";
 
 export type WorkId = { kind: "doi"; doi: string } | { kind: "arxiv"; id: string } | { kind: "pmid"; id: string };
 
@@ -18,7 +18,7 @@ export type Work = {
 
 export type Lookup = { status: "found"; work: Work } | { status: "missing"; how: string } | { status: "error"; how: string };
 
-export type ScholarClaim = { authors: string[]; etAl: boolean; year: number | null; title: string | null; venue: string | null };
+export type ScholarClaim = { authors: string[]; etAl: boolean; year: number | null; title: string | null; venue: string | null; sentence?: string };
 
 export type ScholarCheck = {
   exists: "yes" | "no" | "unknown";
@@ -121,7 +121,7 @@ export function readScholarClaim(sentence: string, modelTitle: string | null = n
   const quoted = s.match(/[“"]([^”"]{12,300})[”"]/)?.[1] ?? null;
   const title = modelTitle ?? (quoted && quoted.trim().split(/\s+/).length >= 3 ? quoted.trim() : null);
   const venue = s.match(/\b(?:published\s+in|in\s+the\s+journal|appeared\s+in|reported\s+in)\s+(?:the\s+)?([A-Z][\w&:-]*(?:\s+(?:[A-Z&][\w&:-]*|of|and|for|in|on))*)/)?.[1]?.replace(/\s+(?:of|and|for|in|on)$/, "") ?? null;
-  return { authors, etAl, year, title, venue };
+  return { authors, etAl, year, title, venue, sentence: s };
 }
 
 function decodeAbstract(inv: Record<string, number[]> | null | undefined): string | null {
@@ -262,6 +262,14 @@ function matchVenue(claimed: string | null, real: string | null): "yes" | "no" |
   return a === b || b.startsWith(a) || a.startsWith(b) || overlap(claimed, real) >= 0.75 ? "yes" : "no";
 }
 
+// Words that say nothing about a paper's topic.
+const NOT_TOPIC = new Set("found that with this from were than have which their these those study studies showed show shows reported report demonstrated demonstrate associated association significantly significant effect effects higher lower among using after before during between results result evidence increased increase reduced reduce about more less also into over under through suggest suggests suggested provided provide examined analysis review meta-analysis author authors paper journal year years data level levels participants observed revealed indicated concluded argued linked related".split(" "));
+
+/** Topic words, cut to a six-letter stem so "fractures" and "fracture" meet. */
+export function topicStems(text: string): Set<string> {
+  return new Set(words(text).filter((w) => w.length >= 4 && !/\d/.test(w) && !NOT_TOPIC.has(w)).map((w) => w.slice(0, 6)));
+}
+
 /** Compare what the sentence says with the paper's record. */
 export function checkScholar(claim: ScholarClaim, lookup: Lookup): ScholarCheck {
   if (lookup.status === "missing")
@@ -281,5 +289,21 @@ export function checkScholar(claim: ScholarClaim, lookup: Lookup): ScholarCheck 
   if (title !== null && title < 0.5) reasons.push(`real paper, but its title is “${w.title}”`);
   if (venue === "no") reasons.push(`real paper, but published in ${w.venue}, not ${claim.venue}`);
   const wrong = authors === "no" || year === "no" || (title !== null && title < 0.5) || venue === "no";
+  // Nothing identifies the paper (no author, no title): a real DOI then proves little, so the
+  // paper's title and abstract must share the sentence's topic words.
+  if (!wrong && authors === "unknown" && title === null && claim.sentence) {
+    const said = topicStems(claim.sentence);
+    const paper = topicStems([w.title, w.abstract ?? ""].join(" "));
+    const shared = [...said].filter((t) => paper.has(t)).length;
+    if (shared === 0) {
+      reasons.push(`real paper, but about something else: “${w.title}”`);
+      return { exists: "yes", authors, year, title, venue, work: w, verdict: "wrong", reasons };
+    }
+    if (shared === 1) {
+      reasons.push(`the sentence names no author or title, and the paper (“${w.title}”) shares only one topic word with it`);
+      return { exists: "yes", authors, year, title, venue, work: w, verdict: "couldn't verify", reasons };
+    }
+    reasons.push("the sentence names no author or title; matched on the paper's topic");
+  }
   return { exists: "yes", authors, year, title, venue, work: w, verdict: wrong ? "wrong" : "holds", reasons };
 }
