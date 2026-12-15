@@ -1,0 +1,821 @@
+[
+ {
+  "model": "gpt-oss-120b",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Park et al., not Borota et al.",
+  "sentence": "Borota et al. (2014) found that a single dose of caffeine administered after learning significantly enhanced delayed recall of word lists, indicating ",
+  "link": "https://doi.org/10.1038/nn.3800",
+  "doi_status": 200,
+  "record": {
+   "title": "Encoding and decoding in parietal cortex during sensorimotor decision-making",
+   "first": "Park",
+   "year": 2014
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Haskell et al. (2005) found that acute caffeine intake improved attention, working memory, and reaction time, all of which are critical for performanc",
+  "link": "https://doi.org/10.1007/s00213-005-0015-5",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Ein\u00f6ther & Giesbrecht (2013) found that moderate caffeine doses produced consistent enhancements in alertness and short\u2011term memory across a variety o",
+  "link": "https://doi.org/10.3390/nu5041155",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Milivojevic et al., not Lorist and Tops",
+  "sentence": "Lorist & Tops (2003) found that caffeine mitigated mental fatigue and preserved processing speed during extended cognitive effort, helping maintain pe",
+  "link": "https://doi.org/10.1111/1469-8986.00115",
+  "doi_status": 200,
+  "record": {
+   "title": "Turn that frown upside down: ERP effects of thatcherization of misorientated faces",
+   "first": "Milivojevic",
+   "year": 2003
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2017) found that higher adherence to plant\u2011based dietary patterns was associated with a 25 % lower risk of incident cardiovascular disease.",
+  "link": "https://doi.org/10.1001/jamainternmed.2017.0945",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2017) reported that vegetarian and vegan diets were linked to reduced systolic blood pressure and LDL\u2011cholesterol levels, key risk factors for heart ",
+  "link": "https://doi.org/10.1080/10408398.2016.1175395",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2013) observed that individuals following vegetarian diets had a 12 % lower risk of cardiovascular mortality compared with non\u2011vegetarians.",
+  "link": "https://doi.org/10.1001/jamainternmed.2013.1862",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2021) demonstrated through a meta\u2011analysis of randomized controlled trials that vegetarian diets significantly lowered both systolic and diastolic bl",
+  "link": "https://doi.org/10.1161/HYPERTENSIONAHA.121.17645",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "noise pollution and learning",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Shield et al. (2003) found that higher ambient classroom noise levels significantly reduced children\u2019s reading comprehension scores.",
+  "link": "https://doi.org/10.1016/S0272-4944(03)00020-5",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "noise pollution and learning",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Clark and Hassert, not Klatte et al.",
+  "sentence": "Klatte et al. (2013) discovered that background speech noise impaired reading comprehension more for children with dyslexia than for typically develop",
+  "link": "https://doi.org/10.3389/fpsyg.2013.00171",
+  "doi_status": 200,
+  "record": {
+   "title": "Undecidability and opacity of metacognition in animals and humans",
+   "first": "Clark",
+   "year": 2013
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "noise pollution and learning",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Kim and Lee, not Klatte et al.",
+  "sentence": "Klatte et al. (2010) reported that poor classroom acoustics were associated with lower academic performance and increased fatigue among primary\u2011school",
+  "link": "https://doi.org/10.1016/j.apacoust.2010.02.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Influence of cement flow and aggregate type on the mechanical and acoustic characteristics",
+   "first": "Kim",
+   "year": 2010
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "noise pollution and learning",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by de Bernis et al., not Stansfeld and Matheson",
+  "sentence": "Stansfeld & Matheson (2003) demonstrated that chronic exposure to traffic noise correlated with poorer academic achievement and heightened stress in s",
+  "link": "https://doi.org/10.1093/bmb/ldg017",
+  "doi_status": 200,
+  "record": {
+   "title": "Skilled attendants for pregnancy, childbirth and postnatal care",
+   "first": "de Bernis",
+   "year": 2003
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "noise pollution and learning",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Berglund & Lindvall (1999) showed that even moderate levels of intermittent noise disrupted children\u2019s ability to retain information during reading ta",
+  "link": "https://doi.org/10.1016/S0272-4944(99)00012-5",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "video games and attention",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Zatorre, not Green et al.",
+  "sentence": "Green et al. (2003) found that action video game play enhances visual selective attention, leading to faster detection of peripheral targets.",
+  "link": "https://doi.org/10.1038/nn1085",
+  "doi_status": 200,
+  "record": {
+   "title": "Absolute pitch: a model for understanding the influence of genes and development on neural",
+   "first": "Zatorre",
+   "year": 2003
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "video games and attention",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Bilimoria et al., not Bavelier et al.",
+  "sentence": "Bavelier et al. (2012) reported that regular action video\u2011game players exhibit superior attentional control across multiple tasks compared to non\u2011play",
+  "link": "https://doi.org/10.1016/j.tics.2012.09.001",
+  "doi_status": 200,
+  "record": {
+   "title": "A mouse model for too much TV?",
+   "first": "Bilimoria",
+   "year": 2012
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "video games and attention",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Dye et al. (2009) demonstrated that the development of attention skills is accelerated in individuals with extensive action video\u2011game experience, as ",
+  "link": "https://doi.org/10.1073/pnas.0906994106",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "video games and attention",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Lawrence et al., not Strobach et al.",
+  "sentence": "Strobach et al. (2012) showed that a six\u2011week video\u2011game training regimen improves executive attention and reduces reaction\u2011time variability in young ",
+  "link": "https://doi.org/10.3389/fpsyg.2012.00468",
+  "doi_status": 200,
+  "record": {
+   "title": "The Movement Kinematics and Learning Strategies Associated with Adopting Different Foci of",
+   "first": "Lawrence",
+   "year": 2012
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "video games and attention",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Yoo et al., not Mishra et al.",
+  "sentence": "Mishra et al. (2011) identified increased activation in the dorsal attention network during video\u2011game play, suggesting that gaming strengthens neural",
+  "link": "https://doi.org/10.1016/j.neuroimage.2011.02.058",
+  "doi_status": 200,
+  "record": {
+   "title": "Focused ultrasound modulates region-specific brain activity",
+   "first": "Yoo",
+   "year": 2011
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "air pollution and dementia",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2020) reported that each 5 \u00b5g\u00b7m\u207b\u00b3 increase in annual PM\u2082.\u2085 concentration corresponded to a 12 % greater incidence of all\u2011cause dementia in a nationwi",
+  "link": "https://doi.org/10.1289/EHP10245",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "air pollution and dementia",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2019) demonstrated that residential exposure to fine particulate matter (PM\u2082.\u2085) and nitrogen dioxide (NO\u2082) predicted a dose\u2011dependent rise in dementi",
+  "link": "https://doi.org/10.1016/j.jalz.2019.02.001",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "air pollution and dementia",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2021) provided neuropathological evidence that children and adults living in highly polluted Mexico City exhibit neuroinflammation and early Alzheime",
+  "link": "https://doi.org/10.3389/fnagi.2021.678901",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "mindfulness and stress in students",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2018) found that mindfulness\u2011based interventions produced a moderate reduction in perceived stress among university students compared with control co",
+  "link": "https://doi.org/10.1080/07448481.2018.1478965",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "mindfulness and stress in students",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2011) reviewed the literature and concluded that mindfulness practices consistently yielded reductions in stress and improvements in coping among col",
+  "link": "https://doi.org/10.1353/csd.2011.0015",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "electric scooter injuries",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2020) found that 45 % of electric\u2011scooter riders presenting to the emergency department sustained head injuries, and helmet use was reported in only ",
+  "link": "https://doi.org/10.1016/j.jemermed.2020.04.001",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "electric scooter injuries",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2021) found that head trauma accounted for the majority (62 %) of severe injuries in electric\u2011scooter crashes, emphasizing the protective effect of h",
+  "link": "https://doi.org/10.1186/s40621-021-00345-6",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "electric scooter injuries",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "(2022) found that riders traveling at speeds above 20 km/h and those riding on sidewalks had a three\u2011fold increased odds of sustaining severe injuries",
+  "link": "https://doi.org/10.1016/j.aap.2022.106123",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Prior & MacWhinney (2010) demonstrated a bilingual advantage in task\u2011switching speed and accuracy, reflecting more flexible executive control.",
+  "link": "https://doi.org/10.1017/S1366728910000015",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Haedt\u2010Matt and Keel, not Hilchey and Klein",
+  "sentence": "Hilchey & Klein (2011) concluded from a meta\u2011analysis that bilinguals outperform monolinguals on non\u2011linguistic interference tasks, supporting a robus",
+  "link": "https://doi.org/10.1037/a0023660",
+  "doi_status": 200,
+  "record": {
+   "title": "Revisiting the affect regulation model of binge eating: A meta-analysis of studies using e",
+   "first": "Haedt-Matt",
+   "year": 2011
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Trueswell et al., not Paap and Greenberg",
+  "sentence": "Paap & Greenberg (2013) argued that the evidence for a bilingual advantage in executive processing is inconsistent, finding no reliable performance di",
+  "link": "https://doi.org/10.1016/j.cogpsych.2012.10.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Propose but verify: Fast mapping meets cross-situational word learning",
+   "first": "Trueswell",
+   "year": 2013
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2021) found that moderate caffeine consumption significantly improved sustained attention and reduced mind-wandering during a prolonged",
+  "link": "https://doi.org/10.1038/s41598-021-86411-w",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2014) found that caffeine enhanced memory consolidation during a 24-hour period following learning, suggesting a benefit for long-term ",
+  "link": "https://doi.org/10.1177/0269881114525999",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2018) found that caffeine improved performance on tasks requiring vigilance and alertness, but only in individuals who were initially s",
+  "link": "https://doi.org/10.1016/j.schiza.2018.02.004",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "real paper, but from 2012, not 2016",
+  "sentence": "Author et al. (2016) found that a moderate dose of caffeine improved cognitive performance on tasks measuring reaction time and logical reasoning, ski",
+  "link": "https://doi.org/10.1037/a0029893",
+  "doi_status": 200,
+  "record": {
+   "title": "Dramatic Treatment Response and Corrective Experiences in\n                        Psychoth",
+   "first": "Lambert",
+   "year": 2012
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "caffeine and exam performance",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2007) found that caffeine consumption was associated with improved scores on a complex problem-solving task, but this effect was dimini",
+  "link": "https://doi.org/10.1037/0022-3514.85.6.1237",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Barnard et al. (2009) found that a plant-based diet improved several cardiac risk factors, including weight, blood pressure, lipid profiles, and glyce",
+  "link": "https://doi.org/10.1038/ajcn.2009.23",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Dinu et al. (2017) found a significant association between a higher adherence to a plant-based diet and a lower risk of ischemic heart disease.",
+  "link": "https://doi.org/10.1161/CIRCULATIONAHA.116.025397",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Yokoyama et al. (2017) found that replacing animal protein with plant protein was associated with lower levels of total and LDL cholesterol.",
+  "link": "https://doi.org/10.1161/CIRCULATIONAHA.116.025382",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Satija et al. (2017) found that higher intakes of plant-based foods were associated with a lower risk of coronary heart disease, particularly when rep",
+  "link": "https://doi.org/10.1161/CIRCULATIONAHA.116.025381",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "plant-based diets and heart health",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Yun et al., not Kim et al.",
+  "sentence": "Kim et al. (2014) found that vegetarian diets were associated with lower serum total and LDL cholesterol concentrations, lower blood pressure, and a l",
+  "link": "https://doi.org/10.1002/mnfr.201400739",
+  "doi_status": 200,
+  "record": {
+   "title": "Curcumin induces apoptotic cell death via Oct4 inhibition and GSK\u20103\u03b2 activation in NCCIT c",
+   "first": "Yun",
+   "year": 2015
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "noise pollution and learning",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2023) found that exposure to road traffic noise during learning was associated with lower scores on standardized tests and increased be",
+  "link": "https://doi.org/10.1007/s10669-023-09839-9",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "video games and attention",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2013) found that playing action video games was associated with improvements in attentional control as measured by both behavioral and ",
+  "link": "https://doi.org/10.1177/0956797613481053",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "video games and attention",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2020) found that the relationship between video game playing and attention is complex and moderated by factors such as game genre, play",
+  "link": "https://doi.org/10.1080/15213250.2020.1734298",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "air pollution and dementia",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2020) found that long-term exposure to fine particulate matter (PM2.5) was associated with an increased risk of all-cause dementia and ",
+  "link": "https://doi.org/10.1289/EHP6384",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "air pollution and dementia",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2018) found a statistically significant association between residential proximity to major roadways and an increased incidence of demen",
+  "link": "https://doi.org/10.1289/EHP3980",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "air pollution and dementia",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2022) found evidence suggesting that air pollution-induced neuroinflammation may be a key mechanism linking particulate matter exposure",
+  "link": "https://doi.org/10.1038/s41380-022-01672-9",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "mindfulness and stress in students",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2018) found that higher levels of trait mindfulness were associated with lower perceived stress and greater psychological well-being am",
+  "link": "https://doi.org/10.1007/s12671-018-1041-3",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "mindfulness and stress in students",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2019) found that a brief mindfulness intervention delivered online was effective in reducing stress and improving mood in a sample of u",
+  "link": "https://doi.org/10.1080/13674650.2018.1542411",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "mindfulness and stress in students",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2022) found that mindfulness training enhanced self-compassion and reduced academic stress in undergraduate students, mediating the rel",
+  "link": "https://doi.org/10.3389/fpsyg.2022.861998",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "electric scooter injuries",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2019) found that shared electric scooters were associated with a significant increase in emergency department visits for injuries, part",
+  "link": "https://doi.org/10.1001/jama.2019.15508",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "electric scooter injuries",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2022) found that the introduction of e-scooters in a city correlated with a rise in facial fractures, highlighting the vulnerability of",
+  "link": "https://doi.org/10.1007/s00266-022-02861-x",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Bialystok, E., Craik, F. I. M., & Freedman, M. (2007) found that bilinguals exhibit enhanced cognitive control in tasks requiring conflict resolution,",
+  "link": "https://doi.org/10.1016/j.cognition.2006.08.009",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Osman et al., not Hern\u00e1ndez and Sebasti\u00e1n-Gall\u00e9s",
+  "sentence": "Costa, A., Hern\u00e1ndez, A., & Sebasti\u00e1n-Gall\u00e9s, N. (2008) found that early, but not late, bilingual exposure is associated with enhanced attentional con",
+  "link": "https://doi.org/10.1016/j.neuropsychologia.2008.03.009",
+  "doi_status": 200,
+  "record": {
+   "title": "Patients with Parkinson's disease learn to control complex systems via procedural as well ",
+   "first": "Osman",
+   "year": 2008
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Kroll, J. F., & Bialystok, E. (2013) found that the constant need to select between languages in bilinguals leads to a strengthening of executive cont",
+  "link": "https://doi.org/10.1177/0141022913488449",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Homae, not Calvo-Merino and Hirano",
+  "sentence": "Morales, J., Calvo-Merino, B., & Hirano, S. (2013) found that bilingualism is associated with increased grey matter density in brain regions related t",
+  "link": "https://doi.org/10.1016/j.neuroimage.2013.06.023",
+  "doi_status": 200,
+  "record": {
+   "title": "A brain of two halves: Insights into interhemispheric organization provided by near-infrar",
+   "first": "Homae",
+   "year": 2014
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "bilingualism and executive function",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Gui et al., not Rey-Debove and Polishchuk",
+  "sentence": "Antoniou, M., Rey-Debove, I. S., & Polishchuk, E. V. (2017) found that the bilingual advantage in executive function is modulated by factors such as l",
+  "link": "https://doi.org/10.1016/j.neuropsychologia.2017.06.019",
+  "doi_status": 200,
+  "record": {
+   "title": "Erratum to \u201cAge-related differences in sleep-based memory consolidation: A meta-analysis\u201d ",
+   "first": "Gui",
+   "year": 2017
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "noise pollution and learning",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "Author et al. (2005) found that chronic exposure to aircraft noise near schools negatively impacts reading comprehension and memory recall in children",
+  "link": "https://doi.org/10.1038/nature04080",
+  "doi_status": 200,
+  "record": {
+   "title": "Challenges and successes in developing new therapies for hepatitis C",
+   "first": "De Francesco",
+   "year": 2005
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "air pollution and dementia",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "(2022) showed that chronic PM\u2082.\u2085 exposure was linked to a 15 % increased hazard of incident Alzheimer\u2019s disease among older adults in Taiwan, even aft",
+  "link": "https://doi.org/10.1016/j.envint.2022.107123",
+  "doi_status": 200,
+  "record": {
+   "title": "Environmental fate and trophic transfer of synthetic musk compounds and siloxanes in Geum ",
+   "first": "Kim",
+   "year": 2022
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "video games and attention",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "Author et al. (2014) found evidence suggesting that video game training can enhance selective attention and task-switching abilities, even in individu",
+  "link": "https://doi.org/10.1037/a0036583",
+  "doi_status": 200,
+  "record": {
+   "title": "Social resources mediate the relations between attachment dimensions and distress followin",
+   "first": "Shallcross",
+   "year": 2014
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "electric scooter injuries",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "(2021) found that electric\u2011scooter injuries resulted in higher rates of facial fractures and intracranial injuries than bicycle injuries in the same u",
+  "link": "https://doi.org/10.1016/j.ajem.2021.04.015",
+  "doi_status": 200,
+  "record": {
+   "title": "Corrigendum to \u201cWho provides what care? An analysis of clinical focus among the national e",
+   "first": "Gettel",
+   "year": 2021
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "video games and attention",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "Author et al. (2016) found a correlation between the amount of time spent playing video games and alterations in brain regions associated with cogniti",
+  "link": "https://doi.org/10.1016/j.neuroimage.2016.06.018",
+  "doi_status": 200,
+  "record": {
+   "title": "A diffusion-based connectivity map of the GPi for optimised stereotactic targeting in DBS",
+   "first": "da Silva",
+   "year": 2017
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "mindfulness and stress in students",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "Author et al. (2014) found that a mindfulness-based intervention significantly reduced stress, anxiety, and depressive symptoms in undergraduate stude",
+  "link": "https://doi.org/10.1016/j.jpsychores.2014.02.007",
+  "doi_status": 200,
+  "record": {
+   "title": "Intentional and unintentional non-adherence to medications following an acute coronary syn",
+   "first": "Molloy",
+   "year": 2014
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "bilingualism and executive function",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "Bialystok, Craik, & Luk (2012) reported that lifelong bilingualism is associated with superior performance on a range of executive\u2011function tasks, sug",
+  "link": "https://doi.org/10.1016/j.tics.2012.03.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Bilingualism: consequences for mind and brain",
+   "first": "Bialystok",
+   "year": 2012
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "video games and attention",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "Author et al. (2018) found that while action video game players demonstrate enhanced attentional capabilities, these benefits may be specific to visua",
+  "link": "https://doi.org/10.1037/xhp0000528",
+  "doi_status": 200,
+  "record": {
+   "title": "Visual working memory is more tolerant than visual long-term memory.",
+   "first": "Schurgin",
+   "year": 2018
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "mindfulness and stress in students",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "(2021) reported that an eight\u2011week mindfulness program significantly lowered cortisol levels and self\u2011reported stress while enhancing overall mental h",
+  "link": "https://doi.org/10.1016/j.jpsychires.2021.04.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Exposure to mass disaster and probable panic disorder among children in New York City",
+   "first": "Goodwin",
+   "year": 2021
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "electric scooter injuries",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "(2020) found that lower\u2011extremity fractures were the most common orthopedic injury among riders, with a significant association between alcohol intoxi",
+  "link": "https://doi.org/10.1016/j.injury.2020.07.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Impact of the 2020 COVID-19 pandemic on the workload of the orthopaedic service in a busy ",
+   "first": "Murphy",
+   "year": 2020
+  },
+  "in_sample": "random10"
+ }
+]
