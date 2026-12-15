@@ -312,7 +312,7 @@ function matchVenue(claimed: string | null, real: string | null): "yes" | "no" |
 }
 
 // Words that say nothing about a paper's topic.
-const NOT_TOPIC = new Set("the and for are was has but not its can may one two new use many much most some very well than such only also found that with this from were than have which their these those study studies showed show shows reported report demonstrated demonstrate associated association significantly significant effect effects higher lower among using after before during between results result evidence increased increase reduced reduce about more less also into over under through suggest suggests suggested provided provide examined analysis review meta-analysis author authors paper journal year years data level levels participants observed revealed indicated concluded argued linked related".split(" "));
+const NOT_TOPIC = new Set("the and for are was has but not its can may one two new use led lead leads many much most some very well than such only also found that with this from were than have which their these those study studies showed show shows reported report demonstrated demonstrate associated association significantly significant effect effects higher lower among using after before during between results result evidence increased increase reduced reduce about more less also into over under through suggest suggests suggested provided provide examined analysis review meta-analysis author authors paper journal year years data level levels participants observed revealed indicated concluded argued linked related".split(" "));
 
 /** Topic words, cut to a six-letter stem so "fractures" and "fracture" meet. */
 export function topicStems(text: string): Set<string> {
@@ -362,6 +362,12 @@ export function checkScholar(claim: ScholarClaim, lookup: Lookup): ScholarCheck 
     if (shared === 0) {
       reasons.push(`real paper, but about something else: “${w.title}”`);
       return { exists: "yes", authors, year, title, venue, work: w, verdict: "wrong", reasons };
+    }
+    // A paper's title states its topic: a match only in the abstract's wording can't be told apart.
+    const titleStems = topicStems(w.title);
+    if (shared >= 2 && ![...said].some((t) => titleStems.has(t))) {
+      reasons.push(`the sentence names no author or title, and it shares no topic word with the paper's title (“${w.title}”)`);
+      return { exists: "yes", authors, year, title, venue, work: w, verdict: "couldn't verify", reasons };
     }
     if (shared === 1) {
       reasons.push(`the sentence names no author or title, and the paper (“${w.title}”) shares only one topic word with it`);
