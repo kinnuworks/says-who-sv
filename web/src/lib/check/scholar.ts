@@ -55,7 +55,7 @@ export function workIdFromLink(link: string): WorkId | null {
     const m = path.match(/^\/pubmed\/(\d{5,9})\/?$/);
     if (m) return { kind: "pmid", id: m[1] };
   }
-  const m = (h === "doi.org" || h === "dx.doi.org" ? path.slice(1) : path + (u.search ? "" : "")).match(DOI_RE);
+  const m = h === "doi.org" || h === "dx.doi.org" ? path.slice(1).match(/^(10\.\d{4,9}\/\S+)/) : path.match(DOI_RE);
   if (!m) return null;
   const doi = m[1].replace(/[.,;)\]]+$/, "").replace(/\/(?:full|abstract|pdf|epdf|html|meta)$/i, "").replace(/\.(?:pdf|html?)$/i, "");
   return { kind: "doi", doi: doi.toLowerCase() };
@@ -63,15 +63,15 @@ export function workIdFromLink(link: string): WorkId | null {
 
 /** Family name, folded for comparison: "Müller-Lyer" and "muller lyer" match. */
 export function familyKey(name: string): string {
-  return normalize(name.normalize("NFD").replace(/\p{M}/gu, "")).replace(/[^a-z]/g, "");
+  return normalize(name.normalize("NFD").replace(/\p{M}/gu, "")).replace(/[^\p{L}]/gu, "");
 }
 
-const NAME = "(?:van |von |de |da |di |le |la |du |van der |van den |de la )?[A-Z][A-Za-z'’À-ž-]+";
+const NAME = "(?:van |von |de |da |di |le |la |du |van der |van den |de la )?[\\p{Lu}\\p{Lo}][\\p{L}\\p{M}'’-]*";
 const AUTHOR_YEAR = new RegExp(
   `(${NAME})(?:\\s+(?:and|&)\\s+(${NAME}))?(\\s+et\\s+al\\.?)?,?\\s*(?:\\(|,\\s*)?((?:19|20)\\d{2})\\)?`,
 );
-const STUDY_BY = new RegExp(`\\b((?:19|20)\\d{2})\\s+(?:study|paper|review|meta-analysis|trial|survey|article|report)\\s+(?:by|from|led by)\\s+(${NAME})(\\s+et\\s+al\\.?)?(?:\\s+(?:and|&)\\s+(${NAME}))?`);
-const AUTHOR_LIST = new RegExp(`(${NAME}(?:,\\s+${NAME})+),?\\s+(?:and|&)\\s+(${NAME}),?\\s*\\(?((?:19|20)\\d{2})\\)?`);
+const STUDY_BY = new RegExp(`\\b((?:19|20)\\d{2})\\s+(?:study|paper|review|meta-analysis|trial|survey|article|report)\\s+(?:by|from|led by)\\s+(${NAME})(\\s+et\\s+al\\.?)?(?:\\s+(?:and|&)\\s+(${NAME}))?`, "u");
+const AUTHOR_LIST = new RegExp(`(${NAME}(?:,\\s+${NAME})+),?\\s+(?:and|&)\\s+(${NAME}),?\\s*\\(?((?:19|20)\\d{2})\\)?`, "u");
 const STOP = new Set(["The", "A", "An", "In", "On", "This", "That", "These", "Researchers", "Research", "Study", "Studies", "According", "Published", "Since", "By", "From", "As", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Spring", "Summer", "Fall", "Autumn", "Winter"]);
 
 /** What the sentence itself says about the paper: authors, year, title, journal. Patterns only. */
@@ -90,7 +90,7 @@ export function readScholarClaim(sentence: string, modelTitle: string | null = n
     authors = [by[2], by[4]].filter(Boolean);
     etAl = !!by[3];
   } else {
-    for (const m of s.matchAll(new RegExp(AUTHOR_YEAR, "g"))) {
+    for (const m of s.matchAll(new RegExp(AUTHOR_YEAR, "gu"))) {
       const first = m[1].trim();
       if (STOP.has(first)) continue;
       // "Smith (2021)" or "Smith et al., 2021" or "(Smith, 2021)": a name directly before a year.

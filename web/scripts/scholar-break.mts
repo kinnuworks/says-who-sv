@@ -2,16 +2,17 @@
 // OpenAlex with a fixed seed, five citations built from each work's real record (one right, four
 // wrong), every one run through Says Who's live checker, and the "DOI resolves" baseline beside it.
 // Nothing is mocked: the records, the DOI registry and the checker's lookups are all live.
-//   npx tsx --env-file=.env.local scripts/scholar-break.mts ../evidence/scholar-break.jsonl
+//   npx tsx --env-file=.env.local scripts/scholar-break.mts ../evidence/scholar-break.jsonl   (SEED=20261216 for the held-out draw)
 import fs from "node:fs";
 import { checkCitations } from "../src/lib/check/run";
 import { doiRegistered, familyKey, fromOpenAlex, liveScholarDeps, Work } from "../src/lib/check/scholar";
 
-const SAMPLE = "https://api.openalex.org/works?sample=60&seed=20261215&filter=has_doi:true,type:article&per_page=60";
+const SEED = Number(process.env.SEED ?? 20261215);
+const SAMPLE = `https://api.openalex.org/works?sample=60&seed=${SEED}&filter=has_doi:true,type:article&per_page=60`;
 const out = process.argv[2] ?? "scholar-break.jsonl";
 
 // Seeded random numbers (mulberry32), so the fake DOIs and year offsets are the same on every rerun.
-let seed = 20261215;
+let seed = SEED;
 const rand = () => {
   seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
