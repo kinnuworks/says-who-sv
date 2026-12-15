@@ -67,8 +67,10 @@ export function familyKey(name: string): string {
 }
 
 const NAME = "(?:van |von |de |da |di |le |la |du |van der |van den |de la )?[\\p{Lu}\\p{Lo}][\\p{L}\\p{M}'’\\p{Pd}]*";
+// Vancouver-style initials after a surname: "Shrestha N", "Chau JY".
+const VINIT = "(?:\\s+\\p{Lu}{1,3}(?=[\\s,]))?";
 const AUTHOR_YEAR = new RegExp(
-  `(${NAME})(?:\\s+(?:and|&)\\s+(${NAME}))?(\\s+et\\s+al\\.?)?,?\\s*(?:\\(|,\\s*)?((?:19|20)\\d{2})\\)?`,
+  `(${NAME})${VINIT}(?:\\s+(?:and|&)\\s+(${NAME})${VINIT})?(\\s+et\\s+al\\.?)?,?\\s*(?:\\(|,\\s*)?((?:19|20)\\d{2})\\)?`,
 );
 const STUDY_BY = new RegExp(`\\b((?:19|20)\\d{2})\\s+(?:study|paper|review|meta-analysis|trial|survey|article|report)\\s+(?:by|from|led by)\\s+(${NAME})(\\s+et\\s+al\\.?)?(?:\\s+(?:and|&)\\s+(${NAME}))?`, "u");
 const AUTHOR_LIST = new RegExp(`(${NAME}(?:,\\s+${NAME})+),?\\s+(?:and|&)\\s+(${NAME}),?\\s*\\(?((?:19|20)\\d{2})\\)?`, "u");
