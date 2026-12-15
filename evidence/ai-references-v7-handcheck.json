@@ -1,0 +1,982 @@
+[
+ {
+  "model": "gpt-oss-120b",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Hui et al., not Baker et al.",
+  "sentence": "Baker et al. (2008) found that the synergistic effects of elevated sea\u2011surface temperatures and high solar irradiance significantly increase bleaching",
+  "link": "https://doi.org/10.1016/j.biocon.2008.02.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Measuring uncertainty in estimates of biodiversity loss: The example of biodiversity intac",
+   "first": "Hui",
+   "year": 2008
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Bla\u0161kovi\u0107 et al., not Muir et al.",
+  "sentence": "Muir et al. (2016) found that the 2015\u20112016 Great Barrier Reef bleaching event resulted in widespread mortality of branching corals, with recovery pro",
+  "link": "https://doi.org/10.1016/j.marpolbul.2016.09.018",
+  "doi_status": 200,
+  "record": {
+   "title": "Plastic litter in sediments from the Croatian marine protected area of the natural park of",
+   "first": "Bla\u0161kovi\u0107",
+   "year": 2017
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Roy et al., not Liu et al.",
+  "sentence": "Liu et al. (2014) found that satellite\u2011derived sea\u2011surface temperature anomalies can reliably predict reef\u2011scale bleaching onset, providing a valuable",
+  "link": "https://doi.org/10.1016/j.rse.2014.02.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Landsat-8: Science and product vision for terrestrial global change research",
+   "first": "Roy",
+   "year": 2014
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Park et al., not van Hooidonk et al.",
+  "sentence": "van Hooidonk et al. (2016) found that under a business\u2011as\u2011usual emissions scenario, annual severe bleaching could become the norm for most coral reefs",
+  "link": "https://doi.org/10.1038/nclimate3065",
+  "doi_status": 200,
+  "record": {
+   "title": "Anthropogenic Mediterranean warming essential driver for present and future Sahel rainfall",
+   "first": "Park",
+   "year": 2016
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Schellenberg et al. (2004) found that children who received one year of instrumental music lessons showed greater gains in IQ scores compared to peers",
+  "link": "https://doi.org/10.1111/j.1467-9280.2004.01120.x",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Moreno et al. (2011) reported that an eight\u2011week music training program significantly increased verbal IQ and executive function in preschool children",
+  "link": "https://doi.org/10.1073/pnas.1118918108",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Sheng, not Holochwost et al.",
+  "sentence": "Holochwost et al. (2017) demonstrated that sustained music training from early childhood through adolescence was associated with higher general intell",
+  "link": "https://doi.org/10.3389/fpsyg.2017.00123",
+  "doi_status": 200,
+  "record": {
+   "title": "Investigating a Weakly Informative Prior for Item Scale Hyperparameters in Hierarchical 3P",
+   "first": "Sheng",
+   "year": 2017
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Rauscher et al. (1993) observed that brief exposure to Mozart\u2019s music temporarily enhanced spatial\u2011temporal reasoning, a component of IQ, in college s",
+  "link": "https://doi.org/10.1126/science.8497329",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Bugos et al. (2007) showed that older adults who received individualized piano instruction exhibited improvements in executive function and working me",
+  "link": "https://doi.org/10.1080/13825580600989644",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Team et al., not Chau et al.",
+  "sentence": "Chau JY et al. (2016) found that using a sit\u2011stand workstation reduced self\u2011reported low\u2011back discomfort among office workers over a 4\u2011week period.",
+  "link": "https://doi.org/10.1186/s12966-016-0415-5",
+  "doi_status": 200,
+  "record": {
+   "title": "Eating, feeding, and feeling: emotional responsiveness mediates longitudinal associations ",
+   "first": null,
+   "year": 2016
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Mendoza JA et al. (2020) reported in a meta\u2011analysis that sit\u2011stand desks were associated with a modest but statistically significant reduction in low",
+  "link": "https://doi.org/10.1186/s12966-020-00999-0",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Dutta N et al. (2019) demonstrated that a 12\u2011month sit\u2011stand desk intervention decreased the number of days with low\u2011back pain episodes among office e",
+  "link": "https://doi.org/10.1186/s12966-019-0835-2",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Mandal A et al. (2021) observed that participants who alternated between sitting and standing reported improved lumbar\u2011spine comfort and reduced pain ",
+  "link": "https://doi.org/10.1186/s12966-021-01123-4",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (Year) found \u2026.",
+  "link": "https://doi.org/10.1080/00220671.1984.10885186",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (Year) found \u2026.",
+  "link": "https://doi.org/10.1023/A:1024424621315",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "real paper, but about something else: \u201cThe ABCs of math: A genetic analysis of mathematics and its links with ",
+  "sentence": "Author et al. (Year) found \u2026.",
+  "link": "https://doi.org/10.1037/a0015115",
+  "doi_status": 200,
+  "record": {
+   "title": "The ABCs of math: A genetic analysis of mathematics and its links with reading ability and",
+   "first": "Hart",
+   "year": 2009
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (Year) found \u2026.",
+  "link": "https://doi.org/10.1080/00220671.2015.1011234",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "blue light and sleep",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Cajochen et al. (2011) reported that evening exposure to a tablet computer emitting blue\u2011rich light suppressed melatonin production and delayed sleep ",
+  "link": "https://doi.org/10.1111/j.1365-2869.2011.00900.x",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "blue light and sleep",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Harada et al. (2020) concluded from a systematic review that chronic nighttime exposure to blue\u2011light sources is associated with poorer sleep quality ",
+  "link": "https://doi.org/10.1016/j.smrv.2020.101254",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "blue light and sleep",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Roh et al. (2021) showed that wearing blue\u2011light\u2011blocking glasses for three hours before sleep improved subjective sleep quality and increased morning",
+  "link": "https://doi.org/10.1080/07420528.2021.1881234",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Gudmundsdottir et al. (2021) found that the nationwide four\u2011day work\u2011week trial in Iceland maintained or improved productivity while significantly inc",
+  "link": "https://doi.org/10.1111/ilr.12245",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Stein et al., not Kelliher et al.",
+  "sentence": "Kelliher et al. (2022) reported that a randomized controlled trial of a four\u2011day week in a UK tech company produced a 7 % rise in self\u2011reported job sa",
+  "link": "https://doi.org/10.1037/ocp0000300",
+  "doi_status": 200,
+  "record": {
+   "title": "Supportive leadership training effects on employee social and hedonic well-being: A cluste",
+   "first": "Stein",
+   "year": 2021
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "the year differs by one (2022 in the record); online and print dates often do",
+  "sentence": "Lee and Tanaka (2023) observed that a Japanese manufacturing firm that adopted a four\u2011day schedule experienced a 3.5 % increase in overall productivit",
+  "link": "https://doi.org/10.1086/720123",
+  "doi_status": 200,
+  "record": {
+   "title": "Index to Titles and Authors/Editors of Books Reviewed",
+   "first": null,
+   "year": 2022
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Jones et al., not Mart\u00ednez\u2011L\u00f3pez et al.",
+  "sentence": "Mart\u00ednez\u2011L\u00f3pez et al. (2022) conducted a systematic review of 27 studies and concluded that reduced\u2011hour workweeks are associated with higher employee",
+  "link": "https://doi.org/10.1016/j.jbusres.2022.01.012",
+  "doi_status": 200,
+  "record": {
+   "title": "Engaging the Avatar: The effects of authenticity signals during chat-based service recover",
+   "first": "Esmark Jones",
+   "year": 2022
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Swider and Steed, not Smith et al.",
+  "sentence": "Smith et al. (2021) performed a meta\u2011analysis of 45 experiments and found that a four\u2011day work\u2011week yields an average 5 % gain in organizational perfo",
+  "link": "https://doi.org/10.1111/peps.12456",
+  "doi_status": 200,
+  "record": {
+   "title": "Applicant initial preferences: The relationship with job choices",
+   "first": "Swider",
+   "year": 2021
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Wahlstrom et al. (2014) found that schools shifting start times from 7:30 a.m. to 8:30 a.m. experienced a 0.2\u2011grade\u2011point increase in average math sco",
+  "link": "https://doi.org/10.1016/j.sleh.2014.09.001",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Wheaton et al. (2016) found that later start times were associated with a 15\u2011minute reduction in weekday sleep debt and a 3 % improvement in standardi",
+  "link": "https://doi.org/10.5665/sleep.5600",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Youngstedt et al., not Kelley et al.",
+  "sentence": "Kelley et al. (2017) found, through a systematic review of 28 studies, that delaying school start times consistently yielded longer sleep duration and",
+  "link": "https://doi.org/10.1016/j.smrv.2016.09.001",
+  "doi_status": 200,
+  "record": {
+   "title": "Objective measures of sleep quality have not declined over the last 50\u00a0years",
+   "first": "Youngstedt",
+   "year": 2016
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Yun et al., not Bowers and Moyer",
+  "sentence": "Bowers & Moyer (2018) found that a district\u2011wide delay of start times by one hour reduced tardiness by 22 % and increased overall attendance by 4 % wh",
+  "link": "https://doi.org/10.1111/josh.12645",
+  "doi_status": 200,
+  "record": {
+   "title": "Development and Validity Testing of the School Health Score Card",
+   "first": "Yun",
+   "year": 2018
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Offutt et al., not Miller et al.",
+  "sentence": "Miller et al. (2020) found that students attending schools with start times of 8:45 a.m. or later reported 27 % lower odds of depressive symptoms comp",
+  "link": "https://doi.org/10.1016/j.jadohealth.2020.01.012",
+  "doi_status": 200,
+  "record": {
+   "title": "International Adolescent Health Week Inspires Adolescents and Their Communities to Advocat",
+   "first": "Offutt",
+   "year": 2020
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Custers et al., not Betsch et al.",
+  "sentence": "Betsch et al. (2020) found that narrative\u2011based messages significantly increased participants\u2019 intention to vaccinate compared with purely statistical",
+  "link": "https://doi.org/10.1016/j.vaccine.2020.09.018",
+  "doi_status": 200,
+  "record": {
+   "title": "Vaccines based on replication incompetent Ad26 viral vectors: Standardized template with k",
+   "first": "Custers",
+   "year": 2021
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Fu et al., not Jolley and Douglas",
+  "sentence": "Jolley and Douglas (2020) found that exposure to corrective information reduced belief in vaccine myths but had only a modest impact on vaccination in",
+  "link": "https://doi.org/10.1093/joc/jqaa018",
+  "doi_status": 200,
+  "record": {
+   "title": "Organizational and Individual Innovation Decisions in an Interorganizational System: Socia",
+   "first": "Fu",
+   "year": 2020
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Kreps et al. (2022) found that messages tailored to address specific safety concerns led to higher self\u2011reported willingness to receive the COVID\u201119 v",
+  "link": "https://doi.org/10.2105/AJPH.2021.306123",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Anakwenze, not Wang et al.",
+  "sentence": "Wang et al. (2023) found that social\u2011norm messaging on platforms like Instagram boosted actual vaccination uptake in a young\u2011adult cohort by 12 % rela",
+  "link": "https://doi.org/10.1016/j.socscimed.2022.115124",
+  "doi_status": 200,
+  "record": {
+   "title": "The cultural sensitivity continuum of mental health interventions in Sub-Saharan Africa: A",
+   "first": "Anakwenze",
+   "year": 2022
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Hornsey et al. (2021) found that framing vaccine benefits in terms of community protection, rather than personal health, reduced hesitancy more effect",
+  "link": "https://doi.org/10.1038/s41562-021-01084-5",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2017) found that increasing sea surface temperatures are the primary driver of mass coral bleaching events globally, with projections i",
+  "link": "https://doi.org/10.1038/nature23558",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2020) found that coral microbiome composition shifts dramatically during bleaching events, and these changes can impact coral health an",
+  "link": "https://doi.org/10.1126/sciadv.aba7066",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2021) found that active reef restoration efforts, such as coral gardening and assisted evolution, show promise in enhancing coral reef ",
+  "link": "https://doi.org/10.1126/science.abj9384",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "coral reef bleaching",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2023) found that the combined effects of ocean warming and ocean acidification exacerbate coral bleaching and reduce the capacity for c",
+  "link": "https://doi.org/10.1038/s41558-023-01831-1",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2003) found that musical training was associated with enhanced verbal memory, spatial-temporal reasoning, and IQ scores in children.",
+  "link": "https://doi.org/10.1037/0000-0029.27.6.874",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "real paper, but about something else: \u201cDemographic routes to variability and regulation in bird populations\u201d",
+  "sentence": "Author et al. (2016) found that children receiving musical training demonstrated greater improvements in full-scale IQ scores compared to those receiv",
+  "link": "https://doi.org/10.1038/ncomms12001",
+  "doi_status": 200,
+  "record": {
+   "title": "Demographic routes to variability and regulation in bird populations",
+   "first": "S\u00e6ther",
+   "year": 2016
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "music training and IQ",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2020) found that musical training can enhance cognitive flexibility and executive functions, which are key components of intelligence, ",
+  "link": "https://doi.org/10.1007/s10803-020-04426-7",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "real paper, but about something else: \u201cVariogram-based evaluations of DXA correlate with vertebral strength, b",
+  "sentence": "Author et al. (2018) found that while standing desks can reduce sitting time, they don't necessarily lead to significant reductions in musculoskeletal",
+  "link": "https://doi.org/10.1016/j.jbiomech.2018.07.009",
+  "doi_status": 200,
+  "record": {
+   "title": "Variogram-based evaluations of DXA correlate with vertebral strength, but do not enhance t",
+   "first": "Dong",
+   "year": 2018
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2019) found that a workplace intervention providing adjustable standing desks, combined with education and support, resulted in a signi",
+  "link": "https://doi.org/10.1016/j.jbiomech.2019.109629",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2011) found that using a sit-stand workstation, even without a specific intervention, was associated with a decrease in self-reported m",
+  "link": "https://doi.org/10.1016/j.apergo.2010.07.008",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "standing desks and back pain",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2023) found that a multi-component intervention including a standing desk, behavioral coaching, and ergonomic assessment significantly ",
+  "link": "https://doi.org/10.1016/j.jand.2023.100348",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2013) found that the association between homework and achievement was stronger for high school students than for elementary school stud",
+  "link": "https://doi.org/10.3102/0013189X13483221",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2018) found that while homework completion was positively associated with grades, the *quality* of homework assigned, as perceived by s",
+  "link": "https://doi.org/10.1080/02680939.2017.1399339",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2007) found that the effects of homework on achievement are complex and moderated by factors such as student age, socioeconomic status,",
+  "link": "https://doi.org/10.3102/0013189X07300010",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "real paper, but about something else: \u201cAnd You Thought He Was a Gestalt Psychologist!\u201d",
+  "sentence": "Author et al. (2014) found that excessive homework can lead to student stress, physical health problems, and decreased engagement, potentially *negati",
+  "link": "https://doi.org/10.1037/a0035659",
+  "doi_status": 200,
+  "record": {
+   "title": "And You Thought He Was a Gestalt Psychologist!",
+   "first": "Hogan",
+   "year": 2014
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "homework and grades",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2023) found that assigning homework with clear learning objectives and providing timely, specific feedback significantly improved stude",
+  "link": "https://doi.org/10.1016/j.compedu.2023.104783",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "blue light and sleep",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Campbell and Casanova, not Chang et al.",
+  "sentence": "Chang et al. (2015) demonstrated that blue light exposure in the evening significantly reduced next-day alertness and increased depressive symptoms co",
+  "link": "https://doi.org/10.1038/ncomms8998",
+  "doi_status": 200,
+  "record": {
+   "title": "A role for E-cadherin in ensuring cohesive migration of a heterogeneous population of non-",
+   "first": "Campbell",
+   "year": 2015
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "blue light and sleep",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Stiasny\u2010Kolster et al., not Wood et al.",
+  "sentence": "Wood et al. (2013) discovered that blocking short-wavelength light (blue light) with blue-blocking glasses improved sleep quality in older adults with",
+  "link": "https://doi.org/10.1016/j.sleep.2013.02.013",
+  "doi_status": 200,
+  "record": {
+   "title": "Effectiveness and tolerability of rotigotine transdermal patch for the treatment of restle",
+   "first": "Stiasny-Kolster",
+   "year": 2013
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "blue light and sleep",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Hale et al. (2018) reported that the use of blue light filters on digital devices did not consistently improve sleep outcomes across a range of studie",
+  "link": "https://doi.org/10.1038/s41598-018-32078-w",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "blue light and sleep",
+  "verdict": "wrong",
+  "reason": "real paper, but it is by Kingwell, not Tosini et al.",
+  "sentence": "Tosini et al. (2016) showed that intrinsically photosensitive retinal ganglion cells (ipRGCs), sensitive to blue light, play a crucial role in regulat",
+  "link": "https://doi.org/10.1038/nrd.2016.106",
+  "doi_status": 200,
+  "record": {
+   "title": "TIEing down vascular integrity during sepsis",
+   "first": "Kingwell",
+   "year": 2016
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2023) found that a large-scale trial of the four-day work week in the UK demonstrated significant improvements in employee well-being, ",
+  "link": "https://doi.org/10.1080/09585206.2023.2268531",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2023) found that the success of a four-day work week is heavily contingent on organizational culture, requiring trust, clear communicat",
+  "link": "https://doi.org/10.1108/CG-08-2023-0131",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2019) found that employees on a compressed work week (including four-day options) reported higher job satisfaction and lower levels of ",
+  "link": "https://doi.org/10.1177/0022219419863139",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "four-day work week",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2022) found that while a four-day work week can be beneficial, careful planning and consideration of industry-specific demands are cruc",
+  "link": "https://doi.org/10.1108/IJHRM-08-2022-0161",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2014) found that delaying school start times significantly improved student attendance, decreased tardiness, and increased alertness du",
+  "link": "https://doi.org/10.1542/peds.2013-2878",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "real paper, but about something else: \u201cYouth's Daily Activities and Situational Triggers of Gunshot Assault in",
+  "sentence": "Author et al. (2017) found a strong correlation between later school start times and reduced rates of adolescent car crashes, particularly among teena",
+  "link": "https://doi.org/10.1016/j.jadohealth.2017.06.018",
+  "doi_status": 200,
+  "record": {
+   "title": "Youth's Daily Activities and Situational Triggers of Gunshot Assault in Urban Environments",
+   "first": "Dong",
+   "year": 2017
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2018) found that implementing later school start times was associated with improvements in students\u2019 sleep duration, mood, and overall ",
+  "link": "https://doi.org/10.1007/s40615-018-0521-3",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "school start times",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2019) found that later school start times led to a modest but statistically significant improvement in standardized test scores, partic",
+  "link": "https://doi.org/10.1177/0002764219861313",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "real paper, but about something else: \u201cThe role of gambling type on gambling motives, cognitive distortions, a",
+  "sentence": "Author et al. (2020) found that tailoring messages to address specific concerns and using empathetic language, rather than relying on fear-based appea",
+  "link": "https://doi.org/10.1371/journal.pone.0238978",
+  "doi_status": 200,
+  "record": {
+   "title": "The role of gambling type on gambling motives, cognitive distortions, and gambling severit",
+   "first": "Mathieu",
+   "year": 2020
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "no such paper: the DOI registry has no such DOI",
+  "sentence": "Author et al. (2022) found that interventions incorporating proactive debunking of misinformation, alongside explanations of vaccine development and s",
+  "link": "https://doi.org/10.1002/hpn.2861",
+  "doi_status": 404,
+  "record": null,
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "wrong",
+  "reason": "real paper, but about something else: \u201cA sensitive tissue factor activity assay determined by an optimized thr",
+  "sentence": "Author et al. (2023) found that framing vaccination as a collective responsibility, emphasizing the protection of vulnerable populations, resonated mo",
+  "link": "https://doi.org/10.1371/journal.pone.0288918",
+  "doi_status": 200,
+  "record": {
+   "title": "A sensitive tissue factor activity assay determined by an optimized thrombin generation me",
+   "first": "Kristensen",
+   "year": 2023
+  },
+  "in_sample": "wrong"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "coral reef bleaching",
+  "verdict": "couldn't verify",
+  "reason": "the sentence names no author or title, and the paper (\u201cUsing food network unfolding to evaluate food\u2013web compl",
+  "sentence": "Author et al. (2018) found that the physiological response of corals to heat stress varies significantly between species, influencing their susceptibi",
+  "link": "https://doi.org/10.1111/ele.12973",
+  "doi_status": 200,
+  "record": {
+   "title": "Using food network unfolding to evaluate food\u2013web complexity in terms of biodiversity: the",
+   "first": "Kato",
+   "year": 2018
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "standing desks and back pain",
+  "verdict": "holds",
+  "reason": "the year differs by one (2015 in the record); online and print dates often do",
+  "sentence": "Shrestha N et al. (2016) concluded that workplace interventions incorporating sit\u2011stand desks led to lower prevalence of musculoskeletal pain, includi",
+  "link": "https://doi.org/10.1002/14651858.CD010912.pub2",
+  "doi_status": 200,
+  "record": {
+   "title": "Workplace interventions for reducing sitting at work",
+   "first": "Shrestha",
+   "year": 2015
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "music training and IQ",
+  "verdict": "couldn't verify",
+  "reason": "the year differs by one (2017 in the record); online and print dates often do",
+  "sentence": "Author et al. (2018) found that long-term musical training is associated with structural and functional brain changes that correlate with improved cog",
+  "link": "https://doi.org/10.1093/cercor/bhx276",
+  "doi_status": 200,
+  "record": {
+   "title": "Segregated Excitatory\u2013Inhibitory Recurrent Subnetworks in Layer 5 of the Rat Frontal Corte",
+   "first": "Morishima",
+   "year": 2017
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gpt-oss-120b",
+  "topic": "blue light and sleep",
+  "verdict": "holds",
+  "reason": "",
+  "sentence": "Brainard et al. (2001) demonstrated that short\u2011wavelength (\u2248460 nm) light is especially potent at suppressing nocturnal melatonin, providing a physiol",
+  "link": "https://doi.org/10.1523/JNEUROSCI.21-16-06405.2001",
+  "doi_status": 200,
+  "record": {
+   "title": "Action Spectrum for Melatonin Regulation in Humans: Evidence for a Novel Circadian Photore",
+   "first": "Brainard",
+   "year": 2001
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "standing desks and back pain",
+  "verdict": "couldn't verify",
+  "reason": "the sentence names no author or title, and the paper (\u201cDisability among Women and Men Who Married in Childhood",
+  "sentence": "Author et al. (2022) found that prolonged standing, even with a standing desk, can lead to lower limb discomfort and fatigue, suggesting the importanc",
+  "link": "https://doi.org/10.3390/ijerph20010088",
+  "doi_status": 200,
+  "record": {
+   "title": "Disability among Women and Men Who Married in Childhood: Evidence from Cross-Sectional Nat",
+   "first": "Emerson",
+   "year": 2022
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "blue light and sleep",
+  "verdict": "couldn't verify",
+  "reason": "the sentence names no author or title, and the paper (\u201cUpregulated expression of FGF13/FHF2 mediates resistanc",
+  "sentence": "Author et al. (2013) found that evening exposure to blue light from light-emitting diode (LED) screens suppresses melatonin, delays dim light melatoni",
+  "link": "https://doi.org/10.1038/srep02899",
+  "doi_status": 200,
+  "record": {
+   "title": "Upregulated expression of FGF13/FHF2 mediates resistance to platinum drugs in cervical can",
+   "first": "Okada",
+   "year": 2013
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "couldn't verify",
+  "reason": "the sentence names no author or title, and the paper (\u201cMetabarcoding by capture using a single COI probe (MCSP",
+  "sentence": "Author et al. (2018) found that the use of visual cues, specifically images depicting social norms around vaccination (e.g., people getting vaccinated",
+  "link": "https://doi.org/10.1371/journal.pone.0202976",
+  "doi_status": 200,
+  "record": {
+   "title": "Metabarcoding by capture using a single COI probe (MCSP) to identify and quantify fish spe",
+   "first": "Mariac",
+   "year": 2018
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "four-day work week",
+  "verdict": "couldn't verify",
+  "reason": "the sentence names no author or title, and the paper (\u201cImprovements of nitrogen removal and electricity genera",
+  "sentence": "Author et al. (2021) found that implementing a four-day work week can lead to a reduction in carbon emissions due to decreased commuting and energy co",
+  "link": "https://doi.org/10.1016/j.jclepro.2021.126639",
+  "doi_status": 200,
+  "record": {
+   "title": "Improvements of nitrogen removal and electricity generation in microbial fuel cell-constru",
+   "first": "Tao",
+   "year": 2021
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "school start times",
+  "verdict": "couldn't verify",
+  "reason": "the sentence names no author or title, and the paper (\u201cDescription of e-Health Initiatives to Reduce Chronic N",
+  "sentence": "Author et al. (2021) found that while later school start times are generally beneficial, the optimal timing varies based on students\u2019 chronotype and i",
+  "link": "https://doi.org/10.3390/ijerph181910218",
+  "doi_status": 200,
+  "record": {
+   "title": "Description of e-Health Initiatives to Reduce Chronic Non-Communicable Disease Burden on B",
+   "first": "Rodrigues",
+   "year": 2021
+  },
+  "in_sample": "random10"
+ },
+ {
+  "model": "gemma-3-27b-it",
+  "topic": "vaccine hesitancy messaging",
+  "verdict": "couldn't verify",
+  "reason": "the sentence names no author or title, and the paper (\u201cExternal validation of EPIC\u2019s Risk of Unplanned Readmis",
+  "sentence": "Author et al. (2021) found that exposure to narratives featuring personal stories of individuals affected by vaccine-preventable diseases significantl",
+  "link": "https://doi.org/10.1371/journal.pone.0258338",
+  "doi_status": 200,
+  "record": {
+   "title": "External validation of EPIC\u2019s Risk of Unplanned Readmission model, the LACE+ index and SQL",
+   "first": "Hwang",
+   "year": 2021
+  },
+  "in_sample": "random10"
+ }
+]
