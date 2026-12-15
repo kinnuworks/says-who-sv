@@ -105,8 +105,21 @@ describe("checkScholar", () => {
     expect(checkScholar(readScholarClaim("Okafor (2019)"), { status: "missing", how: "the DOI registry has no such DOI" })).toMatchObject({ verdict: "wrong", exists: "no" });
     expect(checkScholar(readScholarClaim("Okafor (2019)"), { status: "error", how: "timeout" })).toMatchObject({ verdict: "couldn't verify" });
   });
-  it("holds with nothing claimed beyond the link, since the paper exists", () => {
-    expect(checkScholar(readScholarClaim("Sleep loss hurts recall."), found)).toMatchObject({ verdict: "holds", authors: "unknown", year: "unknown" });
+  it("with no author or title named, holds only when the paper is about the sentence's topic", () => {
+    expect(checkScholar(readScholarClaim("Sleep deprivation hurts memory consolidation in undergraduates."), found)).toMatchObject({ verdict: "holds", authors: "unknown" });
+    const r = checkScholar(readScholarClaim("(2021) found that electric-scooter injuries resulted in higher rates of facial fractures."), {
+      status: "found",
+      work: { ...WORK, title: "Corrigendum to “Who provides what care? An analysis of clinical focus”", year: 2021, abstract: null },
+    });
+    expect(r.verdict).toBe("wrong");
+    expect(r.reasons[0]).toMatch(/about something else/);
+  });
+  it("with no author named and one shared word, it can't tell", () => {
+    const r = checkScholar(readScholarClaim("Author et al. (2019) found that sleep apps changed bedtime habits."), { status: "found", work: { ...WORK, title: "Sleep in shift-working nurses", year: 2019, abstract: null } });
+    expect(r.verdict).toBe("couldn't verify");
+  });
+  it("leaves the topic alone when the author and year match", () => {
+    expect(checkScholar(readScholarClaim("Okafor et al. (2019) found that exams went better after naps."), found).verdict).toBe("holds");
   });
   it("tells non-Latin names apart", () => {
     const w = { ...WORK, authors: ["Радић", "Tan"] };
