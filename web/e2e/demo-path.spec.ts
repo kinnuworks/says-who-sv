@@ -57,6 +57,15 @@ test("a live check can be shared as a receipt, and a forged one is refused", asy
   expect(forged.status()).toBe(403);
 });
 
+test("the first screen's measured results lead with the real AI references and the planned forward test", async ({ page }) => {
+  await page.goto("/");
+  const stats = page.getByRole("region", { name: "Measured results" });
+  const values = await stats.locator(".sw-stats__value").allTextContents();
+  expect(values).toEqual(["79 of 160", "42 of 44", "794 of 829"]);
+  await expect(stats).toContainText("flagged all 79");
+  await expect(stats).toContainText("not real users");
+});
+
 test("the first page says how it checks, how well it works and its limits", async ({ page }) => {
   await page.goto("/");
   const how = page.getByRole("region", { name: "How it checks" });
