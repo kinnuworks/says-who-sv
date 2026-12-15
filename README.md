@@ -14,6 +14,18 @@ Live app: https://says-who-sv.vercel.app
 
 Chrome extension: load the `extension/` folder unpacked (chrome://extensions, Developer mode, Load unpacked), open an AI search answer, and click the Says Who button. Each cited link gets a badge in place.
 
+Who it's for: a student writing an essay who asks an AI search tool or chatbot for sources and is about to cite them. When we asked two AI models for five sources with DOIs on each of 16 essay topics, 79 of the 160 DOIs didn't exist.
+
+## What changed after each test
+
+| Test | What it showed | What we changed | Before, then after |
+|---|---|---|---|
+| Five real AI search answers, 48 citations (7 Dec) | the pattern reader found the credited outlet in 3 of 48 | an AI model reads each sentence for the outlet and quoted words; code still makes every verdict | 3 of 48, then 27 of 48 |
+| 44 fresh news excerpts given to an AI model with web search (7 Dec) | it linked 13 Yahoo copies; we named the original for 0 of 8 wrong citations | follow the copy's own source link, or search the outlet's site, and check the original the same way | 0 of 8, then 7 of 8 (3 of 4 on a held-out sample) |
+| 285 citations built from 60 real papers (15 Dec) | 13 wrong citations missed, 11 of them with authors in Cyrillic, Chinese, Arabic or Vietnamese | names in any script, DOIs kept whole | 215 of 228 caught, then 232 of 232 on 60 new papers |
+| 80 citations from two AI models on 8 essay topics (15 Dec) | every flag right, but 9 of 10 passes were unrelated papers | a sentence with no author or title must share the paper's topic words | right passes 1 of 10, then 4 of 7 on 8 new topics |
+| The same AI answers' wrong paper citations (15 Dec) | a red card said what was wrong but not where to look | a wrong paper card names a paper by the same first author and year on the topic, from OpenAlex | 13 of 15 suggestions were the paper the sentence describes, on answers never used to build it |
+
 ## How it works
 
 For each citation, Says Who:
@@ -31,6 +43,12 @@ Code: `web/src/lib/check/` (checker), `web/src/app/api/check/route.ts` (API), `e
 ## Evidence
 
 Evidence, stated plainly: no real users yet; it was built at two student hackathons in December 2026. Instead: a back-test on the Tow Center's AI search citation data against the AI tools' own confidence and an AI model that doesn't open the page, a forward test on today's AI search answers where the right article is known, our own break test of the main claim on 421 live links, and our own break test of the paper check on 290 citations built from real papers. Each one reruns from the repo with one command.
+
+> Claim: In answers from two open-weight AI models asked for five sources with DOI links on each of 16 student essay topics, 79 of the 160 cited DOIs don't exist, and every citation Says Who flagged as wrong was confirmed wrong at doi.org.
+> Evidence type: Real public system (the models' own answers; DOI registry, OpenAlex and Crossref records), not real users.
+> Data: 16 topics in two rounds of 8, the second chosen after the first round's fix and held out; models openai/gpt-oss-120b and google/gemma-3-27b-it, 15 Dec 2026. Baseline: "the DOI resolves" passes 81 of 160.
+> Result: 79 of 160 DOIs don't exist (49.4%, 95% interval 41.7% to 57.0%); flags confirmed 119 of 119 (96.9% to 100%).
+> Rerun: `cd web && TOPICS=heldout npx tsx scripts/ai-references.mts out.jsonl` (and `TOPICS=round3`; needs a NEBIUS_API_KEY), then `python3 evidence/handcheck.py out.jsonl hand.json`. To recheck the stored answers without calling a model: `RECHECK=../evidence/ai-references-v3-round3.jsonl npx tsx scripts/ai-references.mts out.jsonl`. Limits: two open-weight models without web search; tools that search the web may cite real papers more often.
 
 > Claim: Says Who agrees with the Tow Center's human graders on whether an AI answer's citation link is right in 794 of 829 answers it could check.
 > Evidence type: Back-test on public data (Tow Center AI search citation study, 2025), not real users.
