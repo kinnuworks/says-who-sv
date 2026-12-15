@@ -1,0 +1,23 @@
+diff --git a/web/scripts/live-sample.mts b/web/scripts/live-sample.mts
+index 132ee0c..f0952a7 100644
+--- a/web/scripts/live-sample.mts
++++ b/web/scripts/live-sample.mts
+@@ -39,7 +39,17 @@ async function feedLinks(url: string): Promise<string[]> {
+   const r = await fetch(url, { signal: AbortSignal.timeout(15000) }).catch(() => null);
+   if (!r?.ok) return [];
+   const xml = await r.text();
+-  return [...xml.matchAll(/<link>(?:<!\[CDATA\[)?(https?:\/\/[^<\]]+)(?:\]\]>)?<\/link>/g)].map((m) => m[1].trim()).filter((u) => !/\/(live|video|audio|podcast)s?\//.test(u)).slice(1, 1 + perFeed * 5);
++  // Measurement 3 (EVAL_PLAN, 15 Dec): only items whose <pubDate> is on or after 2026-12-14 00:00 UTC.
++  const since = Date.parse("2026-12-14T00:00:00Z");
++  const items = [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/g)].map((m) => m[0]);
++  return items
++    .filter((it) => {
++      const d = it.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1];
++      return !!d && Date.parse(d.trim()) >= since;
++    })
++    .map((it) => it.match(/<link>(?:<!\[CDATA\[)?(https?:\/\/[^<\]]+)(?:\]\]>)?<\/link>/)?.[1]?.trim())
++    .filter((u): u is string => !!u && !/\/(live|video|audio|podcast)s?\//.test(u))
++    .slice(0, perFeed * 5);
+ }
+ 
+ function excerptOf(text: string): string | null {
