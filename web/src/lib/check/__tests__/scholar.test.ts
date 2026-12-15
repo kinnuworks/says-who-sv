@@ -54,6 +54,10 @@ describe("readScholarClaim", () => {
     expect(readScholarClaim("Việt et al. (2024) published it.")).toMatchObject({ authors: ["Việt"], year: 2024 });
     expect(readScholarClaim("حمود and الدواؤدی (2009) published it.")).toMatchObject({ authors: ["حمود", "الدواؤدی"], year: 2009 });
   });
+  it("reads hyphenated names with any hyphen character", () => {
+    expect(readScholarClaim("Ben\u2010David et al. (2015) published it.").authors).toEqual(["Ben\u2010David"]);
+    expect(readScholarClaim("Ben-David et al. (2015) published it.").authors).toEqual(["Ben-David"]);
+  });
   it("does not take sentence words for authors", () => {
     expect(readScholarClaim("In 2019 researchers found that sleep loss hurts recall.").authors).toEqual([]);
     expect(readScholarClaim("A 2021 meta-analysis found a small effect.")).toMatchObject({ authors: [], year: 2021 });
