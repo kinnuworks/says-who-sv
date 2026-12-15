@@ -76,6 +76,17 @@ Limits, in numbers: zero real users; the back-test interval is 0.942 to 0.969 on
 - Unit and browser tests: `./check.sh`
 - Back-test results and rerun commands: `evidence/RESULTS.md`
 
+## Run it yourself
+
+```bash
+cd web && npm install
+cp .env.example .env.local   # set RECEIPT_SECRET to any long random string: openssl rand -hex 32
+npm run build && npm start   # http://localhost:3000
+npx vitest run               # unit tests
+```
+
+Only `RECEIPT_SECRET` is required. Without an AI model key the pattern reader is used and the support check is off, and each result says so.
+
 ## What we reused and what is new
 
 Says Who was first built from 7 to 8 Dec 2026 for SLAY HACKS (news links, the Chrome extension, the Tow Center back-test, the forward tests and the news break test; commits up to cd68e2c). For the Silicon Valley Buildathon, from 15 Dec 2026, it gained the paper check (DOI, arXiv and PubMed links against the DOI registry, OpenAlex and Crossref), the paper break test, the "What changed after each test" section, and a fix for sentences that cite "et al." (commits from ccb2a46). Libraries: Next.js, @vercel/blob, Playwright and Vitest. Data: the Tow Center's genSearch data, OpenAlex and Crossref records. Solo entry: one person built all of it.

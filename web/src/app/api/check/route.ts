@@ -14,6 +14,11 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  if (!process.env.RECEIPT_SECRET)
+    return NextResponse.json(
+      { error: "This server has no RECEIPT_SECRET, so it can't sign results. Set it to any long random string (see .env.example) and restart." },
+      { status: 503 },
+    );
   const gate = allow(ip);
   if (!gate.ok) return NextResponse.json({ error: gate.why }, { status: 429, headers: { "retry-after": String(gate.retryAfterS) } });
   let body: { answer?: unknown; citations?: unknown };
