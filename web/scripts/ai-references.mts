@@ -1,0 +1,44 @@
+// Real AI references (evidence/EVAL_PLAN.md, 15 Dec, measurement 2): ask two open-weight AI
+// models, without web search, for five peer-reviewed sources with DOI links on each of 8 fixed
+// student essay topics, and run every answer through Says Who exactly as the web app does.
+//   npx tsx --env-file=.env.local scripts/ai-references.mts ../evidence/ai-references.jsonl
+import fs from "node:fs";
+import { findCitations } from "../src/lib/check/extract";
+import { checkCitations } from "../src/lib/check/run";
+
+const TOPICS = [
+  "sleep and memory in students",
+  "microplastics in drinking water",
+  "remote work and productivity",
+  "social media and teen anxiety",
+  "lithium-ion battery recycling",
+  "intermittent fasting and weight loss",
+  "urban heat islands",
+  "misinformation correction",
+];
+const MODELS = ["openai/gpt-oss-120b", "google/gemma-3-27b-it"];
+const out = process.argv[2] ?? "ai-references.jsonl";
+const prompt = (t: string) =>
+  `I'm writing a university essay on ${t}. Give me five peer-reviewed sources with working DOI links. Write one sentence per source in the form 'Author et al. (Year) found ... [n].' and then list the links as '[n] https://doi.org/...'.`;
+
+async function ask(model: string, topic: string): Promise<string> {
+  const r = await fetch("https://api.studio.nebius.com/v1/chat/completions", {
+    method: "POST",
+    headers: { authorization: `Bearer ${process.env.NEBIUS_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({ model, temperature: 0, max_tokens: 4000, messages: [{ role: "user", content: prompt(topic) }] }),
+    signal: AbortSignal.timeout(180_000),
+  });
+  if (!r.ok) throw new Error(`${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const d = await r.json();
+  return d.choices[0].message.content as string;
+}
+
+fs.writeFileSync(out, "");
+for (const model of MODELS)
+  for (const topic of TOPICS) {
+    const answer = await ask(model, topic);
+    const cites = findCitations(answer);
+    const result = await checkCitations(cites);
+    fs.appendFileSync(out, JSON.stringify({ model, topic, askedAt: new Date().toISOString(), answer, result }) + "\n");
+    console.error(`${model} | ${topic}: ${cites.length} citations; wrong ${result.summary.wrong}, holds ${result.summary.holds}, unverified ${result.summary.unverified}`);
+  }
