@@ -71,6 +71,30 @@ test("the first page says how it checks, how well it works and its limits", asyn
   await expect(limits).toContainText("no real users");
 });
 
+test("the first page shows what changed after each test, with before and after numbers", async ({ page }) => {
+  await page.goto("/");
+  const changes = page.getByRole("region", { name: "What changed after each test" });
+  await expect(changes.getByRole("listitem")).toHaveCount(4);
+  await expect(changes).toContainText("3 of 48");
+  await expect(changes).toContainText("27 of 48");
+  await expect(changes).toContainText("0 of 8");
+  await expect(changes).toContainText("215 of 228");
+  await expect(changes).toContainText("232 of 232");
+  const well = page.getByRole("region", { name: "How well it works" });
+  await expect(well).toContainText("232 of 232");
+});
+
+test("a paper link is checked against the paper's record", async ({ page }) => {
+  await page.goto("/?state=empty");
+  const box = page.getByLabel("AI answer with source links");
+  await box.fill("Harris et al. (2014) described array programming with NumPy [1].\n\n[1] https://doi.org/10.1038/s41586-020-2649-2");
+  await page.getByRole("button", { name: "Check the sources" }).click();
+  const result = page.getByRole("region", { name: "Check result" });
+  await expect(result).toContainText("Real paper, but the details are wrong", { timeout: 60_000 });
+  await expect(result).toContainText("from 2020, not 2014");
+  await expect(result).toContainText("Array programming with NumPy");
+});
+
 test("other real answers can be picked as examples", async ({ page }) => {
   await page.goto("/");
   const picker = page.getByRole("group", { name: "Real answers to try" });
