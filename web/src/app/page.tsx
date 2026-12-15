@@ -212,8 +212,9 @@ export default function Home() {
               that each one is the source the answer says it is.
             </p>
             <p className="sw-why">
-              Code decides every link verdict. An AI model only reads the
-              sentence and judges whether the page backs it.
+              Not just whether a page backs the sentence: whether it is the
+              source the answer claims, and if not, which one is. Code decides
+              every link verdict.
             </p>
             <div className="sw-actions">
               <a

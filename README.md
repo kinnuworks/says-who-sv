@@ -2,15 +2,19 @@
 
 Says Who opens every source an AI answer cites and checks it against what the answer says. For a news link: is it the outlet named, the original article, a page that loads, and are the quoted words on it? For a paper (a DOI, arXiv or PubMed link): does the paper exist, and are the authors, year and title the answer gives the real ones?
 
+Most citation checkers ask whether a page backs a sentence. Says Who first asks whether the link is the source the answer claims: the original article rather than a copy, a homepage or a dead page, the real paper rather than a DOI that doesn't exist. When it isn't, Says Who names the original article or the paper the sentence probably meant.
+
 AI search tools put a small source chip next to each sentence, and a wrong chip looks exactly like a right one. Says Who opens the page behind each chip. Plain code decides whether the link is right; an AI model reads what each sentence claims about its source and whether the page backs it. In the Tow Center's study of eight AI search tools, the cited link pointed to the original article in only 350 of 1,600 answers.
 
 ![Says Who checking a real AI answer's news links, then a real answer's paper links: three DOIs that don't exist, two real papers that match](docs/core-loop.gif)
 
 Live app: https://says-who-sv.vercel.app
 
+[![CI](https://github.com/kinnuworks/says-who-sv/actions/workflows/ci.yml/badge.svg)](https://github.com/kinnuworks/says-who-sv/actions/workflows/ci.yml) runs every unit test of the checker and the type check on each push.
+
 ## Try it in 30 seconds
 
-1. Open the live app. The first screen shows a real AI search answer, already checked, and five more real answers you can switch to; "Papers: blue light and sleep" is one with DOI links.
+1. Open the live app. The first screen shows a real AI search answer, already checked, and five more real answers you can switch to; "Papers: blue light and sleep" is one with DOI links. The line above each answer shows the server checking it again live, then how the live run compares with the stored check.
 2. Press "Paste your own", paste an AI answer with its links or numbered sources, and press "Check the sources" to check it live.
 3. Read each card: what the answer claimed, what the page shows, and why the link is right or wrong.
 
