@@ -63,6 +63,10 @@ describe("readScholarClaim", () => {
     expect(readScholarClaim("Diekelmann, S., & Born, J. (2010) showed it.")).toMatchObject({ authors: ["Diekelmann", "Born"], year: 2010 });
     expect(readScholarClaim("Gaultney, J. F. (2011) found it.")).toMatchObject({ authors: ["Gaultney"], year: 2011 });
   });
+  it("reads surname-and-initials names (Vancouver style)", () => {
+    expect(readScholarClaim("Shrestha N et al. (2016) concluded that sit-stand desks help.")).toMatchObject({ authors: ["Shrestha"], etAl: true, year: 2016 });
+    expect(readScholarClaim("Chau JY et al. (2016) found less back discomfort.")).toMatchObject({ authors: ["Chau"], etAl: true, year: 2016 });
+  });
   it("treats a template placeholder as no name", () => {
     expect(readScholarClaim("Author et al. (2023) found that tap water holds microplastics.")).toMatchObject({ authors: [], year: 2023 });
   });
