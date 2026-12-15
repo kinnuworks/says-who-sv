@@ -66,7 +66,7 @@ export function familyKey(name: string): string {
   return normalize(name.normalize("NFD").replace(/\p{M}/gu, "")).replace(/[^\p{L}]/gu, "");
 }
 
-const NAME = "(?:van |von |de |da |di |le |la |du |van der |van den |de la )?[\\p{Lu}\\p{Lo}][\\p{L}\\p{M}'’-]*";
+const NAME = "(?:van |von |de |da |di |le |la |du |van der |van den |de la )?[\\p{Lu}\\p{Lo}][\\p{L}\\p{M}'’\\p{Pd}]*";
 const AUTHOR_YEAR = new RegExp(
   `(${NAME})(?:\\s+(?:and|&)\\s+(${NAME}))?(\\s+et\\s+al\\.?)?,?\\s*(?:\\(|,\\s*)?((?:19|20)\\d{2})\\)?`,
 );
