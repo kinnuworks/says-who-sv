@@ -43,10 +43,12 @@ async function ask(model: string, topic: string): Promise<string> {
   });
   if (!r.ok) throw new Error(`${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
   const d = await r.json();
-  return d.choices[0].message.content as string;
+  return (d.choices[0].message.content as string | null) ?? ""; // a model can return no text at all; recorded as such
 }
 
-fs.writeFileSync(out, "");
+// Resume: a (model, topic) already in the output file is not asked again.
+const done = new Set(fs.existsSync(out) && !recheck ? fs.readFileSync(out, "utf8").trim().split("\n").filter(Boolean).map((l) => { const r = JSON.parse(l); return `${r.model}|${r.topic}`; }) : []);
+if (recheck || done.size === 0) fs.writeFileSync(out, "");
 if (recheck) {
   for (const line of fs.readFileSync(recheck, "utf8").trim().split("\n")) {
     const row = JSON.parse(line);
@@ -59,6 +61,7 @@ if (recheck) {
 }
 for (const model of MODELS)
   for (const topic of topics) {
+    if (done.has(`${model}|${topic}`)) continue;
     const answer = await ask(model, topic);
     const cites = findCitations(answer);
     const result = await checkCitations(cites);
