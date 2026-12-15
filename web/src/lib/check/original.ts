@@ -9,7 +9,7 @@ import type { PageFacts } from "./page";
 import { findQuote, overlap } from "./text";
 import { host, normalizeUrl, site } from "./url";
 
-export type Original = { link: string; headline: string | null; matchedBy: "quote" | "headline" | "source link" };
+export type Original = { link: string; headline: string | null; matchedBy: "quote" | "headline" | "source link" | "first author, year and topic" };
 
 export type OriginalDeps = {
   search: (query: string, domains: string[]) => Promise<string[]>;

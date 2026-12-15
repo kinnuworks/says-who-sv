@@ -58,7 +58,9 @@ export function Citation({ c }: { c: CheckedAttribution }) {
       </a>
       {c.original && (
         <p className="sw-original">
-          The original: <a href={c.original.link} target="_blank" rel="noreferrer noopener">{c.original.headline ?? c.original.link}</a> (found by its {c.original.matchedBy}, checked on the page)
+          {c.check.kind === "paper" ? "The paper it probably meant: " : "The original: "}
+          <a href={c.original.link} target="_blank" rel="noreferrer noopener">{c.original.headline ?? c.original.link}</a>
+          {c.check.kind === "paper" ? " (found in OpenAlex by its first author, year and topic)" : ` (found by its ${c.original.matchedBy}, checked on the page)`}
         </p>
       )}
       {c.check.reasons.length > 0 && (

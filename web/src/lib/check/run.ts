@@ -4,7 +4,7 @@ import { openCited } from "./fetch";
 import { checkCitation, CitationCheck } from "./match";
 import { checkSupport, Support } from "./support";
 import { findOriginal, Original } from "./original";
-import { checkScholar, liveScholarDeps, lookupWork, readScholarClaim, ScholarCheck, workIdFromLink } from "./scholar";
+import { checkScholar, findMeantPaper, liveScholarDeps, lookupWork, readScholarClaim, ScholarCheck, workIdFromLink } from "./scholar";
 
 export type CheckedAttribution = Attribution & { check: CitationCheck; source: string; note: string | null; support: Support; original: Original | null; scholar?: ScholarCheck };
 export type AnswerCheck = { checkedAt: string; citations: CheckedAttribution[]; summary: { holds: number; wrong: number; unverified: number } };
@@ -40,9 +40,11 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
   const supports = new Map<string, Promise<Support>>();
   // Finding originals costs search calls: at most 5 per request.
   let originalsLeft = 5;
+  // OpenAlex searches for the paper a wrong citation meant: at most 8 per request.
+  const meantLeft = { n: 8 };
   const citations = await pool(claims, 6, async (c) => {
     const paper = workIdFromLink(c.link);
-    if (paper) return checkPaper(c, paper, deadline, supports);
+    if (paper) return checkPaper(c, paper, deadline, supports, meantLeft);
     if (!pages.has(c.link)) pages.set(c.link, openCited(c.link, { budgetMs: Math.max(1000, Math.min(25_000, deadline - Date.now() - 8000)) }));
     const f = await pages.get(c.link)!;
     const check = checkCitation(c, f.facts);
@@ -63,7 +65,7 @@ export async function checkCitations(all: { sentence: string; link: string }[]):
 }
 
 /** A DOI, arXiv or PubMed link: compare the sentence with the paper's public record. */
-async function checkPaper(c: Attribution, id: NonNullable<ReturnType<typeof workIdFromLink>>, deadline: number, supports: Map<string, Promise<Support>>): Promise<CheckedAttribution> {
+async function checkPaper(c: Attribution, id: NonNullable<ReturnType<typeof workIdFromLink>>, deadline: number, supports: Map<string, Promise<Support>>, meantLeft: { n: number }): Promise<CheckedAttribution> {
   // Each record call gets a share of what is left of the request's time, so slow records come
   // back as "couldn't verify" instead of losing the whole answer.
   const left = deadline - Date.now() - 3000;
@@ -93,5 +95,12 @@ async function checkPaper(c: Attribution, id: NonNullable<ReturnType<typeof work
       : { verdict: "unknown", evidence: null, why: w ? "the record has no abstract to read" : "no paper record to read" };
   if (support.verdict === "not supported") check.reasons.push(`the abstract doesn't say this${support.why ? `: ${support.why}` : ""}`);
   if (support.verdict === "partly") check.reasons.push(`the abstract backs only part of this${support.why ? `: ${support.why}` : ""}`);
-  return { ...c, check, source: w ? `record:${w.record}` : "none", note: null, support, original: null, scholar };
+  // A wrong paper citation is more useful with the paper it probably meant.
+  const left2 = deadline - Date.now() - 3000;
+  const meant =
+    scholar.verdict === "wrong" && left2 > 2000 && meantLeft.n-- > 0
+      ? await findMeantPaper(readScholarClaim(c.sentence, c.headline), c.sentence, id.kind === "doi" ? id.doi : (w?.doi ?? null), liveScholarDeps(Math.min(6000, left2))).catch(() => null)
+      : null;
+  const original: Original | null = meant ? { link: meant.link, headline: `${meant.title}${meant.year ? ` (${meant.year})` : ""}${meant.authors[0] ? `, ${meant.authors[0]}${meant.authors.length > 1 ? " et al." : ""}` : ""}`, matchedBy: "first author, year and topic" } : null;
+  return { ...c, check, source: w ? `record:${w.record}` : "none", note: null, support, original, scholar };
 }
