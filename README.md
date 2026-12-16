@@ -10,7 +10,9 @@ AI search tools put a small source chip next to each sentence, and a wrong chip 
 
 Live app: https://says-who-sv.vercel.app
 
-[![CI](https://github.com/kinnuworks/says-who-sv/actions/workflows/ci.yml/badge.svg)](https://github.com/kinnuworks/says-who-sv/actions/workflows/ci.yml) runs every unit test of the checker and the type check on each push.
+Demo film (2 min): https://youtu.be/pB7hWdBm_v8
+
+[![CI](https://github.com/kinnuworks/says-who-sv/actions/workflows/ci.yml/badge.svg)](https://github.com/kinnuworks/says-who-sv/actions/workflows/ci.yml) runs every unit test of the checker, the type check and the production build on each push.
 
 ## Try it in 30 seconds
 
